@@ -1,0 +1,129 @@
+{
+  "offline_html": [
+    {
+      "path": "low-level/vbc-as2piper/workspace-current/reports/ee_ground_compare_20261114/viewer/comparison_20261118/downloads/as2piper_200N_vs_70N_3d_offline.html",
+      "bytes": 45926046,
+      "embedded_blob_hashes_verified": 6,
+      "scenarios": [
+        "motion36_vy0",
+        "ground64"
+      ],
+      "external_src_href_references": []
+    },
+    {
+      "path": "low-level/vbc-as2piper/workspace-current/reports/ee_ground_compare_20261114/viewer/downloads/as2piper_3d_offline.html",
+      "bytes": 29077733,
+      "embedded_blob_hashes_verified": 6,
+      "scenarios": [
+        "motion36_vy0",
+        "ground64"
+      ],
+      "external_src_href_references": []
+    }
+  ],
+  "replay_manifests_verified": [
+    {
+      "path": "low-level/vbc-as2piper/workspace-current/reports/ee_ground_compare_20261114/viewer/manifest.json",
+      "assets": {
+        "positions.bin": 4955556,
+        "indices.bin": 9910704,
+        "poses.bin": 5555200,
+        "signals.bin": 614400
+      }
+    },
+    {
+      "path": "low-level/vbc-as2piper/workspace-current/reports/ee_ground_compare_20261114/viewer/comparison_20261118/datasets/ground64/manifest.json",
+      "assets": {
+        "positions.bin": 10245792,
+        "indices.bin": 20531988,
+        "poses.bin": 12364800,
+        "signals.bin": 921600
+      }
+    },
+    {
+      "path": "low-level/vbc-as2piper/workspace-current/reports/ee_ground_compare_20261114/viewer/comparison_20261118/datasets/motion36_vy0/manifest.json",
+      "assets": {
+        "positions.bin": 10245792,
+        "indices.bin": 20531988,
+        "poses.bin": 6955200,
+        "signals.bin": 604800
+      }
+    },
+    {
+      "path": "low-level/vbc-as2piper/workspace-current/reports/ee_ground_compare_20261114/viewer/datasets/motion36/manifest.json",
+      "assets": {
+        "positions.bin": 4955556,
+        "indices.bin": 9910704,
+        "poses.bin": 3124800,
+        "signals.bin": 403200
+      }
+    },
+    {
+      "path": "low-level/vbc-as2piper/workspace-current/reports/ee_ground_compare_20261114/viewer/datasets/motion36_vy0/manifest.json",
+      "assets": {
+        "positions.bin": 4955556,
+        "indices.bin": 9910704,
+        "poses.bin": 3124800,
+        "signals.bin": 403200
+      }
+    }
+  ],
+  "static_viewer_http_checks": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 6480
+    },
+    {
+      "path": "comparison_20261118/index.html",
+      "status": 200,
+      "bytes": 6742
+    },
+    {
+      "path": "viewer_vy0.js",
+      "status": 200,
+      "bytes": 16947
+    },
+    {
+      "path": "vendor/three/three.module.js",
+      "status": 200,
+      "bytes": 1272972
+    },
+    {
+      "path": "vendor/fonts/NotoSansKR-Medium.ttf",
+      "status": 200,
+      "bytes": 6222428
+    },
+    {
+      "path": "datasets/motion36_vy0/manifest.json",
+      "status": 200,
+      "bytes": 40494
+    },
+    {
+      "path": "datasets/motion36_vy0/poses.bin",
+      "status": 200,
+      "bytes": 3124800
+    }
+  ],
+  "grasp_visualization": {
+    "entry_points_preserved": [
+      "visualization.py",
+      "view_temporal.py",
+      "view_temporal_dual.py",
+      "view_wrist_rig.py",
+      "view_saved.py",
+      "view_session.py",
+      "view_obb_replay.py",
+      "requirements.txt",
+      "requirements-temporal.txt",
+      "requirements-visualization.txt"
+    ],
+    "rig_only_server_http_status": 200,
+    "temporary_server_stopped": true,
+    "existing_environment_used": "/data/team/users/suhwan/grasp-pose/graspgenx-realsense/.venv-odometry/bin/python",
+    "recorded_session_replay_tested": false,
+    "gpu_or_camera_or_model_inference": false
+  },
+  "browser_webgl_render_tested": false,
+  "existing_services_restarted": false
+}

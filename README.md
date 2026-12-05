@@ -18,6 +18,8 @@
 
 [포함·제외 사유 및 재현 한계](low-level/_workspace-publication/README_KO.md) · [포함 파일 SHA256](low-level/_workspace-publication/included-files.json) · [제외 경로와 사유](low-level/_workspace-publication/excluded-paths.json)
 
+[시각화 HTML·재생 서버 실행](low-level/_workspace-publication/VISUALIZATIONS_KO.md) · [Grasp Pose 시각화 서버](low-level/grasp-pose/docs/VISUALIZATION_SERVER.md)
+
 아래 VBC 실행·성능·스냅샷 설명은 기존 2026-11-17 아카이브 기준입니다.
 
 

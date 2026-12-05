@@ -1,14 +1,14 @@
 {
-  "copied_files": 9576,
+  "copied_files": 9658,
   "copy_sha256_mismatches": [],
   "archived_vbc_manifest_files_verified": 4883,
   "archived_vbc_checkpoint_payloads_verified": 487,
   "archived_vbc_tree": "038cd52e5d5fbc449259d588a22240b000bc24b9",
   "model_inference_or_hardware_tests": false,
-  "staged_paths": 114,
+  "staged_paths": 96,
   "indexed_missing_source_files": [],
   "unexpected_archived_vbc_changes": [],
-  "new_snapshot_lfs_files": 3384,
+  "new_snapshot_lfs_files": 3466,
   "new_snapshot_lfs_oid_mismatches": [],
   "index_secret_signature_objects": [],
   "non_lfs_objects_at_least_50MiB": [],
@@ -22,7 +22,14 @@
     "files": 4,
     "errors": []
   },
-  "local_unique_lfs_payloads_verified": 1497,
+  "local_unique_lfs_payloads_verified": 1577,
   "missing_local_lfs_payloads": [],
-  "empty_files_retained_as_git_blobs": 4
+  "empty_files_retained_as_git_blobs": 4,
+  "grasp_visualization_doc_publish_audit": {
+    "files": 1,
+    "errors": []
+  },
+  "additional_checkpoint_copy_hashes_verified": 80,
+  "additional_offline_html_copy_hashes_verified": 2,
+  "visualization_validation_report": "visualization-preservation.json"
 }

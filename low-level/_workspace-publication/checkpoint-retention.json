@@ -1,0 +1,2635 @@
+{
+  "selection_policy": "Exact checkpoint path references, or basename references narrowed to named runs / enclosing project variant where possible; inventory/hash-preservation-only records do not establish comparison use.",
+  "metadata_files_scanned": 4233,
+  "note": "Hash/inventory-only references were excluded. Bare filenames were narrowed to named runs or the enclosing project variant where possible; unresolved basename references are conservatively retained. The original published VBC checkpoints are unchanged.",
+  "additional_checkpoints": 80,
+  "additional_bytes": 138601642,
+  "checkpoints": [
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_ablation_v1/shared_start_313.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/experiments/gait_ablation_v1/shared_start_313.pt",
+      "bytes": 2110405,
+      "sha256": "10fc75368d542ffd6971563dceb7f8010593cad8e49311eda5518acf411de086",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/run_ablation_suite.py",
+          "reference": "shared_start_313.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_ablation_v1_speed/runtime_snapshot.json",
+          "reference": "shared_start_313.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_ablation_v1_data_stop/runtime_snapshot.json",
+          "reference": "shared_start_313.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_ablation_v1_stop/runtime_snapshot.json",
+          "reference": "shared_start_313.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_ablation_v1_stable/runtime_snapshot.json",
+          "reference": "shared_start_313.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_ablation_v1_jerk/runtime_snapshot.json",
+          "reference": "shared_start_313.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_ablation_v1_original/runtime_snapshot.json",
+          "reference": "shared_start_313.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_ablation_v1_velocity/runtime_snapshot.json",
+          "reference": "shared_start_313.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_ablation_v1/stable_reward_runtime/policy_evaluation.json",
+          "reference": "shared_start_313.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_full_config_smoke_v1/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_full_config_smoke_v1/model_0.pt",
+      "bytes": 746411,
+      "sha256": "9e1468628a74ff93c2db9b0f5802dafa8243696636441f2c2d4aaf7d987cd932",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_0.pt",
+      "bytes": 746475,
+      "sha256": "dee32a430b94a80bb75a271b19746240e76f10f1a206c4855e0d6633590e1c3d",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "975c546057102d73114182553ab4ce75199730bfb46a18f95e2e334effb23dac",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/original_early/result_100.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/original_early/eval_100/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/original_early/eval_100/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_100.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_200.pt",
+      "bytes": 2109701,
+      "sha256": "b2a6ae8ab531574cd6d55963e8461bb07894192c6ff204d77e775d38da79d0d7",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/original/result_200.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/original/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/original/eval_200/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_200.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_400.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_400.pt",
+      "bytes": 2109701,
+      "sha256": "bf06578db356bc3cd1ae5165f553895e95d5ecde3df9a20afca69e7515a806f8",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/original/result_400.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/original/eval_400/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/original/eval_400/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_original_s7_v1/model_400.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_gain2_s7_v1/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_gain2_s7_v1/model_0.pt",
+      "bytes": 746475,
+      "sha256": "7043e37faca8796bca28be2523a3dfd75ebe536290319687ad3db9dc4f266096",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_0.pt",
+      "bytes": 746475,
+      "sha256": "20b8d5bcac7922676a449f66834a2c7090581d5fe6ccf67bf41e4b161ab12bb4",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "bf42d1943203f0dfeefa0218688851e3c08b9df9cc2ecc6357dc49ac1a30dca8",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/progress_early/result_100.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/progress_early/eval_100/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/progress_early/eval_100/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_100.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_200.pt",
+      "bytes": 2109701,
+      "sha256": "2530ffe4d6da87571cc09021f3ab39f9659d57ec238839c421541741e0c7cafc",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/progress/result_200.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/progress/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/progress/eval_200/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_progress_s7_v1/model_200.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_speed_s7_v1/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_speed_s7_v1/model_0.pt",
+      "bytes": 746475,
+      "sha256": "19ff1f799c3631ea6b69800fcbcc701e442dfdbbfa56eef10c2fb2b225446a21",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_speed_s7_v1/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_speed_s7_v1/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "b3bbac001d5f40678023569d4b254bad0ded95a8c77e588fa56729e4746270c8",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_0.pt",
+      "bytes": 746475,
+      "sha256": "887d56d219db6c8b2c30ac2cafa8e800b91f55ebce72e8e58eabfac00cc3196c",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/eval_tools_smoke/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_0.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/eval_tools_smoke/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_0.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "125b45fbc54171ef53cff319630f747903ec87fe95189fd4ba0913c08ab56207",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/stable_early/result_100.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/stable_early/eval_100/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/stable_early/eval_100/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_100.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_200.pt",
+      "bytes": 2109701,
+      "sha256": "0e50a37e8eb294ff962de4d64a87d8ce0d6bc396861d2166624f577f6ff48370",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_force_sensor_v2/probe_force_sensor.py",
+          "reference": "logs/as2piper-low/gait_fullenv_stable_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/stable/result_200.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/stable/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/stable/eval_200/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_200.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_400.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_400.pt",
+      "bytes": 2109701,
+      "sha256": "d2cddde9ac68616453dfc18c91c1ac5538c2deeaa9645ca344808f87106f0f69",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/stable/result_400.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/stable/eval_400/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/stable/eval_400/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_fullenv_stable_s7_v1/model_400.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_original_fresh_s7_v1/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_original_fresh_s7_v1/model_0.pt",
+      "bytes": 746475,
+      "sha256": "8b76552c90cd05dd73760024ef7940857c80aa15d6f25bb272031592badc2dfb",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_original_fresh_s7_v1/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_original_fresh_s7_v1/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "be3096abfb641a9b543c51e05719d18c628cea41b901ae39b864182f2b5cbc6e",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_original_fresh_s7_v1/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_original_fresh_s7_v1/model_200.pt",
+      "bytes": 2109701,
+      "sha256": "a19b82b65aa50c19aee3409a263886e2a4606ec2f07223c351513e5fef8e6920",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_ground_floor_s7_v2/model_300.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_ground_floor_s7_v2/model_300.pt",
+      "bytes": 2110213,
+      "sha256": "cb8a61e034553cf27d5361d560c88e15a0ea938cd8cc4f17b1aed66d349e11be",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_ground_floor_s7_v2/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_ground_floor/result_300.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_ground_floor_s7_v2/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_ground_floor/eval_300/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_ground_floor_s7_v2/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_ground_floor/eval_300/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_ground_floor_s7_v2/model_300.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2/model_0.pt",
+      "bytes": 746475,
+      "sha256": "17d480973b696fe6287678c5682a2459eedb39006bf7031e71076eda5ce9f754",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "7fb43d65163ad781285119a36aa83ef313d55d1a2dec691034bc3d8260eb9c93",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy/result_100.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy/eval_100/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy/eval_100/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_300.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_300.pt",
+      "bytes": 2110213,
+      "sha256": "a4ecc78c350902b7a6660ef57a82a8b2aa9762d8f21167becb534db8dbe8a3c8",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_teacher301/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_resume1/result_300.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_resume1/eval_300/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_resume1/eval_300/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_400.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_400.pt",
+      "bytes": 2110213,
+      "sha256": "2838f679a55101f0d2f24b632ab05e636caca3e0e4ac878c7ceae64e83d68efb",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress401_nominal_diagnostic/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress401_nominal_diagnostic/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_resume1/result_400.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_resume1/eval_400/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_resume1/eval_400/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_s7_v2_resume1/model_400.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_300.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_300.pt",
+      "bytes": 2110213,
+      "sha256": "5e322202bada5a0af0e71832d35551a5f3e5e3c1b4f84cbd4ed1b6ef9f0ec541",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_yaw4/result_300.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_yaw4/eval_300/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_yaw4/eval_300/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_300.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_400.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_400.pt",
+      "bytes": 2110213,
+      "sha256": "7236f1182f166619175d070836eb28a9dca5ba8e93a1215ef09303eb8871d707",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_yaw4/result_400.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_yaw4/eval_400/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_yaw4/eval_400/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_progress_gain2_proxy_yaw4_s7_v2/model_400.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_0.pt",
+      "bytes": 746475,
+      "sha256": "783ad2e70bb794c4203d3203b6603724d234633d3075e19f6f98c23e071f30e3",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "1778e7cc625712ab5e84ffa38e375a6ea14b5f2a8af1b7fe0f38a42bbf2c7711",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/result_100.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/eval_100/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/eval_100/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_200.pt",
+      "bytes": 2109701,
+      "sha256": "5e83cb9843ee98e446d57aea0a191708d9b3339d45e76c273cf6237212f498a5",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/result_200.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/eval_200/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_400.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_400.pt",
+      "bytes": 2109701,
+      "sha256": "59014be23f8fc6f56dd90e4ce2c92ffa95ea94ea072bd6eaedacba00a133e6b7",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/result_400.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/eval_400/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/eval_400/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_400.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_600.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_600.pt",
+      "bytes": 2109701,
+      "sha256": "360c03bae35a4e39f9906712a8904294332a7198a3f79ac45ae00af732e7d61e",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_600.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/result_600.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_600.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/eval_600/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_600.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch_deadband/eval_600/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_contactmatch_vbcdeadband_fresh_s7_v5/model_600.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_0.pt",
+      "bytes": 746475,
+      "sha256": "6992e28f80a937c78fde8bef25a18a53b167f60cff305166636e8149aaf41737",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "12232dcb90926558d89488d8baff893d81eb46db0e0670a967ed99ebc51beb0d",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch/result_100.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch/eval_100/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch/eval_100/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_200.pt",
+      "bytes": 2109701,
+      "sha256": "0acdbc2ea5d961129ce6f1bff48064231dd91e5a062a8e7c20ba917ef41c84bf",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch/result_200.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch/eval_200/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_400.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_400.pt",
+      "bytes": 2109701,
+      "sha256": "4e4e77e9752173bb014feec912d9752f0b10791916573f6067412ece6606b8ec",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch/result_400.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch/eval_400/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_contactmatch/eval_400/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_contactmatch_fresh_s7_v3/model_400.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_0.pt",
+      "bytes": 746475,
+      "sha256": "174ba96bf4dd4c3bea8fb5aa77696e1e6b469126a49f90522cd68475a9211be2",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "b259810e3c89d22e8fe909204131c0908b8f60e9d5e216a5f782cbd9fab94871",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground_deadband/result_100.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground_deadband/eval_100/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground_deadband/eval_100/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_200.pt",
+      "bytes": 2109701,
+      "sha256": "3652dddcb116559c35650216964a70fd6d28f78232393d50b87f60355d7e61e6",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground_deadband/result_200.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground_deadband/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground_deadband/eval_200/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_400.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_400.pt",
+      "bytes": 2109701,
+      "sha256": "7842311a403c488b15af1164fbba06c4c92c2652bd832e4b9b6bda9b61d2224e",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground_deadband/result_400.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground_deadband/eval_400/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground_deadband/eval_400/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_deadband_fresh_s7_v6/model_400.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_0.pt",
+      "bytes": 746475,
+      "sha256": "be2904a7ce8cd9f56d85781cf89734cb6171b3199afe546b43e1c3f48b25d24f",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "f62388f6b1a009be751822eeff035c2224ea338857c00e871553c8a28006742b",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground/result_100.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground/eval_100/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground/eval_100/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_200.pt",
+      "bytes": 2109701,
+      "sha256": "e90b0b372586ae23fdfa9e222f7a0de853ade3e540340806763eef97892fa8a8",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground/result_200.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground/eval_200/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_400.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_400.pt",
+      "bytes": 2109701,
+      "sha256": "3aeddee47d76bb44569c73584dd8680ff197912f2ca6c7c6d91af6fbd06f66b9",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground/result_400.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground/eval_400/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4_footground/eval_400/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_footground_fresh_s7_v4/model_400.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_0.pt",
+      "bytes": 746475,
+      "sha256": "53a0dd0c61b2004bb840b80cdee1c1440d435bcb45b9c6f2a4fa6f90de872bf7",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "3938a26434507f2b2d40afeab7a91fb4cd8d7b8023be40da611684d45b63720e",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4/result_100.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4/eval_100/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4/eval_100/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_200.pt",
+      "bytes": 2109701,
+      "sha256": "77ed784d0243efc80411d29d8f7c8145ac82878e8412f4c38c8d0028505b9d16",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4/result_200.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4/eval_200/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_400.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_400.pt",
+      "bytes": 2109701,
+      "sha256": "432e866cbd492610018dfd97399db1312b5cd5f4435000e9f4cc9383ff385a96",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4/result_400.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4/eval_400/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/progress_gain2_proxy_smooth_yaw4/eval_400/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_smooth_yaw4_fresh_s7_v3/model_400.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2/model_0.pt",
+      "bytes": 746475,
+      "sha256": "1195235e17dbeda8b02a485bb21e8d5a677ad301aec535147b0cb632d13de1bb",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_200.pt",
+      "bytes": 2110213,
+      "sha256": "778f2dcaf5a597c03621810bcf268c737a17eb791eb08f63439a517d342a83a8",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy_ground_resume1/result_200.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy_ground_resume1/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy_ground_resume1/eval_200/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_300.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_300.pt",
+      "bytes": 2110213,
+      "sha256": "417c753867d128e707708f7da72e8fc5cfba447343ae8a0b6f84fcfbcf9d80ed",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy_ground_resume1/result_300.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy_ground_resume1/eval_300/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy_ground_resume1/eval_300/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_ground_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2/model_0.pt",
+      "bytes": 746475,
+      "sha256": "525da634d071127c480d3c7c587ca5531dfa0ef8825d853e5f1545a087bd030c",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "8a42e2e568d92ac6dc363920bc7ffccfaa5128db927ed98b09a5f68bd5a366c8",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy/result_100.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy/eval_100/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy/eval_100/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2/model_100.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2_resume1/model_300.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2_resume1/model_300.pt",
+      "bytes": 2110213,
+      "sha256": "b85b075dc04a025f7e4a3c62b5af373d7523ced542c749f466829fbed07b1339",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/comparison.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy_resume1/result_300.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy_resume1/eval_300/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/stable_proxy_resume1/eval_300/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_reward_stable_proxy_s7_v2_resume1/model_300.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_0.pt",
+      "bytes": 746475,
+      "sha256": "00fa48004dd9b34cb2a4f8a130aea2f9f8494d9a1b6d0fc0b2342e811793797b",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_reward_proxy_v2/REWARD_EFFECT_COMPARISON_KO.md",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_100.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_100.pt",
+      "bytes": 2109701,
+      "sha256": "1dfbc086cb883390dd9f6deaa04dd4e90d4e18fdc0142c808ded6b412d10f1fa",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_100.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+      "bytes": 2109701,
+      "sha256": "04f423e7543991f7e866b7f7224aef1b2997741313617782d255d88381a882e2",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/RESULTS_KO.md",
+          "reference": "logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_rough_contact_s7_v2/runtime_snapshot.json",
+          "reference": "logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_rough_adapt_s7_v1/runtime_snapshot.json",
+          "reference": "logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_fresh_v1/selected_checkpoint.txt",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_fresh_v1/progress.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_fresh_v1/eval_rough_dr/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_fresh_v1/eval_rough_dr/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_fresh_v1/eval_holdout/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_fresh_v1/eval_holdout/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_fresh_v1/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_fresh_v1/eval_200/gait_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-gait/logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_force_sensor_v2/probe_contact_filter.py",
+          "reference": "logs/as2piper-low/gait_stable_fresh_s7_v1/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-gait/experiments/gait_full_env_v1/PROTOCOL_KO.md",
+          "reference": "model_200.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_10000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_10000.pt",
+      "bytes": 2029649,
+      "sha256": "c54f03ab258f410f589656459bc1d46dd86b5d0a073140a3766302a8c9760821",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/evaluations/B70_iter10000_flat_20261116/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/evaluations/B70_iter10000_rough_20261116/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter10000_20261116/checkpoint_integrity.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter10000_20261116/write_report.py",
+          "reference": "model_10000.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter10000_20261116/REPORT_KO.md",
+          "reference": "model_10000.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/reports/policy_replay_compare_20261118/current_ground64/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/policy_replay_compare_20261118/current_motion36/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_10000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_15000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_15000.pt",
+      "bytes": 2029649,
+      "sha256": "484d9f3da7682de1fbebefd41a18c7db9badccbf9d6f1996fbb3e7f5f2e14a12",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/evaluations/B70_iter15000_flat_20261116/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_15000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/evaluations/B70_iter15000_rough_20261116/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_15000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter15000_20261116/checkpoint_integrity.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_15000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_20000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_20000.pt",
+      "bytes": 2029649,
+      "sha256": "262859ad99b63fc7ccf74583e6af2d11a6dd256f75ce22b061416b17bf22c544",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/evaluations/B70_iter20000_flat_20261117/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/evaluations/B70_iter20000_rough_20261117/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter20000_20261117/checkpoint_integrity.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/policy_replay_compare_20261118/current_ground64/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/policy_replay_compare_20261118/current_motion36/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_20000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_30000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_30000.pt",
+      "bytes": 2029649,
+      "sha256": "6bb9bb71c006d213f4483acfb1a52111efca46536f38558b963f37823ec27687",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/reports/policy_replay_compare_20261118/current_ground64/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/policy_replay_compare_20261118/current_motion36/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_30000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/seed_1/initial_policy.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/seed_1/initial_policy.pt",
+      "bytes": 675178,
+      "sha256": "aaacfbb3adaebfe4d78819b42d933d5120a27279668edebd1738609a595311e3",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/TEAM_HANDOFF_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/before_push25_run.py.txt",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/VALIDATION_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/restart_push25.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/report_validation.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/run.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/README_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/validation/force70_change/before/force_ablation/run.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/validation/force75_preflight/before/force_ablation/run.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/validation/preflight_75N_gpu_20261115/result.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/manifest.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T132934Z/manifest.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/before_push25_run.py.txt",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/VALIDATION_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/restart_push25.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/report_validation.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/run.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/README_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/before_push25_run.py.txt",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/VALIDATION_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/restart_push25.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/report_validation.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/run.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/README_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/validation/A_seed1_20261111T121404343593Z/result.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/validation/C_seed1_20261111T121511708811Z/result.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/validation/B_seed1_20261111T121438403890Z/result.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/manifest.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/docs/current_training/ESSENTIAL_FILES.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/docs/current_training/TRAINING_CONFIG_SNAPSHOT.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/fixtures/untrained_model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/fixtures/untrained_model_0.pt",
+      "bytes": 674538,
+      "sha256": "19a7e5dfe0ad23bec48bf482cf5d0b7dc1a5b75dc2c007bc54c25c375f4cb6f1",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/A_seed1001_20261111T121707629151Z/result.json",
+          "reference": "untrained_model_0.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_0.pt",
+      "bytes": 675498,
+      "sha256": "b02b7ae80f2b91787607e5e72a50dd1bddabfa5ad8a111023b875d9838fd8aeb",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/A_seed1001_20261111T121707629151Z/result.json",
+          "reference": "model_0.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+      "bytes": 2029649,
+      "sha256": "8cbb7d46080ce71677dcdf0a9ccdb87d39fbbf92f2a4a5511421a5b9fdbd942c",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/TEAM_HANDOFF_KO.md",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter20000_report_20261112/summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter45000_report_20261114/all_metrics.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter10000_flat_20261112/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter10000_report_20261112/summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter10000_report_20261112/REPORT_KO.md",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter10000_rough_20261112/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/docs/current_training/ESSENTIAL_FILES.md",
+          "reference": "low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/docs/current_training/ESSENTIAL_FILES.md",
+          "reference": "../../low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_locomotion_vy0_compare_20261114/data_final/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter10000_20261116/write_report.py",
+          "reference": "model_10000.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter10000_20261116/REPORT_KO.md",
+          "reference": "model_10000.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_locomotion_compare_20261114/data_final/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_ground_compare_20261114/data/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_ground_compare_20261114/data_final/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/B_iter10000_videos_20261112/flat/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/B_iter10000_videos_20261112/rough/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_10000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_18000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_18000.pt",
+      "bytes": 2029649,
+      "sha256": "b6d41e7dfff8d706984605331f5dccc82deb2fd238344a7f95dcab2506d73d7b",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluation_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_18000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/18000_rough/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_18000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/18000_flat/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_18000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_18800.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_18800.pt",
+      "bytes": 2029649,
+      "sha256": "19c1185d1bec9f81773c497d61ec6a1e449e08fef8fc2655aa80c9a09ff31baf",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/TEAM_HANDOFF_KO.md",
+          "reference": "model_18800.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/docs/current_training/ESSENTIAL_FILES.md",
+          "reference": "low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_18800.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/docs/current_training/ESSENTIAL_FILES.md",
+          "reference": "../../low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_18800.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+      "bytes": 2029649,
+      "sha256": "63e27acd37ce0795e98c1246200f18b3b2ac67ee26108e1930b09f3d777a01f9",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter20000_report_20261112/summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter20000_report_20261112/REPORT_KO.md",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter20000_flat_20261112/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter20000_rough_20261112/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter45000_report_20261114/summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter45000_report_20261114/all_metrics.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter30000_report_20261113/summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_locomotion_vy0_compare_20261114/data_final/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluation_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/dynamic_finalists/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/20000_rough/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/20000_flat/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/previous200N_vs_current70N_20261118/sources.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_locomotion_compare_20261114/data_final/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_ground_compare_20261114/data/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_ground_compare_20261114/data_final/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/deployment_workspace_review_20261114/contact_capture/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_20000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_24000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_24000.pt",
+      "bytes": 2029649,
+      "sha256": "6a32bdd8a191c1209c0871a0e586b39bf23e759076eac5bfeecce10a09b53117",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluation_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_24000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/dynamic_finalists/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_24000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/24000_flat/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_24000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/24000_rough/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_24000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_28000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_28000.pt",
+      "bytes": 2029649,
+      "sha256": "f8d283d6872f866f3edb72b8dded6645df232d048746caa128a47c15610cb4d3",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/recommendation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_28000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluation_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_28000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/REPORT_KO.md",
+          "reference": "model_28000.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/REPORT_KO.md",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_28000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/dynamic_finalists/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_28000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/28000_flat/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_28000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/28000_rough/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_28000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/deployment_workspace_review_20261114/contact_capture/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_28000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+      "bytes": 2029649,
+      "sha256": "d8e52319089216c59165a4952dedbb7aa2c3a62ee040711771e67a449f31bfa4",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter45000_report_20261114/summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter45000_report_20261114/all_metrics.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter30000_rough_20261113/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter30000_flat_20261113/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter30000_report_20261113/summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/evaluations/B_iter30000_report_20261113/REPORT_KO.md",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_locomotion_vy0_compare_20261114/data_final/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluation_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/dynamic_finalists/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/30000_flat/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/30000_rough/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/previous200N_vs_current70N_20261118/sources.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_locomotion_compare_20261114/data_final/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_ground_compare_20261114/data/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/ee_ground_compare_20261114/data_final/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/deployment_workspace_review_20261114/contact_capture/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_30000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_34000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_34000.pt",
+      "bytes": 2029649,
+      "sha256": "1ee2d23f2448dfe6815e2efbc732141f64385bf39ce2d7373ae5f78cb500c797",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluation_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_34000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/34000_rough/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_34000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/34000_flat/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_34000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/dynamic_candidates/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_34000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40000.pt",
+      "bytes": 2029649,
+      "sha256": "6bbc94b3b405b0369f349dc776801cbb14721e18163cc82f7b1a5e2dbb7f3625",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluation_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/40000_rough/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/40000_flat/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40000.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/dynamic_candidates/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40000.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40600.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40600.pt",
+      "bytes": 2029649,
+      "sha256": "7a4132e572c018ec490624ad22149485060d4278334e31f232d9f18890064966",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluation_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40600.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/40600_flat/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40600.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/40600_rough/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40600.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/dynamic_candidates/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_40600.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_43400.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_43400.pt",
+      "bytes": 2029649,
+      "sha256": "0475d5feb02071ec1d6a8e018563d1f23f4a84b2f29d17437259790f25900c41",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluation_summary.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_43400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/43400_flat/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_43400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/evaluations/43400_rough/result.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_43400.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/reports/checkpoint_selection_20261114/dynamic_candidates/metadata.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/model_43400.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/seed_1/initial_policy.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/seed_1/initial_policy.pt",
+      "bytes": 675178,
+      "sha256": "aaacfbb3adaebfe4d78819b42d933d5120a27279668edebd1738609a595311e3",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/TEAM_HANDOFF_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/before_push25_run.py.txt",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/VALIDATION_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/restart_push25.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/report_validation.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/run.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/force_ablation/README_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/validation/force70_change/before/force_ablation/run.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/validation/force75_preflight/before/force_ablation/run.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/validation/preflight_75N_gpu_20261115/result.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/manifest.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T132934Z/manifest.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/before_push25_run.py.txt",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/VALIDATION_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/restart_push25.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/report_validation.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/run.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-r065/force_ablation/README_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/before_push25_run.py.txt",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/VALIDATION_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/restart_push25.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/report_validation.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/run.py",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/force_ablation/README_KO.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/validation/A_seed1_20261111T121404343593Z/result.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/validation/C_seed1_20261111T121511708811Z/result.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/validation/B_seed1_20261111T121438403890Z/result.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/manifest.json",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/docs/current_training/ESSENTIAL_FILES.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        },
+        {
+          "path": "vbc-as2piper/docs/current_training/TRAINING_CONFIG_SNAPSHOT.md",
+          "reference": "initial_policy.pt",
+          "match": "initialization_or_diagnostic_checkpoint_reference"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/model_10000.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-hw/logs/as2piper-low/as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/model_10000.pt",
+      "bytes": 2110149,
+      "sha256": "782350cc6f0f520f8c7496a90b45594e0b75252bc52213a0e98288cb4b224adf",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter10000_20261116/write_report.py",
+          "reference": "model_10000.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter10000_20261116/REPORT_KO.md",
+          "reference": "model_10000.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_20261029_155856/model_0.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_20261029_155856/model_0.pt",
+      "bytes": 746475,
+      "sha256": "3537eed3efb7699a42c83352dfe563d9d6f94f9b73c6cc7d139ce7fa491f38c0",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-hw/audit_hw/vbc_walk_verify_20261030/eval_initial_matched/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_20261029_155856/model_0.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-hw/audit_hw/vbc_walk_verify_20261030/eval_initial/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_20261029_155856/model_0.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_20261029_155856/model_200.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_20261029_155856/model_200.pt",
+      "bytes": 2109765,
+      "sha256": "2ca877a7a97dab3a1e8ac388ee03a3bf21d8bd54cf33edf4eabb1d991b53d545",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-hw/audit_hw/vbc_walk_verify_20261030/eval_200/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_20261029_155856/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-hw/audit_hw/vbc_walk_verify_20261030/eval_200_privileged/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_20261029_155856/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-hw/audit_hw/vbc_walk_verify_20261030/eval_200_training_domain/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_20261029_155856/model_200.pt",
+          "match": "path"
+        },
+        {
+          "path": "vbc-as2piper/low-level-as2piper-hw/audit_hw/vbc_walk_verify_20261030/eval_200_arm_hold/policy_evaluation.json",
+          "reference": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_20261029_155856/model_200.pt",
+          "match": "path"
+        }
+      ]
+    },
+    {
+      "source": "vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_extended_20261029_164834/model_300.pt",
+      "destination": "low-level/vbc-as2piper/workspace-current/low-level-as2piper-hw/logs/as2piper-low/vbc_port_walk_verify_extended_20261029_164834/model_300.pt",
+      "bytes": 2110277,
+      "sha256": "1c21f1cbbfc7b4ded4843ae83819d639391384e95bff859f9fdecb1331090e08",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/low-level-as2piper-hw/audit_hw/vbc_walk_verify_20261030/verification_notes.json",
+          "reference": "model_300.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    },
+    {
+      "source": "vbc-legacy/low-level/logs/b1z1-low/original-run01/model_10000.pt",
+      "destination": "low-level/vbc-legacy/low-level/logs/b1z1-low/original-run01/model_10000.pt",
+      "bytes": 2043473,
+      "sha256": "6ef17d00c261a4f4249c705e19dd7d926f891d676da7681f667c66d5dd007e4a",
+      "retention_reason": "comparison_evaluation_or_initialization_reference",
+      "evidence": [
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter10000_20261116/write_report.py",
+          "reference": "model_10000.pt",
+          "match": "basename_conservative"
+        },
+        {
+          "path": "vbc-as2piper/reports/deploy70_iter10000_20261116/REPORT_KO.md",
+          "reference": "model_10000.pt",
+          "match": "basename_conservative"
+        }
+      ]
+    }
+  ],
+  "parent_commit": "47f1041230f130d14efb3046f197bb518177d5a5"
+}

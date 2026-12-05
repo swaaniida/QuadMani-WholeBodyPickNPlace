@@ -1,16 +1,16 @@
 {
   "source_root": "/data/team/users/suhwan",
   "base_commit": "e613a20c86eae67871bbfb99fa31b9be7d1dfcc0",
-  "included_files": 9576,
-  "included_bytes": 5928888086,
+  "included_files": 9658,
+  "included_bytes": 6142493507,
   "excluded_entries_by_reason": {
     "git_metadata": 12,
-    "checkpoint": 1480,
+    "checkpoint": 1400,
     "editor_state": 4,
     "cache": 161,
     "grasp_ignore": 1479,
     "media": 730,
-    "generated_archive": 1,
+    "generated_archive": 3,
     "environment": 22,
     "runtime": 4,
     "compiled_output": 14,
@@ -19,11 +19,12 @@
     "export_tooling": 1,
     "compiled_cache": 7,
     "large_generated": 4,
-    "generated_download": 2,
     "restricted_sdk": 2,
     "private_home": 1,
     "empty_test": 1
   },
   "selected_latest_models": 65,
-  "source_modified": false
+  "source_modified": false,
+  "additional_comparison_checkpoints": 80,
+  "additional_offline_html_files": 2
 }
