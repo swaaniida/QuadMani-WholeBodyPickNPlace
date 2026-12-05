@@ -1,0 +1,33 @@
+{
+  "_note": "VISUAL PREVIEW ONLY. Parts have unknown measured assembly transforms; all offsets below are guesses in each official finger-link frame.",
+  "stl_unit_to_meter": 0.001,
+  "print_x_to_finger_minus_y": true,
+  "parts": {
+    "pla": {
+      "offset_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgba": [
+        0.2,
+        0.2,
+        0.22,
+        1.0
+      ]
+    },
+    "tpu": {
+      "offset_xyz_m": [
+        0.0,
+        -0.025,
+        0.0
+      ],
+      "rgba": [
+        0.08,
+        0.08,
+        0.1,
+        1.0
+      ]
+    }
+  }
+}

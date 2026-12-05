@@ -1,0 +1,4346 @@
+{
+  "method": "Each model: flat/rough x stand/forward/turn/combined, 8env/group,38seconds after warmup; equal sample counts. Leg+arm raw weighted rewards before /100; aggregate descriptive, not PPO objective/gradient shares. B1 and AS2 differ in robot/task. AS2_200 relabels identical70-policy states only.",
+  "aggregate": {
+    "B1_original": {
+      "positive_mean": 6.7246810060115365,
+      "negative_mean": 0.8713121592445676,
+      "net_mean": 5.853368846766969,
+      "absolute_mean": 7.595993165256104,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.006962943972612645,
+          "absolute_contribution_share": 0.0009166601155542095,
+          "negative_cost_share": 0.007991331119090034,
+          "negative_cost_mean": 0.006962943972612645
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.1316483543684553,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.012942710190897953,
+          "absolute_contribution_share": 0.0017038864976995514,
+          "negative_cost_share": 0.014854274732168726,
+          "negative_cost_mean": 0.012942710190897953
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.034120138267692376,
+          "absolute_contribution_share": 0.004491860053765858,
+          "negative_cost_share": 0.039159488256510416,
+          "negative_cost_mean": 0.034120138267692376
+        },
+        "leg/collision": {
+          "weighted_mean": -0.1674342105263158,
+          "absolute_contribution_share": 0.02204243828077097,
+          "negative_cost_share": 0.1921632892986162,
+          "negative_cost_mean": 0.1674342105263158
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -5.657207255378089e-05,
+          "absolute_contribution_share": 7.4476202549181105e-06,
+          "negative_cost_share": 6.492744529449604e-05,
+          "negative_cost_mean": 5.657207255378089e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.023937971015552437,
+          "absolute_contribution_share": 0.003151394491117259,
+          "negative_cost_share": 0.027473472924223606,
+          "negative_cost_mean": 0.023937971015552437
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": -1.6761747630018937e-06,
+          "absolute_contribution_share": 2.2066564918313487e-07,
+          "negative_cost_share": 1.9237362238295245e-06,
+          "negative_cost_mean": 1.6761747630018937e-06
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.04368322573259081,
+          "absolute_contribution_share": 0.00575082478120134,
+          "negative_cost_share": 0.05013498924480109,
+          "negative_cost_mean": 0.04368322573259081
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -3.095079685552168e-06,
+          "absolute_contribution_share": 4.0746214724217903e-07,
+          "negative_cost_share": 3.552205317822741e-06,
+          "negative_cost_mean": 3.095079685552168e-06
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.027817194742277167,
+          "absolute_contribution_share": 0.003662087910967636,
+          "negative_cost_share": 0.031925635889661894,
+          "negative_cost_mean": 0.027817194742277167
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.16805219195170426,
+          "absolute_contribution_share": 0.022123794518453633,
+          "negative_cost_share": 0.1928725430589726,
+          "negative_cost_mean": 0.16805219195170426
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.04330100562737683,
+          "absolute_contribution_share": 0.005700506133343382,
+          "negative_cost_share": 0.049696317408125044,
+          "negative_cost_mean": 0.04330100562737683
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.022299945541062915,
+          "absolute_contribution_share": 0.002935751132987105,
+          "negative_cost_share": 0.025593520421426333,
+          "negative_cost_mean": 0.022299945541062915
+        },
+        "leg/roll": {
+          "weighted_mean": -0.022658068806575785,
+          "absolute_contribution_share": 0.002982897471552932,
+          "negative_cost_share": 0.026004536452493048,
+          "negative_cost_mean": 0.022658068806575785
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.21100226802604372,
+          "absolute_contribution_share": 0.027778101353640387,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.1909596937751973,
+          "absolute_contribution_share": 0.025139529436208882,
+          "negative_cost_share": 0.21916335236358964,
+          "negative_cost_mean": 0.1909596937751973
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.48041658926208225,
+          "absolute_contribution_share": 0.06324605338765923,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.7491763157537726,
+          "absolute_contribution_share": 0.09862782910080642,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.670113650224069,
+          "absolute_contribution_share": 0.08821935929183734,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9670796349757516,
+          "absolute_contribution_share": 0.2590169932711648,
+          "negative_cost_share": 0.00023623886848970162,
+          "negative_cost_mean": 0.00020583779860125536
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 0.9165008780840588,
+          "absolute_contribution_share": 0.12065583237701062,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.10687567796910784,
+          "absolute_contribution_share": 0.014070007126646019,
+          "negative_cost_share": 0.12266060657499561,
+          "negative_cost_mean": 0.10687567796910784
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7301858318871574,
+          "absolute_contribution_share": 0.09612776315110581,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    "AS2_70": {
+      "positive_mean": 5.500900120117173,
+      "negative_mean": 0.563545099370409,
+      "net_mean": 4.937355020746764,
+      "absolute_mean": 6.064445219487582,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.0026723866728477837,
+          "absolute_contribution_share": 0.0004406646570506227,
+          "negative_cost_share": 0.004742099036675799,
+          "negative_cost_mean": 0.0026723866728477837
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.16489554506759901,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.005679220878850553,
+          "absolute_contribution_share": 0.0009364782223773506,
+          "negative_cost_share": 0.010077668824013132,
+          "negative_cost_mean": 0.005679220878850553
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.06396940153410756,
+          "absolute_contribution_share": 0.01054826933361477,
+          "negative_cost_share": 0.11351247949023778,
+          "negative_cost_mean": 0.06396940153410756
+        },
+        "leg/collision": {
+          "weighted_mean": -0.013240131578947368,
+          "absolute_contribution_share": 0.0021832387134772565,
+          "negative_cost_share": 0.023494360245061498,
+          "negative_cost_mean": 0.013240131578947368
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -1.7205831111941823e-05,
+          "absolute_contribution_share": 2.8371648995447e-06,
+          "negative_cost_share": 3.053141821508896e-05,
+          "negative_cost_mean": 1.7205831111941823e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.022133665286549618,
+          "absolute_contribution_share": 0.0036497428017693945,
+          "negative_cost_share": 0.03927576570407104,
+          "negative_cost_mean": 0.022133665286549618
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.04153125387910558,
+          "absolute_contribution_share": 0.007147408699134481,
+          "negative_cost_share": 0.07530570533850728,
+          "negative_cost_mean": 0.04243816119814782
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.047117486727882955,
+          "absolute_contribution_share": 0.007769463656209622,
+          "negative_cost_share": 0.08360907899034609,
+          "negative_cost_mean": 0.047117486727882955
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.022381597789298643,
+          "absolute_contribution_share": 0.003690625766950169,
+          "negative_cost_share": 0.03971571718803571,
+          "negative_cost_mean": 0.022381597789298643
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.05145055290758855,
+          "absolute_contribution_share": 0.008483966965726156,
+          "negative_cost_share": 0.0912980220484021,
+          "negative_cost_mean": 0.05145055290758855
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.010943517805700229,
+          "absolute_contribution_share": 0.0018045373335279144,
+          "negative_cost_share": 0.01941906303138169,
+          "negative_cost_mean": 0.010943517805700229
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.0061528727527916756,
+          "absolute_contribution_share": 0.0010145813063031617,
+          "negative_cost_share": 0.01091815501486154,
+          "negative_cost_mean": 0.0061528727527916756
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.005033692081190973,
+          "absolute_contribution_share": 0.0008300333994304425,
+          "negative_cost_share": 0.008932190319487474,
+          "negative_cost_mean": 0.005033692081190973
+        },
+        "leg/roll": {
+          "weighted_mean": -0.009294659556400511,
+          "absolute_contribution_share": 0.0015326479537704303,
+          "negative_cost_share": 0.01649319560543509,
+          "negative_cost_mean": 0.009294659556400511
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.23981549878947828,
+          "absolute_contribution_share": 0.03954450738854915,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.026038611813313597,
+          "absolute_contribution_share": 0.0042936510877599685,
+          "negative_cost_share": 0.04620501862655511,
+          "negative_cost_mean": 0.026038611813313597
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.4880472230183669,
+          "absolute_contribution_share": 0.08047681285834167,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.06776923066469241,
+          "absolute_contribution_share": 0.011174844229266302,
+          "negative_cost_share": 0.12025520360376482,
+          "negative_cost_mean": 0.06776923066469241
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.08788753885646848,
+          "absolute_contribution_share": 0.014492263624387158,
+          "negative_cost_share": 0.15595475669055803,
+          "negative_cost_mean": 0.08788753885646848
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.978503849885332,
+          "absolute_contribution_share": 0.326455617184056,
+          "negative_cost_share": 0.0011253377261212015,
+          "negative_cost_mean": 0.0006341785606922425
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.0324875748490816,
+          "absolute_contribution_share": 0.17025260143026275,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.07869098687382614,
+          "absolute_contribution_share": 0.01297579317246684,
+          "negative_cost_share": 0.13963565109826967,
+          "negative_cost_mean": 0.07869098687382614
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7605048876951792,
+          "absolute_contribution_share": 0.12540386798306977,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    "AS2_200_relabel": {
+      "positive_mean": 5.500900120117173,
+      "negative_mean": 0.5177663532174424,
+      "net_mean": 4.983133766899731,
+      "absolute_mean": 6.018666473334614,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.0026723866728477837,
+          "absolute_contribution_share": 0.00044401640873234174,
+          "negative_cost_share": 0.005161375698210892,
+          "negative_cost_mean": 0.0026723866728477837
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.1661497616507656,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.005679220878850553,
+          "absolute_contribution_share": 0.0009436011953830708,
+          "negative_cost_share": 0.010968694360997795,
+          "negative_cost_mean": 0.005679220878850553
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.06396940153410756,
+          "absolute_contribution_share": 0.01062850081783409,
+          "negative_cost_share": 0.12354878051962334,
+          "negative_cost_mean": 0.06396940153410756
+        },
+        "leg/collision": {
+          "weighted_mean": -0.013240131578947368,
+          "absolute_contribution_share": 0.0021998447060668797,
+          "negative_cost_share": 0.025571633800983998,
+          "negative_cost_mean": 0.013240131578947368
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -1.7205831111941823e-05,
+          "absolute_contribution_share": 2.858744738252461e-06,
+          "negative_cost_share": 3.3230879150457314e-05,
+          "negative_cost_mean": 1.7205831111941823e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.022133665286549618,
+          "absolute_contribution_share": 0.003677503211818043,
+          "negative_cost_share": 0.042748365452890506,
+          "negative_cost_mean": 0.022133665286549618
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.04153125387910558,
+          "absolute_contribution_share": 0.007201772802867232,
+          "negative_cost_share": 0.08196392240328794,
+          "negative_cost_mean": 0.04243816119814782
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.0013387405749162888,
+          "absolute_contribution_share": 0.00022243142743455028,
+          "negative_cost_share": 0.002585607516976037,
+          "negative_cost_mean": 0.0013387405749162888
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.022381597789298643,
+          "absolute_contribution_share": 0.0037186971380552716,
+          "negative_cost_share": 0.0432272156161125,
+          "negative_cost_mean": 0.022381597789298643
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.05145055290758855,
+          "absolute_contribution_share": 0.008548497102395943,
+          "negative_cost_share": 0.09937021320112946,
+          "negative_cost_mean": 0.05145055290758855
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.010943517805700229,
+          "absolute_contribution_share": 0.0018182628750380023,
+          "negative_cost_share": 0.021136015767916003,
+          "negative_cost_mean": 0.010943517805700229
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.0061528727527916756,
+          "absolute_contribution_share": 0.001022298341343827,
+          "negative_cost_share": 0.01188349284297294,
+          "negative_cost_mean": 0.0061528727527916756
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.005033692081190973,
+          "absolute_contribution_share": 0.0008363467395132264,
+          "negative_cost_share": 0.009721937414262631,
+          "negative_cost_mean": 0.005033692081190973
+        },
+        "leg/roll": {
+          "weighted_mean": -0.009294659556400511,
+          "absolute_contribution_share": 0.0015443054699209556,
+          "negative_cost_share": 0.01795145532080781,
+          "negative_cost_mean": 0.009294659556400511
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.23981549878947828,
+          "absolute_contribution_share": 0.03984528796403128,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.026038611813313597,
+          "absolute_contribution_share": 0.004326309146498863,
+          "negative_cost_share": 0.05029027408117105,
+          "negative_cost_mean": 0.026038611813313597
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.4880472230183669,
+          "absolute_contribution_share": 0.0810889297788197,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.06776923066469241,
+          "absolute_contribution_share": 0.011259841522194398,
+          "negative_cost_share": 0.13088766823793954,
+          "negative_cost_mean": 0.06776923066469241
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.08788753885646848,
+          "absolute_contribution_share": 0.014602493633074637,
+          "negative_cost_share": 0.1697436272371276,
+          "negative_cost_mean": 0.08788753885646848
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.978503849885332,
+          "absolute_contribution_share": 0.3289386803169761,
+          "negative_cost_share": 0.001224835404524464,
+          "negative_cost_mean": 0.0006341785606922425
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.0324875748490816,
+          "absolute_contribution_share": 0.1715475644685519,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.07869098687382614,
+          "absolute_contribution_share": 0.013074488713149738,
+          "negative_cost_share": 0.1519816542439151,
+          "negative_cost_mean": 0.07869098687382614
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7605048876951792,
+          "absolute_contribution_share": 0.12635770582479627,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    }
+  },
+  "conditions": [
+    {
+      "model": "B1_original",
+      "terrain": "flat",
+      "condition": "stand",
+      "positive_mean": 6.539142571742597,
+      "negative_mean": 0.3809622961080505,
+      "net_mean": 6.158180275634547,
+      "absolute_mean": 6.920104867850647,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.0007298291647269121,
+          "absolute_contribution_share": 0.00010546504405121735,
+          "negative_cost_share": 0.0019157516955953934,
+          "negative_cost_mean": 0.0007298291647269121
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.14450648062369545,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.00395293024854438,
+          "absolute_contribution_share": 0.000571224038368098,
+          "negative_cost_share": 0.010376171838861527,
+          "negative_cost_mean": 0.00395293024854438
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.029807196439881074,
+          "absolute_contribution_share": 0.004307333054786359,
+          "negative_cost_share": 0.0782418542317558,
+          "negative_cost_mean": 0.029807196439881074
+        },
+        "leg/collision": {
+          "weighted_mean": -0.021052631578947368,
+          "absolute_contribution_share": 0.0030422416973409565,
+          "negative_cost_share": 0.055261719582287254,
+          "negative_cost_mean": 0.021052631578947368
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -4.776539669942589e-06,
+          "absolute_contribution_share": 6.902409372628714e-07,
+          "negative_cost_share": 1.2538090301166817e-05,
+          "negative_cost_mean": 4.776539669942589e-06
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.0008031790735006913,
+          "absolute_contribution_share": 0.00011606458122218534,
+          "negative_cost_share": 0.002108290194872434,
+          "negative_cost_mean": 0.0008031790735006915
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.025690853720022316,
+          "absolute_contribution_share": 0.0037124948552985986,
+          "negative_cost_share": 0.06743673582000814,
+          "negative_cost_mean": 0.025690853720022316
+        },
+        "leg/feet_height": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.009191478446550478,
+          "absolute_contribution_share": 0.001328228202039561,
+          "negative_cost_share": 0.024127002961845716,
+          "negative_cost_mean": 0.009191478446550478
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.0011830590821929993,
+          "absolute_contribution_share": 0.00017095970433760957,
+          "negative_cost_share": 0.0031054492643478137,
+          "negative_cost_mean": 0.0011830590821929993
+        },
+        "leg/roll": {
+          "weighted_mean": -0.04726405258430734,
+          "absolute_contribution_share": 0.006829961898971531,
+          "negative_cost_share": 0.12406490896123239,
+          "negative_cost_mean": 0.04726405258430734
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.8440856217083178,
+          "absolute_contribution_share": 0.12197584253813294,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.16724493705109988,
+          "absolute_contribution_share": 0.02416797725538593,
+          "negative_cost_share": 0.4390065336115703,
+          "negative_cost_mean": 0.16724493705109988
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.49848695449236974,
+          "absolute_contribution_share": 0.07203459543051657,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.997746795270788,
+          "absolute_contribution_share": 0.14418087793815235,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.47775692492723465,
+          "absolute_contribution_share": 0.06903897181483375,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9839307004605469,
+          "absolute_contribution_share": 0.28669084332485656,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.07403737217860716,
+          "absolute_contribution_share": 0.010698880088157224,
+          "negative_cost_share": 0.19434304374732217,
+          "negative_cost_mean": 0.07403737217860716
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7371355748833402,
+          "absolute_contribution_share": 0.10652086766891601,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "B1_original",
+      "terrain": "flat",
+      "condition": "forward",
+      "positive_mean": 6.811846329110527,
+      "negative_mean": 0.8509858337337468,
+      "net_mean": 5.960860495376781,
+      "absolute_mean": 7.662832162844274,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.00965579411239129,
+          "absolute_contribution_share": 0.0012600816391634595,
+          "negative_cost_share": 0.011346597945145533,
+          "negative_cost_mean": 0.00965579411239129
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.13050005255874247,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.009954036931163672,
+          "absolute_contribution_share": 0.0012990023426885228,
+          "negative_cost_share": 0.01169706537591794,
+          "negative_cost_mean": 0.009954036931163672
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.031736862561420394,
+          "absolute_contribution_share": 0.004141662232314948,
+          "negative_cost_share": 0.03729423135303343,
+          "negative_cost_mean": 0.031736862561420394
+        },
+        "leg/collision": {
+          "weighted_mean": -0.023026315789473683,
+          "absolute_contribution_share": 0.0030049354207605174,
+          "negative_cost_share": 0.02705840082959368,
+          "negative_cost_mean": 0.023026315789473683
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -7.99160005641098e-05,
+          "absolute_contribution_share": 1.0429042273900822e-05,
+          "negative_cost_share": 9.390990707033746e-05,
+          "negative_cost_mean": 7.99160005641098e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.033986839991227355,
+          "absolute_contribution_share": 0.00443528440516074,
+          "negative_cost_share": 0.039938197140260534,
+          "negative_cost_mean": 0.033986839991227355
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.056476318824448084,
+          "absolute_contribution_share": 0.007370162574914772,
+          "negative_cost_share": 0.06636575673258291,
+          "negative_cost_mean": 0.056476318824448084
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.029352627943704933,
+          "absolute_contribution_share": 0.003830519489390707,
+          "negative_cost_share": 0.03449249891143155,
+          "negative_cost_mean": 0.029352627943704933
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.22231381539549483,
+          "absolute_contribution_share": 0.029011964593646647,
+          "negative_cost_share": 0.2612426747694269,
+          "negative_cost_mean": 0.22231381539549483
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.05984103905544639,
+          "absolute_contribution_share": 0.007809258741905515,
+          "negative_cost_share": 0.07031966536139686,
+          "negative_cost_mean": 0.05984103905544639
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.04238203100863374,
+          "absolute_contribution_share": 0.005530857274172956,
+          "negative_cost_share": 0.04980345069045423,
+          "negative_cost_mean": 0.04238203100863374
+        },
+        "leg/roll": {
+          "weighted_mean": -0.01927659449074961,
+          "absolute_contribution_share": 0.0025155965941963893,
+          "negative_cost_share": 0.022652074484216144,
+          "negative_cost_mean": 0.01927659449074961
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.1993782646105453,
+          "absolute_contribution_share": 0.026018874010747026,
+          "negative_cost_share": 0.2342909325949203,
+          "negative_cost_mean": 0.1993782646105453
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.4779381990778309,
+          "absolute_contribution_share": 0.06237096009948766,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.9257965558571251,
+          "absolute_contribution_share": 0.12081649919805758,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.47784934008518526,
+          "absolute_contribution_share": 0.06235936399627708,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.984419323661377,
+          "absolute_contribution_share": 0.259042898427872,
+          "negative_cost_share": 0.0003425027450607139,
+          "negative_cost_mean": 0.0002914649840615886
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.2117334399882116,
+          "absolute_contribution_share": 0.15813127760564744,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.11323391203442175,
+          "absolute_contribution_share": 0.01477703147192406,
+          "negative_cost_share": 0.13306204115948886,
+          "negative_cost_mean": 0.11323391203442175
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7338180054567363,
+          "absolute_contribution_share": 0.09576328828065565,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "B1_original",
+      "terrain": "flat",
+      "condition": "turn",
+      "positive_mean": 6.580402767325898,
+      "negative_mean": 0.7802019020265829,
+      "net_mean": 5.800200865299316,
+      "absolute_mean": 7.360604669352481,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.006313862384662284,
+          "absolute_contribution_share": 0.0008577912642084226,
+          "negative_cost_share": 0.00809260060538427,
+          "negative_cost_mean": 0.006313862384662284
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.1358584036123721,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.017628170753643854,
+          "absolute_contribution_share": 0.00239493513719636,
+          "negative_cost_share": 0.02259437039034959,
+          "negative_cost_mean": 0.017628170753643854
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.022613198829716758,
+          "absolute_contribution_share": 0.0030721930935744793,
+          "negative_cost_share": 0.02898377813611929,
+          "negative_cost_mean": 0.022613198829716758
+        },
+        "leg/collision": {
+          "weighted_mean": -0.01381578947368421,
+          "absolute_contribution_share": 0.001876991102539351,
+          "negative_cost_share": 0.017707966922148672,
+          "negative_cost_mean": 0.01381578947368421
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -5.1711891268313906e-05,
+          "absolute_contribution_share": 7.0254949954896906e-06,
+          "negative_cost_share": 6.628013996632372e-05,
+          "negative_cost_mean": 5.1711891268313906e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.014826548154385244,
+          "absolute_contribution_share": 0.002014311163336741,
+          "negative_cost_share": 0.019003476043666548,
+          "negative_cost_mean": 0.014826548154385244
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.058921055193794404,
+          "absolute_contribution_share": 0.008004920497785372,
+          "negative_cost_share": 0.07552026602440512,
+          "negative_cost_mean": 0.058921055193794404
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.028196676426542628,
+          "absolute_contribution_share": 0.003830755446484686,
+          "negative_cost_share": 0.03614023030872067,
+          "negative_cost_mean": 0.028196676426542628
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.23361281986985552,
+          "absolute_contribution_share": 0.03173826477090321,
+          "negative_cost_share": 0.2994261091430868,
+          "negative_cost_mean": 0.23361281986985552
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.05632806624924007,
+          "absolute_contribution_share": 0.007652641159193691,
+          "negative_cost_share": 0.07219678150351506,
+          "negative_cost_mean": 0.05632806624924007
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.004238460020956275,
+          "absolute_contribution_share": 0.0005758304122219807,
+          "negative_cost_share": 0.005432516903569229,
+          "negative_cost_mean": 0.004238460020956275
+        },
+        "leg/roll": {
+          "weighted_mean": -0.00952190126129738,
+          "absolute_contribution_share": 0.0012936303047144943,
+          "negative_cost_share": 0.012204406624188096,
+          "negative_cost_mean": 0.00952190126129738
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.17950249815604796,
+          "absolute_contribution_share": 0.02438692284391344,
+          "negative_cost_share": 0.23007185408006348,
+          "negative_cost_mean": 0.17950249815604796
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.4810591592268381,
+          "absolute_contribution_share": 0.06535592941566815,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.9716344469452375,
+          "absolute_contribution_share": 0.13200470485677002,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.24116830699819777,
+          "absolute_contribution_share": 0.032764741190673616,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9411662553015507,
+          "absolute_contribution_share": 0.263723748591475,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.2193214210240464,
+          "absolute_contribution_share": 0.16565506175069597,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.13463114336148807,
+          "absolute_contribution_share": 0.018290772213600176,
+          "negative_cost_share": 0.17255936317481696,
+          "negative_cost_mean": 0.13463114336148807
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7260531778300279,
+          "absolute_contribution_share": 0.0986404256776773,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "B1_original",
+      "terrain": "flat",
+      "condition": "forward_turn",
+      "positive_mean": 7.055278578575526,
+      "negative_mean": 0.8479608337030465,
+      "net_mean": 6.20731774487248,
+      "absolute_mean": 7.903239412278572,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.009824993024636856,
+          "absolute_contribution_share": 0.0012431602425421432,
+          "negative_cost_share": 0.011586611827024007,
+          "negative_cost_mean": 0.009824993024636856
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.12653039441604,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.018943713196684666,
+          "absolute_contribution_share": 0.002396955502480853,
+          "negative_cost_share": 0.022340316254888137,
+          "negative_cost_mean": 0.018943713196684666
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.029266682071121115,
+          "absolute_contribution_share": 0.0037031248257078015,
+          "negative_cost_share": 0.03451419087755912,
+          "negative_cost_mean": 0.029266682071121115
+        },
+        "leg/collision": {
+          "weighted_mean": -0.014473684210526316,
+          "absolute_contribution_share": 0.0018313609718111053,
+          "negative_cost_share": 0.017068812184779465,
+          "negative_cost_mean": 0.014473684210526316
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -8.031640595304094e-05,
+          "absolute_contribution_share": 1.0162466523317053e-05,
+          "negative_cost_share": 9.471711753749174e-05,
+          "negative_cost_mean": 8.031640595304094e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.03799591504915569,
+          "absolute_contribution_share": 0.00480763811736802,
+          "negative_cost_share": 0.044808573154525855,
+          "negative_cost_mean": 0.03799591504915569
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.056589476328931354,
+          "absolute_contribution_share": 0.007160288759696844,
+          "negative_cost_share": 0.0667359553410091,
+          "negative_cost_mean": 0.056589476328931354
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.03010783261469394,
+          "absolute_contribution_share": 0.0038095559357493375,
+          "negative_cost_share": 0.03550615950410466,
+          "negative_cost_mean": 0.03010783261469394
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.22389941417661152,
+          "absolute_contribution_share": 0.028330081185286956,
+          "negative_cost_share": 0.2640445233759705,
+          "negative_cost_mean": 0.22389941417661152
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.04894188958659901,
+          "absolute_contribution_share": 0.006192636592858654,
+          "negative_cost_share": 0.057717158200420275,
+          "negative_cost_mean": 0.04894188958659901
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.03797552439810681,
+          "absolute_contribution_share": 0.004805058080248405,
+          "negative_cost_share": 0.04478452646482223,
+          "negative_cost_mean": 0.03797552439810681
+        },
+        "leg/roll": {
+          "weighted_mean": -0.016539461369548786,
+          "absolute_contribution_share": 0.0020927445705178653,
+          "negative_cost_share": 0.01950498267392956,
+          "negative_cost_mean": 0.016539461369548786
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.20760345539885364,
+          "absolute_contribution_share": 0.026268147093749722,
+          "negative_cost_share": 0.24482670324789527,
+          "negative_cost_mean": 0.20760345539885364
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.470839923953034,
+          "absolute_contribution_share": 0.05957556128459567,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.925175278382866,
+          "absolute_contribution_share": 0.11706279287775365,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.7141320464089758,
+          "absolute_contribution_share": 0.0903594094972615,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9831082895530179,
+          "absolute_contribution_share": 0.25104738567441376,
+          "negative_cost_share": 0.000577446044430693,
+          "negative_cost_mean": 0.0004896516292539769
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.2301307302164404,
+          "absolute_contribution_share": 0.1556489264775775,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.11522882424236978,
+          "absolute_contribution_share": 0.014579948579483602,
+          "negative_cost_share": 0.1358893237311036,
+          "negative_cost_mean": 0.11522882424236978
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7314026584319379,
+          "absolute_contribution_share": 0.09254466684833329,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_70",
+      "terrain": "flat",
+      "condition": "stand",
+      "positive_mean": 5.216183273583455,
+      "negative_mean": 0.15693188456815177,
+      "net_mean": 5.059251389015302,
+      "absolute_mean": 5.373115158151607,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -5.5967838387896706e-05,
+          "absolute_contribution_share": 1.0416273751919748e-05,
+          "negative_cost_share": 0.00035663777658638394,
+          "negative_cost_mean": 5.5967838387896706e-05
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.18611177511855298,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.0003539946987556176,
+          "absolute_contribution_share": 6.58825817679654e-05,
+          "negative_cost_share": 0.0022557219632565245,
+          "negative_cost_mean": 0.0003539946987556176
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.04661103229185468,
+          "absolute_contribution_share": 0.00867486195994527,
+          "negative_cost_share": 0.29701441756160535,
+          "negative_cost_mean": 0.04661103229185468
+        },
+        "leg/collision": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -5.146040936719749e-07,
+          "absolute_contribution_share": 9.577388135656536e-08,
+          "negative_cost_share": 3.279155762948189e-06,
+          "negative_cost_mean": 5.146040936719749e-07
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.0006772120949376331,
+          "absolute_contribution_share": 0.00012603714512059695,
+          "negative_cost_share": 0.004315325064764237,
+          "negative_cost_mean": 0.0006772120949376332
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.04818846807594558,
+          "absolute_contribution_share": 0.008968441333857952,
+          "negative_cost_share": 0.3070661402464614,
+          "negative_cost_mean": 0.04818846807594558
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.01236709921112235,
+          "absolute_contribution_share": 0.0023016627872492366,
+          "negative_cost_share": 0.07880552282383134,
+          "negative_cost_mean": 0.01236709921112235
+        },
+        "leg/feet_height": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.00012698200564886377,
+          "absolute_contribution_share": 2.3632846479424156e-05,
+          "negative_cost_share": 0.0008091536401177832,
+          "negative_cost_mean": 0.00012698200564886377
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.0012773148488003764,
+          "absolute_contribution_share": 0.00023772333389552415,
+          "negative_cost_share": 0.008139294652041657,
+          "negative_cost_mean": 0.0012773148488003764
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.0003560776330070501,
+          "absolute_contribution_share": 6.627024035895475e-05,
+          "negative_cost_share": 0.0022689948189108383,
+          "negative_cost_mean": 0.0003560776330070501
+        },
+        "leg/roll": {
+          "weighted_mean": -0.007157598881239401,
+          "absolute_contribution_share": 0.0013321134333740337,
+          "negative_cost_share": 0.04560958979710096,
+          "negative_cost_mean": 0.007157598881239401
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.9625762741855884,
+          "absolute_contribution_share": 0.17914677907568283,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.016519907748914098,
+          "absolute_contribution_share": 0.003074549355945141,
+          "negative_cost_share": 0.10526801353577002,
+          "negative_cost_mean": 0.016519907748914098
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.49891982335303175,
+          "absolute_contribution_share": 0.09285485396606762,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.991153812996651,
+          "absolute_contribution_share": 0.370577170670882,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.02323971463544455,
+          "absolute_contribution_share": 0.0043251845440512,
+          "negative_cost_share": 0.14808790896379057,
+          "negative_cost_mean": 0.02323971463544455
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7635333630481833,
+          "absolute_contribution_share": 0.14210254955913595,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_70",
+      "terrain": "flat",
+      "condition": "forward",
+      "positive_mean": 5.594376723572771,
+      "negative_mean": 0.7125560738552364,
+      "net_mean": 4.881820649717535,
+      "absolute_mean": 6.306932797428007,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.004165423100172407,
+          "absolute_contribution_share": 0.0006604514799763022,
+          "negative_cost_share": 0.005845747798675924,
+          "negative_cost_mean": 0.004165423100172407
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.15855567708091073,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.0038743481427130928,
+          "absolute_contribution_share": 0.0006142998930150433,
+          "negative_cost_share": 0.005437253691139273,
+          "negative_cost_mean": 0.0038743481427130928
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.04723797537582485,
+          "absolute_contribution_share": 0.007489849169645298,
+          "negative_cost_share": 0.066293695484549,
+          "negative_cost_mean": 0.04723797537582485
+        },
+        "leg/collision": {
+          "weighted_mean": -0.0006578947368421052,
+          "absolute_contribution_share": 0.00010431294544796758,
+          "negative_cost_share": 0.0009232883712331722,
+          "negative_cost_mean": 0.0006578947368421052
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -2.5038704266985465e-05,
+          "absolute_contribution_share": 3.970028708280569e-06,
+          "negative_cost_share": 3.5139275610290216e-05,
+          "negative_cost_mean": 2.5038704266985465e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.03286326831437978,
+          "absolute_contribution_share": 0.005210657758678126,
+          "negative_cost_share": 0.04612025568258129,
+          "negative_cost_mean": 0.03286326831437978
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.03916579573954407,
+          "absolute_contribution_share": 0.006209959261896058,
+          "negative_cost_share": 0.05496521210975044,
+          "negative_cost_mean": 0.03916579573954407
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.0812778825256367,
+          "absolute_contribution_share": 0.012887069695555049,
+          "negative_cost_share": 0.11406524413705185,
+          "negative_cost_mean": 0.0812778825256367
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.029358035393586186,
+          "absolute_contribution_share": 0.004654883179595399,
+          "negative_cost_share": 0.04120101767534802,
+          "negative_cost_mean": 0.029358035393586186
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.06944492849472322,
+          "absolute_contribution_share": 0.011010887657316271,
+          "negative_cost_share": 0.09745889627885163,
+          "negative_cost_mean": 0.06944492849472322
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.01195433747660804,
+          "absolute_contribution_share": 0.0018954280726572936,
+          "negative_cost_share": 0.016776697182482644,
+          "negative_cost_mean": 0.01195433747660804
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.008519367434885985,
+          "absolute_contribution_share": 0.0013507940719394089,
+          "negative_cost_share": 0.01195606598199707,
+          "negative_cost_mean": 0.008519367434885985
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.0040475097975646995,
+          "absolute_contribution_share": 0.0006417556564444908,
+          "negative_cost_share": 0.005680268467386604,
+          "negative_cost_mean": 0.0040475097975646995
+        },
+        "leg/roll": {
+          "weighted_mean": -0.005280821074173874,
+          "absolute_contribution_share": 0.0008373041609587809,
+          "negative_cost_share": 0.007411095446288668,
+          "negative_cost_mean": 0.005280821074173874
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.032430265417462675,
+          "absolute_contribution_share": 0.005142002691179438,
+          "negative_cost_share": 0.045512580142641854,
+          "negative_cost_mean": 0.032430265417462675
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.49539359421800133,
+          "absolute_contribution_share": 0.07854746675278114,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.09607094928426178,
+          "absolute_contribution_share": 0.015232594411571963,
+          "negative_cost_share": 0.13482580923698595,
+          "negative_cost_mean": 0.09607094928426178
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.12633239815806616,
+          "absolute_contribution_share": 0.02003071892720738,
+          "negative_cost_share": 0.1772946758765991,
+          "negative_cost_mean": 0.12633239815806616
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9792069701676405,
+          "absolute_contribution_share": 0.3144287090295025,
+          "negative_cost_share": 0.0027182192430960793,
+          "negative_cost_mean": 0.0019368836317382948
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.3552475601199425,
+          "absolute_contribution_share": 0.21488219450706975,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.1179129510527855,
+          "absolute_contribution_share": 0.01869576779078269,
+          "negative_cost_share": 0.1654788379177311,
+          "negative_cost_mean": 0.1179129510527855
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7625917154354485,
+          "absolute_contribution_share": 0.12091324577716073,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_70",
+      "terrain": "flat",
+      "condition": "turn",
+      "positive_mean": 5.642227937219854,
+      "negative_mean": 0.6260575290978558,
+      "net_mean": 5.016170408121999,
+      "absolute_mean": 6.2682854663177086,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.001815216730049925,
+          "absolute_contribution_share": 0.00028958743819245205,
+          "negative_cost_share": 0.0028994407792933,
+          "negative_cost_mean": 0.001815216730049925
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.15953325759866005,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.0032423728728403676,
+          "absolute_contribution_share": 0.0005172663067537498,
+          "negative_cost_share": 0.005179033430861541,
+          "negative_cost_mean": 0.0032423728728403676
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.04832963549384945,
+          "absolute_contribution_share": 0.007710184188889629,
+          "negative_cost_share": 0.07719679621694206,
+          "negative_cost_mean": 0.04832963549384945
+        },
+        "leg/collision": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -1.5506718118960656e-05,
+          "absolute_contribution_share": 2.4738372561819596e-06,
+          "negative_cost_share": 2.476883896166175e-05,
+          "negative_cost_mean": 1.5506718118960656e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.015138869021412623,
+          "absolute_contribution_share": 0.0024151530913453945,
+          "negative_cost_share": 0.024181274591853593,
+          "negative_cost_mean": 0.015138869021412623
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.04025527021994716,
+          "absolute_contribution_share": 0.006422054393702499,
+          "negative_cost_share": 0.06429963437697922,
+          "negative_cost_mean": 0.04025527021994716
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.0786855014365368,
+          "absolute_contribution_share": 0.012552954369954761,
+          "negative_cost_share": 0.12568413888404475,
+          "negative_cost_mean": 0.0786855014365368
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.023581031988172695,
+          "absolute_contribution_share": 0.0037619588506113974,
+          "negative_cost_share": 0.03766591869305171,
+          "negative_cost_mean": 0.023581031988172695
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.09473236177067615,
+          "absolute_contribution_share": 0.015112962273290734,
+          "negative_cost_share": 0.15131574554687452,
+          "negative_cost_mean": 0.09473236177067615
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.011451448548656165,
+          "absolute_contribution_share": 0.0018268868911905658,
+          "negative_cost_share": 0.018291367831894962,
+          "negative_cost_mean": 0.011451448548656165
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.004653445315062051,
+          "absolute_contribution_share": 0.000742379290169072,
+          "negative_cost_share": 0.007432935630959715,
+          "negative_cost_mean": 0.004653445315062051
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.0017989998589404738,
+          "absolute_contribution_share": 0.0002870003079163037,
+          "negative_cost_share": 0.0028735376148783308,
+          "negative_cost_mean": 0.0017989998589404738
+        },
+        "leg/roll": {
+          "weighted_mean": -0.009822851548433181,
+          "absolute_contribution_share": 0.0015670715064295875,
+          "negative_cost_share": 0.01569001424292083,
+          "negative_cost_mean": 0.009822851548433181
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.023454836732093292,
+          "absolute_contribution_share": 0.0037418265103155534,
+          "negative_cost_share": 0.03746434735141918,
+          "negative_cost_mean": 0.023454836732093292
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.4889659415082449,
+          "absolute_contribution_share": 0.07800632950360618,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.13935696040525247,
+          "absolute_contribution_share": 0.022232069862497414,
+          "negative_cost_share": 0.22259449639726367,
+          "negative_cost_mean": 0.13935696040525247
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.08232048682398224,
+          "absolute_contribution_share": 0.013132855430137461,
+          "negative_cost_share": 0.13149029122388392,
+          "negative_cost_mean": 0.08232048682398224
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.97128171463546,
+          "absolute_contribution_share": 0.3144849935804671,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.4186684155464173,
+          "absolute_contribution_share": 0.2263247937844495,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.0474027336138318,
+          "absolute_contribution_share": 0.0075623125124960906,
+          "negative_cost_share": 0.07571625834791697,
+          "negative_cost_mean": 0.0474027336138318
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7633118655297317,
+          "absolute_contribution_share": 0.12177362847166846,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_70",
+      "terrain": "flat",
+      "condition": "forward_turn",
+      "positive_mean": 5.598349356600676,
+      "negative_mean": 0.7454518863593742,
+      "net_mean": 4.8528974702413015,
+      "absolute_mean": 6.34380124296005,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.004115677605027725,
+          "absolute_contribution_share": 0.0006487715247376395,
+          "negative_cost_share": 0.005521050627596912,
+          "negative_cost_mean": 0.004115677605027725
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.15763419465730216,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.006063383461072721,
+          "absolute_contribution_share": 0.0009557965687846038,
+          "negative_cost_share": 0.00813383609596184,
+          "negative_cost_mean": 0.006063383461072721
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.047797860558095734,
+          "absolute_contribution_share": 0.007534577255417448,
+          "negative_cost_share": 0.06411930995510676,
+          "negative_cost_mean": 0.047797860558095734
+        },
+        "leg/collision": {
+          "weighted_mean": -0.01118421052631579,
+          "absolute_contribution_share": 0.0017630140191935112,
+          "negative_cost_share": 0.01500326276044059,
+          "negative_cost_mean": 0.01118421052631579
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -2.4534264928896515e-05,
+          "absolute_contribution_share": 3.867439093575495e-06,
+          "negative_cost_share": 3.2911936206529114e-05,
+          "negative_cost_mean": 2.4534264928896515e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.03377536270093467,
+          "absolute_contribution_share": 0.0053241520986201185,
+          "negative_cost_share": 0.04530857499856394,
+          "negative_cost_mean": 0.03377536270093467
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.039039479878387955,
+          "absolute_contribution_share": 0.006153956970469638,
+          "negative_cost_share": 0.052370220791912316,
+          "negative_cost_mean": 0.039039479878387955
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.08765390242405421,
+          "absolute_contribution_share": 0.013817252317185532,
+          "negative_cost_share": 0.11758492268647533,
+          "negative_cost_mean": 0.08765390242405421
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.03278348041745056,
+          "absolute_contribution_share": 0.005167797533668255,
+          "negative_cost_share": 0.04397799645736761,
+          "negative_cost_mean": 0.03278348041745056
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.06675785532907436,
+          "absolute_contribution_share": 0.010523320761847324,
+          "negative_cost_share": 0.08955354000793436,
+          "negative_cost_mean": 0.06675785532907436
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.011662669379225906,
+          "absolute_contribution_share": 0.0018384354951486539,
+          "negative_cost_share": 0.01564510009651174,
+          "negative_cost_mean": 0.011662669379225906
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.007618835128035914,
+          "absolute_contribution_share": 0.001200988939634705,
+          "negative_cost_share": 0.010220425043452042,
+          "negative_cost_mean": 0.007618835128035914
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.004632873667354982,
+          "absolute_contribution_share": 0.0007302993095025246,
+          "negative_cost_share": 0.006214852698248488,
+          "negative_cost_mean": 0.004632873667354982
+        },
+        "leg/roll": {
+          "weighted_mean": -0.009697464108913412,
+          "absolute_contribution_share": 0.001528651945026658,
+          "negative_cost_share": 0.013008839720392592,
+          "negative_cost_mean": 0.009697464108913412
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.03270973044910677,
+          "absolute_contribution_share": 0.00515617201680238,
+          "negative_cost_share": 0.04387906322010133,
+          "negative_cost_mean": 0.03270973044910677
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.4919378936443105,
+          "absolute_contribution_share": 0.07754623368603045,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.09935108123935367,
+          "absolute_contribution_share": 0.01566112767949772,
+          "negative_cost_share": 0.13327631609407128,
+          "negative_cost_mean": 0.09935108123935367
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.13026460889129482,
+          "absolute_contribution_share": 0.0205341567149277,
+          "negative_cost_share": 0.1747458303814603,
+          "negative_cost_mean": 0.13026460889129482
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9837716630862805,
+          "absolute_contribution_share": 0.3131027122173493,
+          "negative_cost_share": 0.0016699346382113827,
+          "negative_cost_mean": 0.0012448559261515344
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.359380106549514,
+          "absolute_contribution_share": 0.21428478832909023,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.11907402040459458,
+          "absolute_contribution_share": 0.01877013731108543,
+          "negative_cost_share": 0.15973401178998467,
+          "negative_cost_mean": 0.11907402040459458
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7620148373944194,
+          "absolute_contribution_share": 0.12011959520958437,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_200_relabel",
+      "terrain": "flat",
+      "condition": "stand",
+      "positive_mean": 5.216183273583455,
+      "negative_mean": 0.1087434164922062,
+      "net_mean": 5.107439857091248,
+      "absolute_mean": 5.324926690075661,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -5.5967838387896706e-05,
+          "absolute_contribution_share": 1.051053688536348e-05,
+          "negative_cost_share": 0.0005146779473487299,
+          "negative_cost_mean": 5.5967838387896706e-05
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.18779601264065313,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.0003539946987556176,
+          "absolute_contribution_share": 6.647879292223415e-05,
+          "negative_cost_share": 0.003255320737333914,
+          "negative_cost_mean": 0.0003539946987556176
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.04661103229185468,
+          "absolute_contribution_share": 0.008753366009475032,
+          "negative_cost_share": 0.4286331420826323,
+          "negative_cost_mean": 0.04661103229185468
+        },
+        "leg/collision": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -5.146040936719749e-07,
+          "absolute_contribution_share": 9.664059688015404e-08,
+          "negative_cost_share": 4.73227814861654e-06,
+          "negative_cost_mean": 5.146040936719749e-07
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.0006772120949376331,
+          "absolute_contribution_share": 0.00012717773114131095,
+          "negative_cost_share": 0.006227614661952156,
+          "negative_cost_mean": 0.0006772120949376332
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.01236709921112235,
+          "absolute_contribution_share": 0.002322491919780144,
+          "negative_cost_share": 0.11372733734192284,
+          "negative_cost_mean": 0.01236709921112235
+        },
+        "leg/feet_height": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.00012698200564886377,
+          "absolute_contribution_share": 2.3846714337969505e-05,
+          "negative_cost_share": 0.0011677213181725328,
+          "negative_cost_mean": 0.00012698200564886377
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.0012773148488003764,
+          "absolute_contribution_share": 0.00023987463549140941,
+          "negative_cost_share": 0.011746134984566385,
+          "negative_cost_mean": 0.0012773148488003764
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.0003560776330070501,
+          "absolute_contribution_share": 6.686995966924582e-05,
+          "negative_cost_share": 0.0032744753153177847,
+          "negative_cost_mean": 0.0003560776330070501
+        },
+        "leg/roll": {
+          "weighted_mean": -0.007157598881239401,
+          "absolute_contribution_share": 0.0013441685299779593,
+          "negative_cost_share": 0.06582098587781998,
+          "negative_cost_mean": 0.007157598881239401
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.9625762741855884,
+          "absolute_contribution_share": 0.18076798615454953,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.016519907748914098,
+          "absolute_contribution_share": 0.0031023728044374953,
+          "negative_cost_share": 0.1519163944062591,
+          "negative_cost_mean": 0.016519907748914098
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.49891982335303175,
+          "absolute_contribution_share": 0.09369515345307837,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.991153812996651,
+          "absolute_contribution_share": 0.37393074663500375,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.02323971463544455,
+          "absolute_contribution_share": 0.004364325743443116,
+          "negative_cost_share": 0.21371146304852554,
+          "negative_cost_mean": 0.02323971463544455
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7635333630481833,
+          "absolute_contribution_share": 0.14338852109855701,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_200_relabel",
+      "terrain": "flat",
+      "condition": "forward",
+      "positive_mean": 5.594376723572771,
+      "negative_mean": 0.632939893711,
+      "net_mean": 4.961436829861771,
+      "absolute_mean": 6.227316617283771,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.004165423100172407,
+          "absolute_contribution_share": 0.0006688953454865894,
+          "negative_cost_share": 0.0065810721390147315,
+          "negative_cost_mean": 0.004165423100172407
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.1605828098132225,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.0038743481427130928,
+          "absolute_contribution_share": 0.0006221537109515085,
+          "negative_cost_share": 0.006121194415471808,
+          "negative_cost_mean": 0.0038743481427130928
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.04723797537582485,
+          "absolute_contribution_share": 0.007585606815737771,
+          "negative_cost_share": 0.07463264023201811,
+          "negative_cost_mean": 0.04723797537582485
+        },
+        "leg/collision": {
+          "weighted_mean": -0.0006578947368421052,
+          "absolute_contribution_share": 0.00010564658540343586,
+          "negative_cost_share": 0.0010394268766735371,
+          "negative_cost_mean": 0.0006578947368421052
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -2.5038704266985465e-05,
+          "absolute_contribution_share": 4.02078548527485e-06,
+          "negative_cost_share": 3.95593713017213e-05,
+          "negative_cost_mean": 2.5038704266985465e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.03286326831437978,
+          "absolute_contribution_share": 0.00527727596556895,
+          "negative_cost_share": 0.05192162579877629,
+          "negative_cost_mean": 0.03286326831437978
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.03916579573954407,
+          "absolute_contribution_share": 0.006289353528426726,
+          "negative_cost_share": 0.06187917072174178,
+          "negative_cost_mean": 0.03916579573954407
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.0016617023814002384,
+          "absolute_contribution_share": 0.00026684083747857343,
+          "negative_cost_share": 0.002625371536714939,
+          "negative_cost_mean": 0.0016617023814002384
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.029358035393586186,
+          "absolute_contribution_share": 0.0047143958140981055,
+          "negative_cost_share": 0.046383607172328194,
+          "negative_cost_mean": 0.029358035393586186
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.06944492849472322,
+          "absolute_contribution_share": 0.011151661744960977,
+          "negative_cost_share": 0.10971804619165267,
+          "negative_cost_mean": 0.06944492849472322
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.01195433747660804,
+          "absolute_contribution_share": 0.0019196611014492273,
+          "negative_cost_share": 0.018887002692338402,
+          "negative_cost_mean": 0.01195433747660804
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.008519367434885985,
+          "absolute_contribution_share": 0.0013680639605252575,
+          "negative_cost_share": 0.013459994415798229,
+          "negative_cost_mean": 0.008519367434885985
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.0040475097975646995,
+          "absolute_contribution_share": 0.0006499604960394869,
+          "negative_cost_share": 0.006394777510126088,
+          "negative_cost_mean": 0.0040475097975646995
+        },
+        "leg/roll": {
+          "weighted_mean": -0.005280821074173874,
+          "absolute_contribution_share": 0.0008480090862117208,
+          "negative_cost_share": 0.008343321580208521,
+          "negative_cost_mean": 0.005280821074173874
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.032430265417462675,
+          "absolute_contribution_share": 0.005207743143724736,
+          "negative_cost_share": 0.051237512028701915,
+          "negative_cost_mean": 0.032430265417462675
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.49539359421800133,
+          "absolute_contribution_share": 0.07955169532299804,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.09607094928426178,
+          "absolute_contribution_share": 0.015427342977490356,
+          "negative_cost_share": 0.15178526466547504,
+          "negative_cost_mean": 0.09607094928426178
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.12633239815806616,
+          "absolute_contribution_share": 0.020286811466665042,
+          "negative_cost_share": 0.19959620086097693,
+          "negative_cost_mean": 0.12633239815806616
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9792069701676405,
+          "absolute_contribution_share": 0.31844867690316614,
+          "negative_cost_share": 0.0030601383338031063,
+          "negative_cost_mean": 0.0019368836317382948
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.3552475601199425,
+          "absolute_contribution_share": 0.2176294611965746,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.1179129510527855,
+          "absolute_contribution_share": 0.01893479299342527,
+          "negative_cost_share": 0.18629407345687785,
+          "negative_cost_mean": 0.1179129510527855
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7625917154354485,
+          "absolute_contribution_share": 0.12245912040490974,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_200_relabel",
+      "terrain": "flat",
+      "condition": "turn",
+      "positive_mean": 5.642227937219854,
+      "negative_mean": 0.5504236853902873,
+      "net_mean": 5.091804251829566,
+      "absolute_mean": 6.192651622610142,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.001815216730049925,
+          "absolute_contribution_share": 0.00029312430937053567,
+          "negative_cost_share": 0.003297853595749272,
+          "negative_cost_mean": 0.001815216730049925
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.1614817142867969,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.0032423728728403676,
+          "absolute_contribution_share": 0.0005235839298632691,
+          "negative_cost_share": 0.005890685591666187,
+          "negative_cost_mean": 0.0032423728728403676
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.04832963549384945,
+          "absolute_contribution_share": 0.007804352390402834,
+          "negative_cost_share": 0.08780442553009052,
+          "negative_cost_mean": 0.04832963549384945
+        },
+        "leg/collision": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -1.5506718118960656e-05,
+          "absolute_contribution_share": 2.504051424811901e-06,
+          "negative_cost_share": 2.817233075274614e-05,
+          "negative_cost_mean": 1.5506718118960656e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.015138869021412623,
+          "absolute_contribution_share": 0.0024446505219409935,
+          "negative_cost_share": 0.027504029029343367,
+          "negative_cost_mean": 0.015138869021412623
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.04025527021994716,
+          "absolute_contribution_share": 0.00650049004419531,
+          "negative_cost_share": 0.07313506175048314,
+          "negative_cost_mean": 0.04025527021994716
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.00305165772896831,
+          "absolute_contribution_share": 0.0004927869214903561,
+          "negative_cost_share": 0.005544197697096701,
+          "negative_cost_mean": 0.00305165772896831
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.023581031988172695,
+          "absolute_contribution_share": 0.003807905470101921,
+          "negative_cost_share": 0.042841601141222985,
+          "negative_cost_mean": 0.023581031988172695
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.09473236177067615,
+          "absolute_contribution_share": 0.015297544177165804,
+          "negative_cost_share": 0.17210807653290675,
+          "negative_cost_mean": 0.09473236177067615
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.011451448548656165,
+          "absolute_contribution_share": 0.0018491995427040496,
+          "negative_cost_share": 0.020804788842864422,
+          "negative_cost_mean": 0.011451448548656165
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.004653445315062051,
+          "absolute_contribution_share": 0.0007514463268160837,
+          "negative_cost_share": 0.008454297005337709,
+          "negative_cost_mean": 0.004653445315062051
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.0017989998589404738,
+          "absolute_contribution_share": 0.00029050558122341346,
+          "negative_cost_share": 0.0032683910716248743,
+          "negative_cost_mean": 0.0017989998589404738
+        },
+        "leg/roll": {
+          "weighted_mean": -0.009822851548433181,
+          "absolute_contribution_share": 0.0015862109072257073,
+          "negative_cost_share": 0.017845982666004137,
+          "negative_cost_mean": 0.009822851548433181
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.023454836732093292,
+          "absolute_contribution_share": 0.0037875272438153574,
+          "negative_cost_share": 0.0426123318357244,
+          "negative_cost_mean": 0.023454836732093292
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.4889659415082449,
+          "absolute_contribution_share": 0.07895905846260903,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.13935696040525247,
+          "absolute_contribution_share": 0.022503600864037444,
+          "negative_cost_share": 0.25318125673759667,
+          "negative_cost_mean": 0.13935696040525247
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.08232048682398224,
+          "absolute_contribution_share": 0.013293253333260327,
+          "negative_cost_share": 0.14955840202554418,
+          "negative_cost_mean": 0.08232048682398224
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.97128171463546,
+          "absolute_contribution_share": 0.3183259506215504,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.4186684155464173,
+          "absolute_contribution_share": 0.2290890077469694,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.0474027336138318,
+          "absolute_contribution_share": 0.0076546746858419295,
+          "negative_cost_share": 0.08612044661599198,
+          "negative_cost_mean": 0.0474027336138318
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7633118655297317,
+          "absolute_contribution_share": 0.12326090858119405,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_200_relabel",
+      "terrain": "flat",
+      "condition": "forward_turn",
+      "positive_mean": 5.598349356600676,
+      "negative_mean": 0.659449996309133,
+      "net_mean": 4.9388993602915425,
+      "absolute_mean": 6.257799352909809,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.004115677605027725,
+          "absolute_contribution_share": 0.0006576876906598131,
+          "negative_cost_share": 0.006241076090776718,
+          "negative_cost_mean": 0.004115677605027725
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.15980058541426562,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.006063383461072721,
+          "absolute_contribution_share": 0.0009689322266705967,
+          "negative_cost_share": 0.009194606861792087,
+          "negative_cost_mean": 0.006063383461072721
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.047797860558095734,
+          "absolute_contribution_share": 0.007638126098733134,
+          "negative_cost_share": 0.07248140241961475,
+          "negative_cost_mean": 0.047797860558095734
+        },
+        "leg/collision": {
+          "weighted_mean": -0.01118421052631579,
+          "absolute_contribution_share": 0.0017872433895016549,
+          "negative_cost_share": 0.01695990687529388,
+          "negative_cost_mean": 0.01118421052631579
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -2.4534264928896515e-05,
+          "absolute_contribution_share": 3.920589898346348e-06,
+          "negative_cost_share": 3.720413233180987e-05,
+          "negative_cost_mean": 2.4534264928896515e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.03377536270093467,
+          "absolute_contribution_share": 0.005397322732188511,
+          "negative_cost_share": 0.05121747348543718,
+          "negative_cost_mean": 0.03377536270093467
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.039039479878387955,
+          "absolute_contribution_share": 0.006238531738834837,
+          "negative_cost_share": 0.059200060803529464,
+          "negative_cost_mean": 0.039039479878387955
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.00165201237381313,
+          "absolute_contribution_share": 0.00026399254444694874,
+          "negative_cost_share": 0.0025051366791405813,
+          "negative_cost_mean": 0.00165201237381313
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.03278348041745056,
+          "absolute_contribution_share": 0.005238819362625711,
+          "negative_cost_share": 0.0497133681112078,
+          "negative_cost_mean": 0.03278348041745056
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.06675785532907436,
+          "absolute_contribution_share": 0.010667944362586933,
+          "negative_cost_share": 0.10123262673851015,
+          "negative_cost_mean": 0.06675785532907436
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.011662669379225906,
+          "absolute_contribution_share": 0.0018637013942933295,
+          "negative_cost_share": 0.01768544915384115,
+          "negative_cost_mean": 0.011662669379225906
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.007618835128035914,
+          "absolute_contribution_share": 0.0012174943136349103,
+          "negative_cost_share": 0.01155331741705614,
+          "negative_cost_mean": 0.007618835128035914
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.004632873667354982,
+          "absolute_contribution_share": 0.0007403359241936618,
+          "negative_cost_share": 0.007025360062604673,
+          "negative_cost_mean": 0.004632873667354982
+        },
+        "leg/roll": {
+          "weighted_mean": -0.009697464108913412,
+          "absolute_contribution_share": 0.0015496604416381928,
+          "negative_cost_share": 0.014705382004987522,
+          "negative_cost_mean": 0.009697464108913412
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.03270973044910677,
+          "absolute_contribution_share": 0.005227034074510091,
+          "negative_cost_share": 0.04960153253799292,
+          "negative_cost_mean": 0.03270973044910677
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.4919378936443105,
+          "absolute_contribution_share": 0.07861196339182155,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.09935108123935367,
+          "absolute_contribution_share": 0.015876360943588977,
+          "negative_cost_share": 0.1506574900226104,
+          "negative_cost_mean": 0.09935108123935367
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.13026460889129482,
+          "absolute_contribution_share": 0.020816360759589262,
+          "negative_cost_share": 0.1975352333313687,
+          "negative_cost_mean": 0.13026460889129482
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9837716630862805,
+          "absolute_contribution_share": 0.31740573050092974,
+          "negative_cost_share": 0.0018877184519203154,
+          "negative_cost_mean": 0.0012448559261515344
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.359380106549514,
+          "absolute_contribution_share": 0.21722973682711907,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.11907402040459458,
+          "absolute_contribution_share": 0.01902809816828442,
+          "negative_cost_share": 0.1805656548199839,
+          "negative_cost_mean": 0.11907402040459458
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7620148373944194,
+          "absolute_contribution_share": 0.12177041710998464,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "B1_original",
+      "terrain": "rough",
+      "condition": "stand",
+      "positive_mean": 6.426485974236734,
+      "negative_mean": 0.9634752590900292,
+      "net_mean": 5.463010715146706,
+      "absolute_mean": 7.389961233326764,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.0009441597613335651,
+          "absolute_contribution_share": 0.00012776247824895957,
+          "negative_cost_share": 0.0009799522638757668,
+          "negative_cost_mean": 0.0009441597613335651
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.135318707152382,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.0042381907945462085,
+          "absolute_contribution_share": 0.0005735064989831196,
+          "negative_cost_share": 0.0043988579411463466,
+          "negative_cost_mean": 0.0042381907945462085
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.056316360380304485,
+          "absolute_contribution_share": 0.00762065707819043,
+          "negative_cost_share": 0.05845127817137042,
+          "negative_cost_mean": 0.056316360380304485
+        },
+        "leg/collision": {
+          "weighted_mean": -0.5901315789473685,
+          "absolute_contribution_share": 0.07985584231295174,
+          "negative_cost_share": 0.6125030958290807,
+          "negative_cost_mean": 0.5901315789473685
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -5.999519492359415e-06,
+          "absolute_contribution_share": 8.118472212415911e-07,
+          "negative_cost_share": 6.2269575017689235e-06,
+          "negative_cost_mean": 5.999519492359415e-06
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.0023795542323574955,
+          "absolute_contribution_share": 0.00032199820232159507,
+          "negative_cost_share": 0.0024697616362301888,
+          "negative_cost_mean": 0.0023795542323574955
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": -1.3522411647595857e-06,
+          "absolute_contribution_share": 1.829835261734983e-07,
+          "negative_cost_share": 1.4035037765647799e-06,
+          "negative_cost_mean": 1.3522411647595857e-06
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.020012086023443294,
+          "absolute_contribution_share": 0.0027080096081146,
+          "negative_cost_share": 0.020770731614161066,
+          "negative_cost_mean": 0.020012086023443294
+        },
+        "leg/feet_height": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.008822854215874558,
+          "absolute_contribution_share": 0.001193897225886088,
+          "negative_cost_share": 0.009157323068375885,
+          "negative_cost_mean": 0.008822854215874558
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.00305765236199942,
+          "absolute_contribution_share": 0.0004137575645471886,
+          "negative_cost_share": 0.003173566039347261,
+          "negative_cost_mean": 0.00305765236199942
+        },
+        "leg/roll": {
+          "weighted_mean": -0.04487640408822519,
+          "absolute_contribution_share": 0.006072616982866503,
+          "negative_cost_share": 0.046577640333608034,
+          "negative_cost_mean": 0.04487640408822519
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.8439325225000319,
+          "absolute_contribution_share": 0.11419985786855284,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.16548313070317627,
+          "absolute_contribution_share": 0.022392963302282465,
+          "negative_cost_share": 0.17175649207585222,
+          "negative_cost_mean": 0.16548313070317627
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.49825100793944377,
+          "absolute_contribution_share": 0.06742268223173675,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.5330281279275292,
+          "absolute_contribution_share": 0.07212867714700773,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.8346654400229454,
+          "absolute_contribution_share": 0.11294584824867901,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9820696984153046,
+          "absolute_contribution_share": 0.2682111090754707,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.06720593582074319,
+          "absolute_contribution_share": 0.009094220348228927,
+          "negative_cost_share": 0.06975367056567389,
+          "negative_cost_mean": 0.06720593582074319
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7345391774314799,
+          "absolute_contribution_share": 0.09939689184280198,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "B1_original",
+      "terrain": "rough",
+      "condition": "forward",
+      "positive_mean": 6.819695333954938,
+      "negative_mean": 1.2888909858908038,
+      "net_mean": 5.530804348064132,
+      "absolute_mean": 8.10858631984574,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.011728466189714182,
+          "absolute_contribution_share": 0.0014464255206864847,
+          "negative_cost_share": 0.009099657238744806,
+          "negative_cost_mean": 0.011728466189714182
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.12332605963045655,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.012420843074702996,
+          "absolute_contribution_share": 0.0015318136336913651,
+          "negative_cost_share": 0.009636845327239572,
+          "negative_cost_mean": 0.012420843074702996
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.048585619424518785,
+          "absolute_contribution_share": 0.005991872998330872,
+          "negative_cost_share": 0.03769567787840438,
+          "negative_cost_mean": 0.048585619424518785
+        },
+        "leg/collision": {
+          "weighted_mean": -0.3848684210526316,
+          "absolute_contribution_share": 0.04746430584461651,
+          "negative_cost_share": 0.29860432361285677,
+          "negative_cost_mean": 0.3848684210526316
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -9.38556210472466e-05,
+          "absolute_contribution_share": 1.1574843917926268e-05,
+          "negative_cost_share": 7.28188978545608e-05,
+          "negative_cost_mean": 9.38556210472466e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.047489870460165215,
+          "absolute_contribution_share": 0.005856738596212992,
+          "negative_cost_share": 0.0368455292030327,
+          "negative_cost_mean": 0.047489870460165215
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": -2.993564856679816e-07,
+          "absolute_contribution_share": 3.691845580225341e-08,
+          "negative_cost_share": 2.3225896444693065e-07,
+          "negative_cost_mean": 2.993564856679816e-07
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.06055526620071185,
+          "absolute_contribution_share": 0.00746804237040716,
+          "negative_cost_share": 0.04698245768152355,
+          "negative_cost_mean": 0.06055526620071185
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -2.0786958369794057e-05,
+          "absolute_contribution_share": 2.56357366744904e-06,
+          "negative_cost_share": 1.6127786288634307e-05,
+          "negative_cost_mean": 2.0786958369794057e-05
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.037678445103137115,
+          "absolute_contribution_share": 0.004646734167572371,
+          "negative_cost_share": 0.029233228811120938,
+          "negative_cost_mean": 0.037678445103137115
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.21094958786509538,
+          "absolute_contribution_share": 0.026015581452070988,
+          "negative_cost_share": 0.16366751740396396,
+          "negative_cost_mean": 0.21094958786509538
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.05826278197099016,
+          "absolute_contribution_share": 0.007185319323590622,
+          "negative_cost_share": 0.04520380901781421,
+          "negative_cost_mean": 0.05826278197099016
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.04458632952815366,
+          "absolute_contribution_share": 0.0054986563340922645,
+          "negative_cost_share": 0.03459278559337451,
+          "negative_cost_mean": 0.04458632952815366
+        },
+        "leg/roll": {
+          "weighted_mean": -0.01779401342922514,
+          "absolute_contribution_share": 0.002194465561237764,
+          "negative_cost_share": 0.013805677612778858,
+          "negative_cost_mean": 0.01779401342922514
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.21444232393246096,
+          "absolute_contribution_share": 0.02644632682858836,
+          "negative_cost_share": 0.16637739442661348,
+          "negative_cost_mean": 0.21444232393246096
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.46807664501382723,
+          "absolute_contribution_share": 0.0577260482345993,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.5493057693036764,
+          "absolute_contribution_share": 0.067743716060499,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.8877431689790989,
+          "absolute_contribution_share": 0.10948186699404681,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9698737508493573,
+          "absolute_contribution_share": 0.24302975937278154,
+          "negative_cost_share": 0.0002925116726066688,
+          "negative_cost_mean": 0.00037701565809057733
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.2192627231149298,
+          "absolute_contribution_share": 0.15036686729606466,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.13903706006530347,
+          "absolute_contribution_share": 0.017146892760456986,
+          "negative_cost_share": 0.107873405576818,
+          "negative_cost_mean": 0.13903706006530347
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7250562610359569,
+          "absolute_contribution_share": 0.0894183316839563,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "B1_original",
+      "terrain": "rough",
+      "condition": "turn",
+      "positive_mean": 6.742934507092408,
+      "negative_mean": 0.8279420788257154,
+      "net_mean": 5.914992428266693,
+      "absolute_mean": 7.570876585918123,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.0063392329124096584,
+          "absolute_contribution_share": 0.0008373182207461512,
+          "negative_cost_share": 0.007656614000584078,
+          "negative_cost_mean": 0.0063392329124096584
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.1320851011968688,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.017401841043391875,
+          "absolute_contribution_share": 0.002298523935228241,
+          "negative_cost_share": 0.021018186523474213,
+          "negative_cost_mean": 0.017401841043391875
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.026243212887723195,
+          "absolute_contribution_share": 0.00346633743000589,
+          "negative_cost_share": 0.031696918853242,
+          "negative_cost_mean": 0.026243212887723195
+        },
+        "leg/collision": {
+          "weighted_mean": -0.08947368421052632,
+          "absolute_contribution_share": 0.011818140633404053,
+          "negative_cost_share": 0.1080675647473171,
+          "negative_cost_mean": 0.08947368421052632
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -5.209177737940326e-05,
+          "absolute_contribution_share": 6.880547686683241e-06,
+          "negative_cost_share": 6.29171758648696e-05,
+          "negative_cost_mean": 5.209177737940326e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.015307588413403975,
+          "absolute_contribution_share": 0.0020219043646644806,
+          "negative_cost_share": 0.018488718963426756,
+          "negative_cost_mean": 0.015307588413403975
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": -7.928986298410516e-08,
+          "absolute_contribution_share": 1.0473009576141393e-08,
+          "negative_cost_share": 9.576740331469002e-08,
+          "negative_cost_mean": 7.928986298410516e-08
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.05961316038119165,
+          "absolute_contribution_share": 0.007874010321614871,
+          "negative_cost_share": 0.0720016072449682,
+          "negative_cost_mean": 0.05961316038119165
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.022807589787775407,
+          "absolute_contribution_share": 0.0030125428051749866,
+          "negative_cost_share": 0.02754732531546628,
+          "negative_cost_mean": 0.022807589787775407
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.2313144463232081,
+          "absolute_contribution_share": 0.030553192050898622,
+          "negative_cost_share": 0.2793848171737876,
+          "negative_cost_mean": 0.2313144463232081
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.05606952277471081,
+          "absolute_contribution_share": 0.007405948589757819,
+          "negative_cost_share": 0.06772155227843377,
+          "negative_cost_mean": 0.05606952277471081
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.005596471252581867,
+          "absolute_contribution_share": 0.0007392104717426431,
+          "negative_cost_share": 0.00675949609967818,
+          "negative_cost_mean": 0.005596471252581867
+        },
+        "leg/roll": {
+          "weighted_mean": -0.00986397949185944,
+          "absolute_contribution_share": 0.0013028847293860928,
+          "negative_cost_share": 0.011913852120971668,
+          "negative_cost_mean": 0.00986397949185944
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.18116446236172984,
+          "absolute_contribution_share": 0.023929126344325417,
+          "negative_cost_share": 0.21881296650446677,
+          "negative_cost_mean": 0.18116446236172984
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.48017768820184037,
+          "absolute_contribution_share": 0.0634243185386186,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.5851441708795171,
+          "absolute_contribution_share": 0.07728882702537891,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.8178599876379227,
+          "absolute_contribution_share": 0.1080271192320249,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.915289632372166,
+          "absolute_contribution_share": 0.25298122491319125,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.2198979219010002,
+          "absolute_contribution_share": 0.1611303404641436,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.10669471591796086,
+          "absolute_contribution_share": 0.01409278234919503,
+          "negative_cost_share": 0.12886736723091527,
+          "negative_cost_mean": 0.10669471591796086
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7245651060999616,
+          "absolute_contribution_share": 0.09570425536293342,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "B1_original",
+      "terrain": "rough",
+      "condition": "forward_turn",
+      "positive_mean": 6.8216619860536625,
+      "negative_mean": 1.0300780845785662,
+      "net_mean": 5.7915839014750965,
+      "absolute_mean": 7.8517400706322285,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.010167214231026407,
+          "absolute_contribution_share": 0.001294899492286394,
+          "negative_cost_share": 0.009870333505043067,
+          "negative_cost_mean": 0.010167214231026407
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.12736030370392523,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.01900195548450597,
+          "absolute_contribution_share": 0.002420094821475148,
+          "negative_cost_share": 0.018447101990603173,
+          "negative_cost_mean": 0.01900195548450597
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.028391973546853192,
+          "absolute_contribution_share": 0.003616010373681034,
+          "negative_cost_share": 0.027562933307594,
+          "negative_cost_mean": 0.028391973546853192
+        },
+        "leg/collision": {
+          "weighted_mean": -0.2026315789473684,
+          "absolute_contribution_share": 0.025807219434742745,
+          "negative_cost_share": 0.19671477529809855,
+          "negative_cost_mean": 0.2026315789473684
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -8.390882505583058e-05,
+          "absolute_contribution_share": 1.0686653442550114e-05,
+          "negative_cost_share": 8.145870328865411e-05,
+          "negative_cost_mean": 8.390882505583058e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.03871427275022382,
+          "absolute_contribution_share": 0.004930661535145103,
+          "negative_cost_share": 0.0375838233332213,
+          "negative_cost_mean": 0.03871427275022382
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": -1.1678510590603478e-05,
+          "absolute_contribution_share": 1.4873786556287662e-06,
+          "negative_cost_share": 1.1337500297738577e-05,
+          "negative_cost_mean": 1.1678510590603478e-05
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.057310528931649105,
+          "absolute_contribution_share": 0.007299086370167424,
+          "negative_cost_share": 0.05563707236339898,
+          "negative_cost_mean": 0.057310528931649105
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -3.973679114623289e-06,
+          "absolute_contribution_share": 5.060889788603669e-07,
+          "negative_cost_share": 3.8576484386123335e-06,
+          "negative_cost_mean": 3.973679114623289e-06
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.028691446318897713,
+          "absolute_contribution_share": 0.0036541513168796805,
+          "negative_cost_share": 0.02785366153152961,
+          "negative_cost_mean": 0.028691446318897713
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.2223274519833687,
+          "absolute_contribution_share": 0.028315691806321694,
+          "negative_cost_share": 0.21583553257938604,
+          "negative_cost_mean": 0.2223274519833687
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.04895041271960317,
+          "absolute_contribution_share": 0.006234339430401145,
+          "negative_cost_share": 0.047521069958138325,
+          "negative_cost_mean": 0.04895041271960317
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.03938003667587856,
+          "absolute_contribution_share": 0.005015453430911608,
+          "negative_cost_share": 0.03823014707859748,
+          "negative_cost_mean": 0.03938003667587856
+        },
+        "leg/roll": {
+          "weighted_mean": -0.016128143737393363,
+          "absolute_contribution_share": 0.0020540852845749784,
+          "negative_cost_share": 0.015657205001106143,
+          "negative_cost_mean": 0.016128143737393363
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.21285847798766458,
+          "absolute_contribution_share": 0.027109720402464246,
+          "negative_cost_share": 0.20664305082730786,
+          "negative_cost_mean": 0.21285847798766458
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.4685031361914738,
+          "absolute_contribution_share": 0.05966870171158755,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.5055793814634413,
+          "absolute_contribution_share": 0.06439074356962655,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.9097339867329911,
+          "absolute_contribution_share": 0.11586399684009643,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9767794291926915,
+          "absolute_contribution_share": 0.2518876773347196,
+          "negative_cost_share": 0.000474303962697923,
+          "negative_cost_mean": 0.0004885701174039002
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.2316607884278423,
+          "absolute_contribution_share": 0.156864692074386,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.10493646013196825,
+          "absolute_contribution_share": 0.01336473943202232,
+          "negative_cost_share": 0.10187233541125253,
+          "negative_cost_mean": 0.10493646013196825
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7289166939278182,
+          "absolute_contribution_share": 0.09283505151350804,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_70",
+      "terrain": "rough",
+      "condition": "stand",
+      "positive_mean": 5.207777338410041,
+      "negative_mean": 0.16684128883599278,
+      "net_mean": 5.040936049574048,
+      "absolute_mean": 5.374618627246035,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -7.512440780121327e-05,
+          "absolute_contribution_share": 1.3977625764994449e-05,
+          "negative_cost_share": 0.00045027467915967475,
+          "negative_cost_mean": 7.512440780121327e-05
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.1860597131358513,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.0006044658508580406,
+          "absolute_contribution_share": 0.00011246674281106529,
+          "negative_cost_share": 0.0036229991693017827,
+          "negative_cost_mean": 0.0006044658508580406
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.06890928708997211,
+          "absolute_contribution_share": 0.012821242188356232,
+          "negative_cost_share": 0.4130229847223901,
+          "negative_cost_mean": 0.06890928708997211
+        },
+        "leg/collision": {
+          "weighted_mean": -0.006578947368421052,
+          "absolute_contribution_share": 0.0012240770601042847,
+          "negative_cost_share": 0.03943236961498329,
+          "negative_cost_mean": 0.006578947368421052
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -7.119663954121517e-07,
+          "absolute_contribution_share": 1.3246826329275102e-07,
+          "negative_cost_share": 4.267327352715575e-06,
+          "negative_cost_mean": 7.119663954121517e-07
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.0009314967055581551,
+          "absolute_contribution_share": 0.0001733140098231408,
+          "negative_cost_share": 0.00558313060308368,
+          "negative_cost_mean": 0.0009314967055581547
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.01311311386786644,
+          "absolute_contribution_share": 0.002439822204572983,
+          "negative_cost_share": 0.07859633523184303,
+          "negative_cost_mean": 0.01311311386786644
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.0058576575504124965,
+          "absolute_contribution_share": 0.0010898740834778024,
+          "negative_cost_share": 0.035109160276091206,
+          "negative_cost_mean": 0.0058576575504124965
+        },
+        "leg/feet_height": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.013156482163549612,
+          "absolute_contribution_share": 0.002447891297226985,
+          "negative_cost_share": 0.07885627266091555,
+          "negative_cost_mean": 0.013156482163549612
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.004186956487556832,
+          "absolute_contribution_share": 0.0007790239229871157,
+          "negative_cost_share": 0.025095445598437367,
+          "negative_cost_mean": 0.004186956487556832
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.002300232190323467,
+          "absolute_contribution_share": 0.00042798054147743516,
+          "negative_cost_share": 0.013786948101225868,
+          "negative_cost_mean": 0.002300232190323467
+        },
+        "leg/roll": {
+          "weighted_mean": -0.008560241380394856,
+          "absolute_contribution_share": 0.0015927160556099104,
+          "negative_cost_share": 0.05130769151999112,
+          "negative_cost_mean": 0.008560241380394856
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.9559477161302379,
+          "absolute_contribution_share": 0.17786335783606425,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.015399003747770621,
+          "absolute_contribution_share": 0.0028651342198881004,
+          "negative_cost_share": 0.09229731953765982,
+          "negative_cost_mean": 0.015399003747770621
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.49863015272286965,
+          "absolute_contribution_share": 0.09277498317650285,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.990760423070506,
+          "absolute_contribution_share": 0.3704003132387043,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.027167568059112454,
+          "absolute_contribution_share": 0.0050547899196771795,
+          "negative_cost_share": 0.16283480095756475,
+          "negative_cost_mean": 0.027167568059112454
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7624390464864279,
+          "absolute_contribution_share": 0.14185919027283675,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_70",
+      "terrain": "rough",
+      "condition": "forward",
+      "positive_mean": 5.562596740349403,
+      "negative_mean": 0.7640569797913751,
+      "net_mean": 4.798539760558028,
+      "absolute_mean": 6.326653720140778,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.004639764919399903,
+          "absolute_contribution_share": 0.0007333679263382634,
+          "negative_cost_share": 0.00607253783699062,
+          "negative_cost_mean": 0.004639764919399903
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.15806144041304482,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.011754034803478345,
+          "absolute_contribution_share": 0.0018578596717028473,
+          "negative_cost_share": 0.015383714977236083,
+          "negative_cost_mean": 0.011754034803478345
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.09341630070029121,
+          "absolute_contribution_share": 0.014765515046746155,
+          "negative_cost_share": 0.12226352637443143,
+          "negative_cost_mean": 0.09341630070029121
+        },
+        "leg/collision": {
+          "weighted_mean": -0.04276315789473684,
+          "absolute_contribution_share": 0.006759206333452575,
+          "negative_cost_share": 0.055968545574196935,
+          "negative_cost_mean": 0.04276315789473684
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -2.7401772166910525e-05,
+          "absolute_contribution_share": 4.331163578571958e-06,
+          "negative_cost_share": 3.586351920296906e-05,
+          "negative_cost_mean": 2.7401772166910525e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.0390203499330413,
+          "absolute_contribution_share": 0.006167612715837565,
+          "negative_cost_share": 0.051069947615288803,
+          "negative_cost_mean": 0.0390203499330413
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.07747631918442877,
+          "absolute_contribution_share": 0.012908212432510125,
+          "negative_cost_share": 0.10414282808750074,
+          "negative_cost_mean": 0.0795710546954682
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.01938829146575843,
+          "absolute_contribution_share": 0.0030645412762257216,
+          "negative_cost_share": 0.025375452326935593,
+          "negative_cost_mean": 0.01938829146575843
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.028831109536695293,
+          "absolute_contribution_share": 0.004557086702076331,
+          "negative_cost_share": 0.03773424011461501,
+          "negative_cost_mean": 0.028831109536695293
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.048593424009159204,
+          "absolute_contribution_share": 0.007680746593489539,
+          "negative_cost_share": 0.06359921484184018,
+          "negative_cost_mean": 0.048593424009159204
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.01323300616781154,
+          "absolute_contribution_share": 0.002091628015878998,
+          "negative_cost_share": 0.017319397005475686,
+          "negative_cost_mean": 0.01323300616781154
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.009157203519424116,
+          "absolute_contribution_share": 0.0014474007784355792,
+          "negative_cost_share": 0.011984974630981684,
+          "negative_cost_mean": 0.009157203519424116
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.010584500304050797,
+          "absolute_contribution_share": 0.00167300136411058,
+          "negative_cost_share": 0.013853024818830767,
+          "negative_cost_mean": 0.010584500304050797
+        },
+        "leg/roll": {
+          "weighted_mean": -0.010437483646863085,
+          "absolute_contribution_share": 0.0016497636995107792,
+          "negative_cost_share": 0.013660608989807315,
+          "negative_cost_mean": 0.010437483646863085
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.0324168821109666,
+          "absolute_contribution_share": 0.005123859080159245,
+          "negative_cost_share": 0.04242730970119269,
+          "negative_cost_mean": 0.0324168821109666
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.475920269042265,
+          "absolute_contribution_share": 0.07522464324658422,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.06014820709987176,
+          "absolute_contribution_share": 0.009507112252467859,
+          "negative_cost_share": 0.07872214859720954,
+          "negative_cost_mean": 0.06014820709987176
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.13632456962667913,
+          "absolute_contribution_share": 0.021547657838881323,
+          "negative_cost_share": 0.1784219936894005,
+          "negative_cost_mean": 0.13632456962667913
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9777601162678757,
+          "absolute_contribution_share": 0.31295659932509884,
+          "negative_cost_share": 0.0014448641614861902,
+          "negative_cost_mean": 0.0011039585474339362
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.352406879592883,
+          "absolute_contribution_share": 0.21376337941296236,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.12264627903807865,
+          "absolute_contribution_share": 0.019385647526058935,
+          "negative_cost_share": 0.16051980713737748,
+          "negative_cost_mean": 0.12264627903807865
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7533107813879063,
+          "absolute_contribution_share": 0.11906938718484879,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_70",
+      "terrain": "rough",
+      "condition": "turn",
+      "positive_mean": 5.608306682281614,
+      "negative_mean": 0.5987559337610128,
+      "net_mean": 5.009550748520602,
+      "absolute_mean": 6.207062616042626,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.0020131884523494877,
+          "absolute_contribution_share": 0.0003243383508241481,
+          "negative_cost_share": 0.003362285597244755,
+          "negative_cost_mean": 0.0020131884523494877
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.16110680072977254,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.00761435011678429,
+          "absolute_contribution_share": 0.0012267235869514869,
+          "negative_cost_share": 0.012716951411162932,
+          "negative_cost_mean": 0.00761435011678429
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.07742282088845968,
+          "absolute_contribution_share": 0.012473342976813944,
+          "negative_cost_share": 0.1293061438274818,
+          "negative_cost_mean": 0.07742282088845968
+        },
+        "leg/collision": {
+          "weighted_mean": -0.004605263157894736,
+          "absolute_contribution_share": 0.0007419392138871103,
+          "negative_cost_share": 0.007691386253105392,
+          "negative_cost_mean": 0.004605263157894736
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -1.7151874607265485e-05,
+          "absolute_contribution_share": 2.763283644494766e-06,
+          "negative_cost_share": 2.864585324362143e-05,
+          "negative_cost_mean": 1.7151874607265485e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.017085403146314716,
+          "absolute_contribution_share": 0.0027525746400811537,
+          "negative_cost_share": 0.028534837290037075,
+          "negative_cost_mean": 0.017085403146314716
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.06888158335889641,
+          "absolute_contribution_share": 0.01187993090475295,
+          "negative_cost_share": 0.11909782460367534,
+          "negative_cost_mean": 0.07131052917947894
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.02460408922913202,
+          "absolute_contribution_share": 0.003963886100575315,
+          "negative_cost_share": 0.04109201736771846,
+          "negative_cost_mean": 0.02460408922913202
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.0198786616685366,
+          "absolute_contribution_share": 0.0032025875842074934,
+          "negative_cost_share": 0.03319994099043194,
+          "negative_cost_mean": 0.0198786616685366
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.08152112144437668,
+          "absolute_contribution_share": 0.01313360706780678,
+          "negative_cost_share": 0.13615083683983162,
+          "negative_cost_mean": 0.08152112144437668
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.013362106036809047,
+          "absolute_contribution_share": 0.0021527261546022856,
+          "negative_cost_share": 0.022316448628536503,
+          "negative_cost_mean": 0.013362106036809047
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.005583339400241631,
+          "absolute_contribution_share": 0.0008995139481614161,
+          "negative_cost_share": 0.009324900323192727,
+          "negative_cost_mean": 0.005583339400241631
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.0067568627083127155,
+          "absolute_contribution_share": 0.0010885765339065678,
+          "negative_cost_share": 0.011284836320318868,
+          "negative_cost_mean": 0.0067568627083127155
+        },
+        "leg/roll": {
+          "weighted_mean": -0.012199440043751408,
+          "absolute_contribution_share": 0.0019654127561434657,
+          "negative_cost_share": 0.020374645754443057,
+          "negative_cost_mean": 0.012199440043751408
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.02326697386950783,
+          "absolute_contribution_share": 0.0037484677227796227,
+          "negative_cost_share": 0.038858861445195465,
+          "negative_cost_mean": 0.02326697386950783
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.47645853118601067,
+          "absolute_contribution_share": 0.07676070963978474,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.0880009052059086,
+          "absolute_contribution_share": 0.014177544299047919,
+          "negative_cost_share": 0.1469729154133665,
+          "negative_cost_mean": 0.0880009052059086
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.09214771116549902,
+          "absolute_contribution_share": 0.014845622940444687,
+          "negative_cost_share": 0.15389861873549102,
+          "negative_cost_mean": 0.09214771116549902
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9516443517568864,
+          "absolute_contribution_share": 0.3144231776738828,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.4164988575169914,
+          "absolute_contribution_share": 0.2282075991719404,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.05136601617304809,
+          "absolute_contribution_share": 0.008275414531873531,
+          "negative_cost_share": 0.08578790334552293,
+          "negative_cost_mean": 0.05136601617304809
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7612759960011432,
+          "absolute_contribution_share": 0.12264674018811528,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_70",
+      "terrain": "rough",
+      "condition": "forward_turn",
+      "positive_mean": 5.5773829089195655,
+      "negative_mean": 0.7377092186942734,
+      "net_mean": 4.839673690225293,
+      "absolute_mean": 6.3150921276138385,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.004498730329593711,
+          "absolute_contribution_share": 0.0007123776246940612,
+          "negative_cost_share": 0.006098243339776002,
+          "negative_cost_mean": 0.004498730329593711
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.1583508173423672,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.011926817084301936,
+          "absolute_contribution_share": 0.0018886212335921205,
+          "negative_cost_share": 0.016167368906426435,
+          "negative_cost_mean": 0.011926817084301936
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.08203029987451277,
+          "absolute_contribution_share": 0.012989565031968579,
+          "negative_cost_share": 0.11119598047006152,
+          "negative_cost_mean": 0.08203029987451277
+        },
+        "leg/collision": {
+          "weighted_mean": -0.04013157894736842,
+          "absolute_contribution_share": 0.006354868327555526,
+          "negative_cost_share": 0.05440026765342623,
+          "negative_cost_mean": 0.04013157894736842
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -2.678674431743183e-05,
+          "absolute_contribution_share": 4.241702856606341e-06,
+          "negative_cost_share": 3.631070839109709e-05,
+          "negative_cost_mean": 2.678674431743183e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.037577360375818034,
+          "absolute_contribution_share": 0.005950405729079468,
+          "negative_cost_share": 0.05093790266350339,
+          "negative_cost_mean": 0.037577360375818034
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.06743158265164025,
+          "absolute_contribution_share": 0.011542941198644954,
+          "negative_cost_share": 0.09510950669227534,
+          "negative_cost_mean": 0.07016315987235622
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.024028644798133523,
+          "absolute_contribution_share": 0.0038049555434138634,
+          "negative_cost_share": 0.03257197306096244,
+          "negative_cost_mean": 0.024028644798133523
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.026395706548412962,
+          "absolute_contribution_share": 0.004179781706270467,
+          "negative_cost_share": 0.03578063806106787,
+          "negative_cost_mean": 0.026395706548412962
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.05055473221269877,
+          "absolute_contribution_share": 0.008005383166405351,
+          "negative_cost_share": 0.0685293485991396,
+          "negative_cost_mean": 0.05055473221269877
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.012601110667292666,
+          "absolute_contribution_share": 0.0019953961735874157,
+          "negative_cost_share": 0.01708140599028478,
+          "negative_cost_mean": 0.012601110667292666
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.008226519888326502,
+          "absolute_contribution_share": 0.0013026761481997411,
+          "negative_cost_share": 0.011151439727006846,
+          "negative_cost_mean": 0.008226519888326502
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.009792480489973606,
+          "absolute_contribution_share": 0.0015506472893965053,
+          "negative_cost_share": 0.013274173945265385,
+          "negative_cost_mean": 0.009792480489973608
+        },
+        "leg/roll": {
+          "weighted_mean": -0.011201375767434867,
+          "absolute_contribution_share": 0.001773747008132297,
+          "negative_cost_share": 0.015183998631955579,
+          "negative_cost_mean": 0.011201375767434867
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.032111294430686894,
+          "absolute_contribution_share": 0.0050848497190206735,
+          "negative_cost_share": 0.043528389800419016,
+          "negative_cost_mean": 0.032111294430686894
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.47815157847220113,
+          "absolute_contribution_share": 0.07571569326461608,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.059225742082891025,
+          "absolute_contribution_share": 0.009378444666534027,
+          "negative_cost_share": 0.08028331567784809,
+          "negative_cost_mean": 0.059225742082891025
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.13571053618622644,
+          "absolute_contribution_share": 0.021489874327059857,
+          "negative_cost_share": 0.1839620988150733,
+          "negative_cost_mean": 0.13571053618622644
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9824517471013563,
+          "absolute_contribution_share": 0.31417232999440825,
+          "negative_cost_share": 0.0010678060680988067,
+          "negative_cost_mean": 0.0007877303802141749
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.357698779466905,
+          "absolute_contribution_share": 0.21499271143331877,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.12071861201371348,
+          "absolute_contribution_share": 0.01911589088080764,
+          "negative_cost_share": 0.1636398311890183,
+          "negative_cost_mean": 0.12071861201371348
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.755561496278173,
+          "absolute_contribution_share": 0.11964378048807063,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_200_relabel",
+      "terrain": "rough",
+      "condition": "stand",
+      "positive_mean": 5.207777338410041,
+      "negative_mean": 0.1540887396416052,
+      "net_mean": 5.053688598768436,
+      "absolute_mean": 5.361866078051647,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -7.512440780121327e-05,
+          "absolute_contribution_share": 1.4010869855315632e-05,
+          "negative_cost_share": 0.00048753989406328483,
+          "negative_cost_mean": 7.512440780121327e-05
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.1865022336334391,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.0006044658508580406,
+          "absolute_contribution_share": 0.00011273423134016184,
+          "negative_cost_share": 0.003922842462492503,
+          "negative_cost_mean": 0.0006044658508580406
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.06890928708997211,
+          "absolute_contribution_share": 0.012851735960367707,
+          "negative_cost_share": 0.44720520948025233,
+          "negative_cost_mean": 0.06890928708997211
+        },
+        "leg/collision": {
+          "weighted_mean": -0.006578947368421052,
+          "absolute_contribution_share": 0.0012269883791673623,
+          "negative_cost_share": 0.0426958347749681,
+          "negative_cost_mean": 0.006578947368421052
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -7.119663954121517e-07,
+          "absolute_contribution_share": 1.3278332301631458e-07,
+          "negative_cost_share": 4.6204959367447196e-06,
+          "negative_cost_mean": 7.119663954121517e-07
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.0009314967055581551,
+          "absolute_contribution_share": 0.0001737262162087858,
+          "negative_cost_share": 0.006045196473958589,
+          "negative_cost_mean": 0.0009314967055581547
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.0003605646734788599,
+          "absolute_contribution_share": 6.7246116973119e-05,
+          "negative_cost_share": 0.002339980678130646,
+          "negative_cost_mean": 0.0003605646734788599
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.0058576575504124965,
+          "absolute_contribution_share": 0.0010924662170117099,
+          "negative_cost_share": 0.03801483199899496,
+          "negative_cost_mean": 0.0058576575504124965
+        },
+        "leg/feet_height": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.013156482163549612,
+          "absolute_contribution_share": 0.002453713310260504,
+          "negative_cost_share": 0.08538250227855883,
+          "negative_cost_mean": 0.013156482163549612
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.004186956487556832,
+          "absolute_contribution_share": 0.0007808767370553678,
+          "negative_cost_share": 0.027172371565211507,
+          "negative_cost_mean": 0.004186956487556832
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.002300232190323467,
+          "absolute_contribution_share": 0.0004289984413708646,
+          "negative_cost_share": 0.014927970698401289,
+          "negative_cost_mean": 0.002300232190323467
+        },
+        "leg/roll": {
+          "weighted_mean": -0.008560241380394856,
+          "absolute_contribution_share": 0.0015965041378850344,
+          "negative_cost_share": 0.05555397104489991,
+          "negative_cost_mean": 0.008560241380394856
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.9559477161302379,
+          "absolute_contribution_share": 0.17828638429507412,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.015399003747770621,
+          "absolute_contribution_share": 0.0028719485946889205,
+          "negative_cost_share": 0.09993594459651721,
+          "negative_cost_mean": 0.015399003747770621
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.49863015272286965,
+          "absolute_contribution_share": 0.09299563723979805,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.990760423070506,
+          "absolute_contribution_share": 0.37128126553169954,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.027167568059112454,
+          "absolute_contribution_share": 0.005066812125412948,
+          "negative_cost_share": 0.17631118355761405,
+          "negative_cost_mean": 0.027167568059112454
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7624390464864279,
+          "absolute_contribution_share": 0.1421965851790683,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_200_relabel",
+      "terrain": "rough",
+      "condition": "forward",
+      "positive_mean": 5.562596740349403,
+      "negative_mean": 0.7460515665830989,
+      "net_mean": 4.816545173766305,
+      "absolute_mean": 6.308648306932502,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.004639764919399903,
+          "absolute_contribution_share": 0.0007354610201207948,
+          "negative_cost_share": 0.006219094131321153,
+          "negative_cost_mean": 0.004639764919399903
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.15851256106654596,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.011754034803478345,
+          "absolute_contribution_share": 0.0018631621595646675,
+          "negative_cost_share": 0.015754989775454243,
+          "negative_cost_mean": 0.011754034803478345
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.09341630070029121,
+          "absolute_contribution_share": 0.014807657069365729,
+          "negative_cost_share": 0.12521426786641032,
+          "negative_cost_mean": 0.09341630070029121
+        },
+        "leg/collision": {
+          "weighted_mean": -0.04276315789473684,
+          "absolute_contribution_share": 0.00677849767718782,
+          "negative_cost_share": 0.057319305809638926,
+          "negative_cost_mean": 0.04276315789473684
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -2.7401772166910525e-05,
+          "absolute_contribution_share": 4.343525083938984e-06,
+          "negative_cost_share": 3.67290592155849e-05,
+          "negative_cost_mean": 2.7401772166910525e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.0390203499330413,
+          "absolute_contribution_share": 0.006185215601599201,
+          "negative_cost_share": 0.052302483743521526,
+          "negative_cost_mean": 0.0390203499330413
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.07747631918442877,
+          "absolute_contribution_share": 0.012945053557156772,
+          "negative_cost_share": 0.10665623967509648,
+          "negative_cost_mean": 0.0795710546954682
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.0013828782574821735,
+          "absolute_contribution_share": 0.0002192035742367417,
+          "negative_cost_share": 0.001853596077568375,
+          "negative_cost_mean": 0.0013828782574821735
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.028831109536695293,
+          "absolute_contribution_share": 0.004570093011051688,
+          "negative_cost_share": 0.03864492861899774,
+          "negative_cost_mean": 0.028831109536695293
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.048593424009159204,
+          "absolute_contribution_share": 0.007702668090684409,
+          "negative_cost_share": 0.06513413574307753,
+          "negative_cost_mean": 0.048593424009159204
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.01323300616781154,
+          "absolute_contribution_share": 0.002097597698269206,
+          "negative_cost_share": 0.017737388084872525,
+          "negative_cost_mean": 0.01323300616781154
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.009157203519424116,
+          "absolute_contribution_share": 0.0014515317820715046,
+          "negative_cost_share": 0.012274223297142747,
+          "negative_cost_mean": 0.009157203519424116
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.010584500304050797,
+          "absolute_contribution_share": 0.0016777762508047261,
+          "negative_cost_share": 0.014187357520777813,
+          "negative_cost_mean": 0.010584500304050797
+        },
+        "leg/roll": {
+          "weighted_mean": -0.010437483646863085,
+          "absolute_contribution_share": 0.0016544722639544596,
+          "negative_cost_share": 0.01399029787534198,
+          "negative_cost_mean": 0.010437483646863085
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.0324168821109666,
+          "absolute_contribution_share": 0.0051384830052016136,
+          "negative_cost_share": 0.04345126203465434,
+          "negative_cost_mean": 0.0324168821109666
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.475920269042265,
+          "absolute_contribution_share": 0.075439340709369,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.06014820709987176,
+          "absolute_contribution_share": 0.009534246350961674,
+          "negative_cost_share": 0.08062205053110381,
+          "negative_cost_mean": 0.06014820709987176
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.13632456962667913,
+          "absolute_contribution_share": 0.02160915666781957,
+          "negative_cost_share": 0.1827280790402236,
+          "negative_cost_mean": 0.13632456962667913
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9777601162678757,
+          "absolute_contribution_share": 0.3138498037982208,
+          "negative_cost_share": 0.0014797349095988688,
+          "negative_cost_mean": 0.0011039585474339362
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.352406879592883,
+          "absolute_contribution_share": 0.21437347808828372,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.12264627903807865,
+          "absolute_contribution_share": 0.019440975795608075,
+          "negative_cost_share": 0.16439383620598255,
+          "negative_cost_mean": 0.12264627903807865
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7533107813879063,
+          "absolute_contribution_share": 0.11940922123683795,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_200_relabel",
+      "terrain": "rough",
+      "condition": "turn",
+      "positive_mean": 5.608306682281614,
+      "negative_mean": 0.5756434155732321,
+      "net_mean": 5.032663266708382,
+      "absolute_mean": 6.183950097854846,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.0020131884523494877,
+          "absolute_contribution_share": 0.000325550565656706,
+          "negative_cost_share": 0.003497283905079905,
+          "negative_cost_mean": 0.0020131884523494877
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.16170893751986948,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.00761435011678429,
+          "absolute_contribution_share": 0.0012313084672894816,
+          "negative_cost_share": 0.01322754662137816,
+          "negative_cost_mean": 0.00761435011678429
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.07742282088845968,
+          "absolute_contribution_share": 0.012519962105663971,
+          "negative_cost_share": 0.1344978832275206,
+          "negative_cost_mean": 0.07742282088845968
+        },
+        "leg/collision": {
+          "weighted_mean": -0.004605263157894736,
+          "absolute_contribution_share": 0.0007447122122625567,
+          "negative_cost_share": 0.008000201224066403,
+          "negative_cost_mean": 0.004605263157894736
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -1.7151874607265485e-05,
+          "absolute_contribution_share": 2.77361141921493e-06,
+          "negative_cost_share": 2.9796005900954256e-05,
+          "negative_cost_mean": 1.7151874607265485e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.017085403146314716,
+          "absolute_contribution_share": 0.002762862389889188,
+          "negative_cost_share": 0.029680532572931254,
+          "negative_cost_mean": 0.017085403146314716
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.06888158335889641,
+          "absolute_contribution_share": 0.011924332155532921,
+          "negative_cost_share": 0.12387969227176364,
+          "negative_cost_mean": 0.07131052917947894
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.0014915710413513233,
+          "absolute_contribution_share": 0.00024120036833232778,
+          "negative_cost_share": 0.002591137153659615,
+          "negative_cost_mean": 0.0014915710413513233
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.0198786616685366,
+          "absolute_contribution_share": 0.003214557257736009,
+          "negative_cost_share": 0.03453294371263017,
+          "negative_cost_mean": 0.0198786616685366
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.08152112144437668,
+          "absolute_contribution_share": 0.013182693934198398,
+          "negative_cost_share": 0.14161739583731198,
+          "negative_cost_mean": 0.08152112144437668
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.013362106036809047,
+          "absolute_contribution_share": 0.0021607719702402247,
+          "negative_cost_share": 0.023212470907016135,
+          "negative_cost_mean": 0.013362106036809047
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.005583339400241631,
+          "absolute_contribution_share": 0.0009028758822258994,
+          "negative_cost_share": 0.009699302118624391,
+          "negative_cost_mean": 0.005583339400241631
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.0067568627083127155,
+          "absolute_contribution_share": 0.0010926450895288769,
+          "negative_cost_share": 0.01173793102729084,
+          "negative_cost_mean": 0.0067568627083127155
+        },
+        "leg/roll": {
+          "weighted_mean": -0.012199440043751408,
+          "absolute_contribution_share": 0.00197275848781239,
+          "negative_cost_share": 0.02119270317997657,
+          "negative_cost_mean": 0.012199440043751408
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.02326697386950783,
+          "absolute_contribution_share": 0.0037624776237406773,
+          "negative_cost_share": 0.04041907410047993,
+          "negative_cost_mean": 0.02326697386950783
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.47645853118601067,
+          "absolute_contribution_share": 0.07704760285036738,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.0880009052059086,
+          "absolute_contribution_share": 0.01423053288163423,
+          "negative_cost_share": 0.15287398904454821,
+          "negative_cost_mean": 0.0880009052059086
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.09214771116549902,
+          "absolute_contribution_share": 0.01490110846746066,
+          "negative_cost_share": 0.16007776458927672,
+          "negative_cost_mean": 0.09214771116549902
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9516443517568864,
+          "absolute_contribution_share": 0.3155983345392605,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.4164988575169914,
+          "absolute_contribution_share": 0.22906052524718165,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.05136601617304809,
+          "absolute_contribution_share": 0.008306343899972039,
+          "negative_cost_share": 0.08923235250054454,
+          "negative_cost_mean": 0.05136601617304809
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.7612759960011432,
+          "absolute_contribution_share": 0.12310513247272525,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    },
+    {
+      "model": "AS2_200_relabel",
+      "terrain": "rough",
+      "condition": "forward_turn",
+      "positive_mean": 5.5773829089195655,
+      "negative_mean": 0.7147901120389761,
+      "net_mean": 4.862592796880589,
+      "absolute_mean": 6.292173020958542,
+      "terms": {
+        "leg/action_rate": {
+          "weighted_mean": -0.004498730329593711,
+          "absolute_contribution_share": 0.0007149724450692839,
+          "negative_cost_share": 0.006293778066908127,
+          "negative_cost_mean": 0.004498730329593711
+        },
+        "leg/alive": {
+          "weighted_mean": 1.0,
+          "absolute_contribution_share": 0.15892760683298268,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/ang_vel_xy": {
+          "weighted_mean": -0.011926817084301936,
+          "absolute_contribution_share": 0.001895500496342839,
+          "negative_cost_share": 0.01668576115341057,
+          "negative_cost_mean": 0.011926817084301936
+        },
+        "leg/base_height": {
+          "weighted_mean": -0.08203029987451277,
+          "absolute_contribution_share": 0.013036879246848234,
+          "negative_cost_share": 0.11476138028898729,
+          "negative_cost_mean": 0.08203029987451277
+        },
+        "leg/collision": {
+          "weighted_mean": -0.04013157894736842,
+          "absolute_contribution_share": 0.006378015800534174,
+          "negative_cost_share": 0.05614456365784216,
+          "negative_cost_mean": 0.04013157894736842
+        },
+        "leg/delta_torques": {
+          "weighted_mean": -2.678674431743183e-05,
+          "absolute_contribution_share": 4.257153169216439e-06,
+          "negative_cost_share": 3.7474978831228155e-05,
+          "negative_cost_mean": 2.678674431743183e-05
+        },
+        "leg/dof_acc": {
+          "weighted_mean": -0.037577360375818034,
+          "absolute_contribution_share": 0.005972079955629311,
+          "negative_cost_share": 0.05257118102631086,
+          "negative_cost_mean": 0.037577360375818034
+        },
+        "leg/dof_pos_limits": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/feet_air_time": {
+          "weighted_mean": -0.06743158265164025,
+          "absolute_contribution_share": 0.011584986116921415,
+          "negative_cost_share": 0.09815910809427979,
+          "negative_cost_mean": 0.07016315987235622
+        },
+        "leg/feet_contact_forces": {
+          "weighted_mean": -0.001109538142836276,
+          "absolute_contribution_share": 0.00017633624173088146,
+          "negative_cost_share": 0.0015522572628645637,
+          "negative_cost_mean": 0.001109538142836276
+        },
+        "leg/feet_drag": {
+          "weighted_mean": -0.026395706548412962,
+          "absolute_contribution_share": 0.004195006472404962,
+          "negative_cost_share": 0.03692791226940428,
+          "negative_cost_mean": 0.026395706548412962
+        },
+        "leg/feet_height": {
+          "weighted_mean": -0.05055473221269877,
+          "absolute_contribution_share": 0.008034542604646516,
+          "negative_cost_share": 0.07072668096721255,
+          "negative_cost_mean": 0.05055473221269877
+        },
+        "leg/feet_jerk": {
+          "weighted_mean": -0.012601110667292666,
+          "absolute_contribution_share": 0.0020026643617903927,
+          "negative_cost_share": 0.01762910602015372,
+          "negative_cost_mean": 0.012601110667292666
+        },
+        "leg/hip_pos": {
+          "weighted_mean": -0.008226519888326502,
+          "absolute_contribution_share": 0.001307421118415667,
+          "negative_cost_share": 0.011509000683934931,
+          "negative_cost_mean": 0.008226519888326502
+        },
+        "leg/lin_vel_z": {
+          "weighted_mean": -0.009792480489973606,
+          "absolute_contribution_share": 0.0015562954892301792,
+          "negative_cost_share": 0.01369979847936067,
+          "negative_cost_mean": 0.009792480489973608
+        },
+        "leg/roll": {
+          "weighted_mean": -0.011201375767434867,
+          "absolute_contribution_share": 0.0017802078439553882,
+          "negative_cost_share": 0.01567085998921048,
+          "negative_cost_mean": 0.011201375767434867
+        },
+        "leg/stand_still": {
+          "weighted_mean": 0.0,
+          "absolute_contribution_share": 0.0,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/torques": {
+          "weighted_mean": -0.032111294430686894,
+          "absolute_contribution_share": 0.005103371176178353,
+          "negative_cost_share": 0.044924088749755856,
+          "negative_cost_mean": 0.032111294430686894
+        },
+        "leg/tracking_ang_vel": {
+          "weighted_mean": 0.47815157847220113,
+          "absolute_contribution_share": 0.07599148607000004,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/tracking_contacts_shaped_force": {
+          "weighted_mean": -0.059225742082891025,
+          "absolute_contribution_share": 0.009412605452141341,
+          "negative_cost_share": 0.08285752850434165,
+          "negative_cost_mean": 0.059225742082891025
+        },
+        "leg/tracking_contacts_shaped_vel": {
+          "weighted_mean": -0.13571053618622644,
+          "absolute_contribution_share": 0.021568150738097865,
+          "negative_cost_share": 0.18986067924065855,
+          "negative_cost_mean": 0.13571053618622644
+        },
+        "leg/tracking_lin_vel_max": {
+          "weighted_mean": 1.9824517471013563,
+          "absolute_contribution_share": 0.31531669603699813,
+          "negative_cost_share": 0.0011020443161519579,
+          "negative_cost_mean": 0.0007877303802141749
+        },
+        "leg/walking_dof": {
+          "weighted_mean": 1.357698779466905,
+          "absolute_contribution_share": 0.21577581782073676,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        },
+        "leg/work": {
+          "weighted_mean": -0.12071861201371348,
+          "absolute_contribution_share": 0.019185520107538837,
+          "negative_cost_share": 0.16888679625038086,
+          "negative_cost_mean": 0.12071861201371348
+        },
+        "arm/tracking_ee_world": {
+          "weighted_mean": 0.755561496278173,
+          "absolute_contribution_share": 0.12007958041863759,
+          "negative_cost_share": -0.0,
+          "negative_cost_mean": -0.0
+        }
+      }
+    }
+  ],
+  "config_modified": false
+}

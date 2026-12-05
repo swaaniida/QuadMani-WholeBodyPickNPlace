@@ -1,0 +1,261 @@
+{
+  "root": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110",
+  "complete": true,
+  "passed": true,
+  "groups": [
+    {
+      "group": "flat",
+      "completed": true,
+      "robot": "loaded",
+      "trials": 112,
+      "expected_trials": 112,
+      "steps": 900,
+      "finite_arrays": [
+        "qpos",
+        "vel_b",
+        "omega_b",
+        "force",
+        "torque",
+        "com_relative"
+      ],
+      "checks": {
+        "repeat_count_is_8": true,
+        "trial_csv_count": true,
+        "summary_case_count": true,
+        "stored_trial_dimensions": true,
+        "all_numeric_arrays_finite": true,
+        "duration_matches_steps": true,
+        "no_valid_samples_at_or_after_first_done": true,
+        "checkpoint_sha256_matches": true,
+        "robot_mass_matches_reference": true,
+        "as2_payload_is_none": true
+      },
+      "flat_stand_vertical_force": {
+        "mean_sum_abs_fz_N": 228.84873962402344,
+        "model_weight_N": 228.84830863461005,
+        "relative_error": 1.8832973508071616e-06,
+        "tolerance": 0.01,
+        "passed": true,
+        "samples": 5608
+      },
+      "ccd_warnings": 0,
+      "videos": [
+        {
+          "file": "forward_0p8.mp4",
+          "trial": 0,
+          "expected_fps": 12.5,
+          "expected_frames": 225,
+          "recorded_failure": false,
+          "actual_fps": 12.5,
+          "actual_frames": 225,
+          "fps_passed": true,
+          "frame_count_passed": true,
+          "passed": true
+        },
+        {
+          "file": "forward_1p5.mp4",
+          "trial": 0,
+          "expected_fps": 12.5,
+          "expected_frames": 225,
+          "recorded_failure": false,
+          "actual_fps": 12.5,
+          "actual_frames": 225,
+          "fps_passed": true,
+          "frame_count_passed": true,
+          "passed": true
+        },
+        {
+          "file": "friction_0p3.mp4",
+          "trial": 0,
+          "expected_fps": 12.5,
+          "expected_frames": 225,
+          "recorded_failure": false,
+          "actual_fps": 12.5,
+          "actual_frames": 225,
+          "fps_passed": true,
+          "frame_count_passed": true,
+          "passed": true
+        },
+        {
+          "file": "push_lateral_0p5.mp4",
+          "trial": 0,
+          "expected_fps": 12.5,
+          "expected_frames": 225,
+          "recorded_failure": false,
+          "actual_fps": 12.5,
+          "actual_frames": 225,
+          "fps_passed": true,
+          "frame_count_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "group": "flat_limits",
+      "completed": true,
+      "robot": "loaded",
+      "trials": 40,
+      "expected_trials": 40,
+      "steps": 900,
+      "finite_arrays": [
+        "qpos",
+        "vel_b",
+        "omega_b",
+        "force",
+        "torque",
+        "com_relative"
+      ],
+      "checks": {
+        "repeat_count_is_8": true,
+        "trial_csv_count": true,
+        "summary_case_count": true,
+        "stored_trial_dimensions": true,
+        "all_numeric_arrays_finite": true,
+        "duration_matches_steps": true,
+        "no_valid_samples_at_or_after_first_done": true,
+        "checkpoint_sha256_matches": true,
+        "robot_mass_matches_reference": true,
+        "as2_payload_is_none": true
+      },
+      "flat_stand_vertical_force": null,
+      "ccd_warnings": 0,
+      "videos": [
+        {
+          "file": "fast_diagonal.mp4",
+          "trial": 0,
+          "expected_fps": 12.5,
+          "expected_frames": 225,
+          "recorded_failure": false,
+          "actual_fps": 12.5,
+          "actual_frames": 225,
+          "fps_passed": true,
+          "frame_count_passed": true,
+          "passed": true
+        },
+        {
+          "file": "forward_2p0.mp4",
+          "trial": 0,
+          "expected_fps": 12.5,
+          "expected_frames": 225,
+          "recorded_failure": false,
+          "actual_fps": 12.5,
+          "actual_frames": 225,
+          "fps_passed": true,
+          "frame_count_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "group": "rough",
+      "completed": true,
+      "robot": "loaded",
+      "trials": 32,
+      "expected_trials": 32,
+      "steps": 600,
+      "finite_arrays": [
+        "qpos",
+        "vel_b",
+        "omega_b",
+        "force",
+        "torque",
+        "com_relative"
+      ],
+      "checks": {
+        "repeat_count_is_8": true,
+        "trial_csv_count": true,
+        "summary_case_count": true,
+        "stored_trial_dimensions": true,
+        "all_numeric_arrays_finite": true,
+        "duration_matches_steps": true,
+        "no_valid_samples_at_or_after_first_done": true,
+        "checkpoint_sha256_matches": true,
+        "robot_mass_matches_reference": true,
+        "as2_payload_is_none": true
+      },
+      "flat_stand_vertical_force": null,
+      "ccd_warnings": 4386,
+      "videos": [],
+      "passed": true
+    },
+    {
+      "group": "slope",
+      "completed": true,
+      "robot": "loaded",
+      "trials": 32,
+      "expected_trials": 32,
+      "steps": 600,
+      "finite_arrays": [
+        "qpos",
+        "vel_b",
+        "omega_b",
+        "force",
+        "torque",
+        "com_relative"
+      ],
+      "checks": {
+        "repeat_count_is_8": true,
+        "trial_csv_count": true,
+        "summary_case_count": true,
+        "stored_trial_dimensions": true,
+        "all_numeric_arrays_finite": true,
+        "duration_matches_steps": true,
+        "no_valid_samples_at_or_after_first_done": true,
+        "checkpoint_sha256_matches": true,
+        "robot_mass_matches_reference": true,
+        "as2_payload_is_none": true
+      },
+      "flat_stand_vertical_force": null,
+      "ccd_warnings": 121,
+      "videos": [],
+      "passed": true
+    },
+    {
+      "group": "stairs",
+      "completed": true,
+      "robot": "loaded",
+      "trials": 32,
+      "expected_trials": 32,
+      "steps": 600,
+      "finite_arrays": [
+        "qpos",
+        "vel_b",
+        "omega_b",
+        "force",
+        "torque",
+        "com_relative"
+      ],
+      "checks": {
+        "repeat_count_is_8": true,
+        "trial_csv_count": true,
+        "summary_case_count": true,
+        "stored_trial_dimensions": true,
+        "all_numeric_arrays_finite": true,
+        "duration_matches_steps": true,
+        "no_valid_samples_at_or_after_first_done": true,
+        "checkpoint_sha256_matches": true,
+        "robot_mass_matches_reference": true,
+        "as2_payload_is_none": true
+      },
+      "flat_stand_vertical_force": null,
+      "ccd_warnings": 0,
+      "videos": [
+        {
+          "file": "forward_0p3.mp4",
+          "trial": 0,
+          "expected_fps": 12.5,
+          "expected_frames": 150,
+          "recorded_failure": false,
+          "actual_fps": 12.5,
+          "actual_frames": 150,
+          "fps_passed": true,
+          "frame_count_passed": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

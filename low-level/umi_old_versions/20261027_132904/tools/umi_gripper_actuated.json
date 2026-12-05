@@ -1,0 +1,24 @@
+{
+  "_note": "PROVISIONAL fit, not CAD-verified. PLA U-back against finger rail; TPU long +X inserted in PLA +Z slot.",
+  "stl_scale_to_m": 0.001,
+  "pla_slot_y_min_mm": 7.5,
+  "pla_slot_y_max_mm": 29.5,
+  "tpu_insertion_start_mm": 8.0,
+  "finger_mount_offset_y_m": 0.0,
+  "pla_mass_kg_each": 0.023,
+  "tpu_mass_kg_each": 0.055,
+  "open_finger1_m": 0.05,
+  "open_finger2_m": -0.05,
+  "plaframe_to_finger_rail_xyz_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "finger_mount_rpy_rad": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "gripper_base_joint_rpy_override_rad": null,
+  "keep_official_chassis": true
+}

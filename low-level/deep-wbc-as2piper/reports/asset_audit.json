@@ -1,0 +1,2741 @@
+[
+  {
+    "path": "/data/team/users/suhwan/deep-wbc-as2piper/resources/robots/as2piper/urdf/as2piper.urdf",
+    "sha256": "b86f1b013a11fc24dbbd708faecb5876ae2f4879ccffa606db11bec3c3acee46",
+    "mass_kg": 21.809554081330003,
+    "dof_count_xml": 18,
+    "joints_xml_order_not_simulator_order": [
+      {
+        "name": "FL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "FR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "piper_joint1",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.6179938",
+          "upper": "2.6179938",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint2",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0",
+          "upper": "3.1415926",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint3",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "0",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint4",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.7453292",
+          "upper": "1.7453292",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint5",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.2217304",
+          "upper": "1.2217304",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint6",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "2.9670597",
+          "effort": "100",
+          "velocity": "5"
+        }
+      }
+    ],
+    "mount_and_tcp_joints": [
+      "<joint name=\"as2_to_piper\" type=\"fixed\"><parent link=\"base_link\" /><child link=\"piper_base_link\" /><origin xyz=\"0 0 0.15\" rpy=\"0 0 0\" /></joint>"
+    ],
+    "missing_relative_meshes": [],
+    "non_positive_definite_inertias": [],
+    "candidate_pose_limit_violations": []
+  },
+  {
+    "path": "/data/team/users/suhwan/deep-wbc-as2piper/resources/robots/as2piper/urdf/as2piper_study_plate_only_current.urdf",
+    "sha256": "71e29067a33977cd63b8b9df9230c6d473fb078f705717bb279f5867e9f73504",
+    "mass_kg": 22.72772408133,
+    "dof_count_xml": 20,
+    "joints_xml_order_not_simulator_order": [
+      {
+        "name": "FL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "FR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "piper_joint1",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.6179938",
+          "upper": "2.6179938",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint2",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0",
+          "upper": "3.1415926",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint3",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "0",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint4",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.7453292",
+          "upper": "1.7453292",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint5",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.2217304",
+          "upper": "1.2217304",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint6",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "2.9670597",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_gripper_joint1",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0.016800",
+          "upper": "0.05",
+          "effort": "10",
+          "velocity": "3"
+        }
+      },
+      {
+        "name": "piper_gripper_joint2",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 -1"
+        },
+        "limit": {
+          "lower": "-0.05",
+          "upper": "-0.016800",
+          "effort": "10",
+          "velocity": "3"
+        }
+      }
+    ],
+    "mount_and_tcp_joints": [
+      "<joint name=\"piper_umi_tcp_joint\" type=\"fixed\"><parent link=\"piper_gripper_base\" /><child link=\"piper_umi_nominal_tcp\" /><origin xyz=\"0 0 0.183851719307\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"as2_assumed_interface_fixed\" type=\"fixed\"><parent link=\"base_link\" /><child link=\"as2_assumed_mount_interface\" /><origin xyz=\"-0.02 0 0.07602847822\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"mount_plate_fixed\" type=\"fixed\"><parent link=\"as2_assumed_mount_interface\" /><child link=\"mount_plate\" /><origin xyz=\"0 0 0.003\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"plate_to_piper_fixed\" type=\"fixed\"><parent link=\"mount_plate\" /><child link=\"piper_base_link\" /><origin xyz=\"0 0 0.003\" rpy=\"0 0 0\" /></joint>"
+    ],
+    "missing_relative_meshes": [],
+    "non_positive_definite_inertias": [],
+    "candidate_pose_limit_violations": []
+  },
+  {
+    "path": "/data/team/users/suhwan/deep-wbc-as2piper/resources/robots/as2piper/urdf/as2piper_study_plate_only_forward.urdf",
+    "sha256": "029cd5dcfc32ff49d8c1617eb03755c5e9be4f1e2dd86aaad058debf2b797d53",
+    "mass_kg": 22.72772408133,
+    "dof_count_xml": 20,
+    "joints_xml_order_not_simulator_order": [
+      {
+        "name": "FL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "FR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "piper_joint1",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.6179938",
+          "upper": "2.6179938",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint2",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0",
+          "upper": "3.1415926",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint3",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "0",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint4",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.7453292",
+          "upper": "1.7453292",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint5",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.2217304",
+          "upper": "1.2217304",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint6",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "2.9670597",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_gripper_joint1",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0.016800",
+          "upper": "0.05",
+          "effort": "10",
+          "velocity": "3"
+        }
+      },
+      {
+        "name": "piper_gripper_joint2",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 -1"
+        },
+        "limit": {
+          "lower": "-0.05",
+          "upper": "-0.016800",
+          "effort": "10",
+          "velocity": "3"
+        }
+      }
+    ],
+    "mount_and_tcp_joints": [
+      "<joint name=\"piper_umi_tcp_joint\" type=\"fixed\"><parent link=\"piper_gripper_base\" /><child link=\"piper_umi_nominal_tcp\" /><origin xyz=\"0 0 0.183851719307\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"as2_assumed_interface_fixed\" type=\"fixed\"><parent link=\"base_link\" /><child link=\"as2_assumed_mount_interface\" /><origin xyz=\"-0.02 0 0.07602847822\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"mount_plate_fixed\" type=\"fixed\"><parent link=\"as2_assumed_mount_interface\" /><child link=\"mount_plate\" /><origin xyz=\"0 0 0.003\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"plate_to_piper_fixed\" type=\"fixed\"><parent link=\"mount_plate\" /><child link=\"piper_base_link\" /><origin xyz=\"0.02500000089 0 0.003\" rpy=\"0 0 0\" /></joint>"
+    ],
+    "missing_relative_meshes": [],
+    "non_positive_definite_inertias": [],
+    "candidate_pose_limit_violations": []
+  },
+  {
+    "path": "/data/team/users/suhwan/deep-wbc-as2piper/resources/robots/as2piper/urdf/as2piper_study_profiles_cantilever.urdf",
+    "sha256": "dae490934d9e3e4980df6db8fd7989ab3cbaea08b3dabd7d9e52c3f951a2da83",
+    "mass_kg": 22.96298008133,
+    "dof_count_xml": 20,
+    "joints_xml_order_not_simulator_order": [
+      {
+        "name": "FL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "FR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "piper_joint1",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.6179938",
+          "upper": "2.6179938",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint2",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0",
+          "upper": "3.1415926",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint3",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "0",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint4",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.7453292",
+          "upper": "1.7453292",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint5",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.2217304",
+          "upper": "1.2217304",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint6",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "2.9670597",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_gripper_joint1",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0.016800",
+          "upper": "0.05",
+          "effort": "10",
+          "velocity": "3"
+        }
+      },
+      {
+        "name": "piper_gripper_joint2",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 -1"
+        },
+        "limit": {
+          "lower": "-0.05",
+          "upper": "-0.016800",
+          "effort": "10",
+          "velocity": "3"
+        }
+      }
+    ],
+    "mount_and_tcp_joints": [
+      "<joint name=\"piper_umi_tcp_joint\" type=\"fixed\"><parent link=\"piper_gripper_base\" /><child link=\"piper_umi_nominal_tcp\" /><origin xyz=\"0 0 0.183851719307\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"as2_assumed_interface_fixed\" type=\"fixed\"><parent link=\"base_link\" /><child link=\"as2_assumed_mount_interface\" /><origin xyz=\"-0.02 0 0.07602847822\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"mount_plate_fixed\" type=\"fixed\"><parent link=\"as2_assumed_mount_interface\" /><child link=\"mount_plate\" /><origin xyz=\"0.0245 0 0.023\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"plate_to_piper_fixed\" type=\"fixed\"><parent link=\"mount_plate\" /><child link=\"piper_base_link\" /><origin xyz=\"0.04950000089 0 0.003\" rpy=\"0 0 0\" /></joint>"
+    ],
+    "missing_relative_meshes": [],
+    "non_positive_definite_inertias": [],
+    "candidate_pose_limit_violations": []
+  },
+  {
+    "path": "/data/team/users/suhwan/deep-wbc-as2piper/resources/robots/as2piper/urdf/as2piper_study_profiles_plate_current.urdf",
+    "sha256": "426b83104098b2f514c1069706ba91139fef65c778de8009bb28f0952aa60024",
+    "mass_kg": 22.86772408133,
+    "dof_count_xml": 20,
+    "joints_xml_order_not_simulator_order": [
+      {
+        "name": "FL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "FR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "piper_joint1",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.6179938",
+          "upper": "2.6179938",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint2",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0",
+          "upper": "3.1415926",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint3",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "0",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint4",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.7453292",
+          "upper": "1.7453292",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint5",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.2217304",
+          "upper": "1.2217304",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint6",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "2.9670597",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_gripper_joint1",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0.016800",
+          "upper": "0.05",
+          "effort": "10",
+          "velocity": "3"
+        }
+      },
+      {
+        "name": "piper_gripper_joint2",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 -1"
+        },
+        "limit": {
+          "lower": "-0.05",
+          "upper": "-0.016800",
+          "effort": "10",
+          "velocity": "3"
+        }
+      }
+    ],
+    "mount_and_tcp_joints": [
+      "<joint name=\"piper_umi_tcp_joint\" type=\"fixed\"><parent link=\"piper_gripper_base\" /><child link=\"piper_umi_nominal_tcp\" /><origin xyz=\"0 0 0.183851719307\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"as2_assumed_interface_fixed\" type=\"fixed\"><parent link=\"base_link\" /><child link=\"as2_assumed_mount_interface\" /><origin xyz=\"-0.02 0 0.07602847822\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"mount_plate_fixed\" type=\"fixed\"><parent link=\"as2_assumed_mount_interface\" /><child link=\"mount_plate\" /><origin xyz=\"0 0 0.023\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"plate_to_piper_fixed\" type=\"fixed\"><parent link=\"mount_plate\" /><child link=\"piper_base_link\" /><origin xyz=\"0 0 0.003\" rpy=\"0 0 0\" /></joint>"
+    ],
+    "missing_relative_meshes": [],
+    "non_positive_definite_inertias": [],
+    "candidate_pose_limit_violations": []
+  },
+  {
+    "path": "/data/team/users/suhwan/deep-wbc-as2piper/resources/robots/as2piper/urdf/as2piper_study_profiles_plate_forward.urdf",
+    "sha256": "bf87e7d3cd6056b06005db1259b97efd633bef9b60b8ce39c370439576453145",
+    "mass_kg": 22.86772408133,
+    "dof_count_xml": 20,
+    "joints_xml_order_not_simulator_order": [
+      {
+        "name": "FL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "FR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "piper_joint1",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.6179938",
+          "upper": "2.6179938",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint2",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0",
+          "upper": "3.1415926",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint3",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "0",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint4",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.7453292",
+          "upper": "1.7453292",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint5",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.2217304",
+          "upper": "1.2217304",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint6",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "2.9670597",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_gripper_joint1",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0.016800",
+          "upper": "0.05",
+          "effort": "10",
+          "velocity": "3"
+        }
+      },
+      {
+        "name": "piper_gripper_joint2",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 -1"
+        },
+        "limit": {
+          "lower": "-0.05",
+          "upper": "-0.016800",
+          "effort": "10",
+          "velocity": "3"
+        }
+      }
+    ],
+    "mount_and_tcp_joints": [
+      "<joint name=\"piper_umi_tcp_joint\" type=\"fixed\"><parent link=\"piper_gripper_base\" /><child link=\"piper_umi_nominal_tcp\" /><origin xyz=\"0 0 0.183851719307\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"as2_assumed_interface_fixed\" type=\"fixed\"><parent link=\"base_link\" /><child link=\"as2_assumed_mount_interface\" /><origin xyz=\"-0.02 0 0.07602847822\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"mount_plate_fixed\" type=\"fixed\"><parent link=\"as2_assumed_mount_interface\" /><child link=\"mount_plate\" /><origin xyz=\"0 0 0.023\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"plate_to_piper_fixed\" type=\"fixed\"><parent link=\"mount_plate\" /><child link=\"piper_base_link\" /><origin xyz=\"0.02500000089 0 0.003\" rpy=\"0 0 0\" /></joint>"
+    ],
+    "missing_relative_meshes": [],
+    "non_positive_definite_inertias": [],
+    "candidate_pose_limit_violations": []
+  },
+  {
+    "path": "/data/team/users/suhwan/deep-wbc-as2piper/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_plate_only.urdf",
+    "sha256": "71e29067a33977cd63b8b9df9230c6d473fb078f705717bb279f5867e9f73504",
+    "mass_kg": 22.72772408133,
+    "dof_count_xml": 20,
+    "joints_xml_order_not_simulator_order": [
+      {
+        "name": "FL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "FR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "piper_joint1",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.6179938",
+          "upper": "2.6179938",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint2",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0",
+          "upper": "3.1415926",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint3",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "0",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint4",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.7453292",
+          "upper": "1.7453292",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint5",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.2217304",
+          "upper": "1.2217304",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint6",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "2.9670597",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_gripper_joint1",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0.016800",
+          "upper": "0.05",
+          "effort": "10",
+          "velocity": "3"
+        }
+      },
+      {
+        "name": "piper_gripper_joint2",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 -1"
+        },
+        "limit": {
+          "lower": "-0.05",
+          "upper": "-0.016800",
+          "effort": "10",
+          "velocity": "3"
+        }
+      }
+    ],
+    "mount_and_tcp_joints": [
+      "<joint name=\"piper_umi_tcp_joint\" type=\"fixed\"><parent link=\"piper_gripper_base\" /><child link=\"piper_umi_nominal_tcp\" /><origin xyz=\"0 0 0.183851719307\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"as2_assumed_interface_fixed\" type=\"fixed\"><parent link=\"base_link\" /><child link=\"as2_assumed_mount_interface\" /><origin xyz=\"-0.02 0 0.07602847822\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"mount_plate_fixed\" type=\"fixed\"><parent link=\"as2_assumed_mount_interface\" /><child link=\"mount_plate\" /><origin xyz=\"0 0 0.003\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"plate_to_piper_fixed\" type=\"fixed\"><parent link=\"mount_plate\" /><child link=\"piper_base_link\" /><origin xyz=\"0 0 0.003\" rpy=\"0 0 0\" /></joint>"
+    ],
+    "missing_relative_meshes": [],
+    "non_positive_definite_inertias": [],
+    "candidate_pose_limit_violations": []
+  },
+  {
+    "path": "/data/team/users/suhwan/deep-wbc-as2piper/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_profiles_plate.urdf",
+    "sha256": "426b83104098b2f514c1069706ba91139fef65c778de8009bb28f0952aa60024",
+    "mass_kg": 22.86772408133,
+    "dof_count_xml": 20,
+    "joints_xml_order_not_simulator_order": [
+      {
+        "name": "FL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "FR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "piper_joint1",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.6179938",
+          "upper": "2.6179938",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint2",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0",
+          "upper": "3.1415926",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint3",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "0",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint4",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.7453292",
+          "upper": "1.7453292",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint5",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.2217304",
+          "upper": "1.2217304",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint6",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "2.9670597",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_gripper_joint1",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0.016800",
+          "upper": "0.05",
+          "effort": "10",
+          "velocity": "3"
+        }
+      },
+      {
+        "name": "piper_gripper_joint2",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 -1"
+        },
+        "limit": {
+          "lower": "-0.05",
+          "upper": "-0.016800",
+          "effort": "10",
+          "velocity": "3"
+        }
+      }
+    ],
+    "mount_and_tcp_joints": [
+      "<joint name=\"piper_umi_tcp_joint\" type=\"fixed\"><parent link=\"piper_gripper_base\" /><child link=\"piper_umi_nominal_tcp\" /><origin xyz=\"0 0 0.183851719307\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"as2_assumed_interface_fixed\" type=\"fixed\"><parent link=\"base_link\" /><child link=\"as2_assumed_mount_interface\" /><origin xyz=\"-0.02 0 0.07602847822\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"mount_plate_fixed\" type=\"fixed\"><parent link=\"as2_assumed_mount_interface\" /><child link=\"mount_plate\" /><origin xyz=\"0 0 0.023\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"plate_to_piper_fixed\" type=\"fixed\"><parent link=\"mount_plate\" /><child link=\"piper_base_link\" /><origin xyz=\"0 0 0.003\" rpy=\"0 0 0\" /></joint>"
+    ],
+    "missing_relative_meshes": [],
+    "non_positive_definite_inertias": [],
+    "candidate_pose_limit_violations": []
+  },
+  {
+    "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper/resources/robots/as2piper/urdf/as2piper_plate_training.urdf",
+    "sha256": "dad40e04ec5e05bb3a9078e6475424f86439fa8b7aab1335bd2458a0770bb570",
+    "mass_kg": 22.72772408133,
+    "dof_count_xml": 20,
+    "joints_xml_order_not_simulator_order": [
+      {
+        "name": "FL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "FR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "piper_joint1",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.6179938",
+          "upper": "2.6179938",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint2",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0",
+          "upper": "3.1415926",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint3",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "0",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint4",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.7453292",
+          "upper": "1.7453292",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint5",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.2217304",
+          "upper": "1.2217304",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint6",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "2.9670597",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_gripper_joint1",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0.016800",
+          "upper": "0.05",
+          "effort": "10",
+          "velocity": "3"
+        }
+      },
+      {
+        "name": "piper_gripper_joint2",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 -1"
+        },
+        "limit": {
+          "lower": "-0.05",
+          "upper": "-0.016800",
+          "effort": "10",
+          "velocity": "3"
+        }
+      }
+    ],
+    "mount_and_tcp_joints": [
+      "<joint name=\"piper_umi_tcp_joint\" type=\"fixed\" dont_collapse=\"true\"><parent link=\"piper_gripper_base\" /><child link=\"piper_umi_nominal_tcp\" /><origin xyz=\"0 0 0.183851719307\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"as2_assumed_interface_fixed\" type=\"fixed\"><parent link=\"base_link\" /><child link=\"as2_assumed_mount_interface\" /><origin xyz=\"-0.02 0 0.07602847822\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"mount_plate_fixed\" type=\"fixed\"><parent link=\"as2_assumed_mount_interface\" /><child link=\"mount_plate\" /><origin xyz=\"0 0 0.003\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"plate_to_piper_fixed\" type=\"fixed\"><parent link=\"mount_plate\" /><child link=\"piper_base_link\" /><origin xyz=\"0 0 0.003\" rpy=\"0 0 0\" /></joint>"
+    ],
+    "missing_relative_meshes": [],
+    "non_positive_definite_inertias": [],
+    "candidate_pose_limit_violations": []
+  },
+  {
+    "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper/resources/robots/as2piper/urdf/as2piper_umi_actuated_v7.urdf",
+    "sha256": "2846c82b2139a2384c32db36c81e3da8c15c81fe9541ad28d5cd4b61c9713737",
+    "mass_kg": 22.45556408133,
+    "dof_count_xml": 20,
+    "joints_xml_order_not_simulator_order": [
+      {
+        "name": "FL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "FR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2",
+          "upper": "3.492",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "FR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RL_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RL_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "RR_hip_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "1 0 0"
+        },
+        "limit": {
+          "lower": "-0.785",
+          "upper": "0.785",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_thigh_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-1.3",
+          "upper": "4.19",
+          "effort": "60.0",
+          "velocity": "24.0"
+        }
+      },
+      {
+        "name": "RR_calf_joint",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 1 0"
+        },
+        "limit": {
+          "lower": "-2.7677",
+          "upper": "-0.8133",
+          "effort": "90.0",
+          "velocity": "16.0"
+        }
+      },
+      {
+        "name": "piper_joint1",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.6179938",
+          "upper": "2.6179938",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint2",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0",
+          "upper": "3.1415926",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint3",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "0",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint4",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.7453292",
+          "upper": "1.7453292",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint5",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-1.2217304",
+          "upper": "1.2217304",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_joint6",
+        "type": "revolute",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "-2.9670597",
+          "upper": "2.9670597",
+          "effort": "100",
+          "velocity": "5"
+        }
+      },
+      {
+        "name": "piper_gripper_joint1",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 1"
+        },
+        "limit": {
+          "lower": "0.016800",
+          "upper": "0.05",
+          "effort": "10",
+          "velocity": "3"
+        }
+      },
+      {
+        "name": "piper_gripper_joint2",
+        "type": "prismatic",
+        "axis": {
+          "xyz": "0 0 -1"
+        },
+        "limit": {
+          "lower": "-0.05",
+          "upper": "-0.016800",
+          "effort": "10",
+          "velocity": "3"
+        }
+      }
+    ],
+    "mount_and_tcp_joints": [
+      "<joint name=\"as2_to_piper\" type=\"fixed\"><parent link=\"base_link\" /><child link=\"piper_base_link\" /><origin xyz=\"0 0 0.15\" rpy=\"0 0 0\" /></joint>",
+      "<joint name=\"piper_umi_tcp_joint\" type=\"fixed\"><parent link=\"piper_gripper_base\" /><child link=\"piper_umi_nominal_tcp\" /><origin xyz=\"0 0 0.183851719307\" rpy=\"0 0 0\" /></joint>"
+    ],
+    "missing_relative_meshes": [],
+    "non_positive_definite_inertias": [],
+    "candidate_pose_limit_violations": []
+  }
+]

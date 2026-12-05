@@ -104,3 +104,7 @@ The baseline still ranks the same complete input without ground filtering for
 comparison. Legacy main_tracking.py retains its previous Top-100 default.
 This requires the updated Tracking service (topk=-1 means unlimited).
 
+
+## Selected-only vertical 3D partition
+
+`view_temporal_dual.py SESSION` keeps one full-window Viser UI so its left/right tabs span the entire display. A second Viser canvas is clipped over only the lower half of the central 3D viewport; the original tabs and RGB/depth/mask preview remain single and visible. RGB+mask, depth and tracking mask are stacked vertically. The upper timeline publishes the selected sample index; the lower view follows that exact recorded row and play/speed/loop state. The two 3D views use oblique and plane-level side perspectives. Ctrl+C closes both Viser processes.

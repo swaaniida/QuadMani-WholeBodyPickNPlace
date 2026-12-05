@@ -1,0 +1,398 @@
+[
+  {
+    "pose": "previous_pose",
+    "variant": "native400_slew3",
+    "FK_tcp_vs_physx_error_m": 3.912327389593257e-07,
+    "jacobian_position_max_absolute_error": 3.55850399487434e-07,
+    "jacobian_angular_max_absolute_error": 7.549757436997595e-07,
+    "PhysX_jacobian_singular_values": [
+      1.7461363077163696,
+      1.6281068325042725,
+      1.0321195125579834,
+      0.26296380162239075,
+      0.1998361200094223,
+      0.0024022948928177357
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.11379122734069824,
+      -8.925819396972656,
+      -0.7220745086669922,
+      0.00095367431640625,
+      0.03217756748199463,
+      0.0011444091796875
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.10673967530581431,
+      -8.818985884563272,
+      -0.6992291811941769,
+      0.0016865568067138542,
+      0.029259334055253605,
+      -8.414253843494653e-05
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "previous_pose",
+    "variant": "native400_no_slew_old_velocity5",
+    "FK_tcp_vs_physx_error_m": 4.415745859166811e-07,
+    "jacobian_position_max_absolute_error": 4.0068110457314177e-07,
+    "jacobian_angular_max_absolute_error": 8.832925690316351e-07,
+    "PhysX_jacobian_singular_values": [
+      1.7461360692977905,
+      1.6281068325042725,
+      1.0321193933486938,
+      0.2629636228084564,
+      0.1998361051082611,
+      0.0024022788275033236
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.11387929553166032,
+      -8.926010131835938,
+      -0.7221434265375137,
+      0.00095367431640625,
+      0.032182587892748415,
+      0.0011179447028553113
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.10673909448326746,
+      -8.818981990308616,
+      -0.699225092591556,
+      0.0016865390311704004,
+      0.02925936447286115,
+      -8.416044209632548e-05
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "previous_pose",
+    "variant": "kp800_slew3",
+    "FK_tcp_vs_physx_error_m": 1.0535238460842036e-06,
+    "jacobian_position_max_absolute_error": 6.67784419983164e-07,
+    "jacobian_angular_max_absolute_error": 1.2638556309285676e-06,
+    "PhysX_jacobian_singular_values": [
+      1.7462871074676514,
+      1.6287251710891724,
+      1.0350569486618042,
+      0.2652806043624878,
+      0.19972509145736694,
+      0.0025360125582665205
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.11588298948481679,
+      -9.033668786287308,
+      -0.845770351588726,
+      0.016880035400390625,
+      0.0371097179595381,
+      0.00023555755888082786
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.1088203323823926,
+      -8.919267410186668,
+      -0.8084591306524835,
+      0.0023159089481444434,
+      0.035265771885291564,
+      -8.091569175451563e-06
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "previous_pose",
+    "variant": "position_only400_slew3",
+    "FK_tcp_vs_physx_error_m": 5.958760627893724e-07,
+    "jacobian_position_max_absolute_error": 5.668917015498598e-07,
+    "jacobian_angular_max_absolute_error": 1.0624220782018412e-06,
+    "PhysX_jacobian_singular_values": [
+      1.7458089590072632,
+      1.6193764209747314,
+      1.0444841384887695,
+      0.2621689438819885,
+      0.19999344646930695,
+      0.002410853048786521
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.11580792488530278,
+      -8.888019621372223,
+      -0.685662729665637,
+      -0.0013670921362063382,
+      0.029337435262277722,
+      0.0002522468548704637
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.10646186716529787,
+      -8.787278971648734,
+      -0.6677069075455435,
+      0.0014955495648592138,
+      0.021114566563159798,
+      -0.00015452328165793758
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "previous_pose",
+    "variant": "camera_removed400_slew3",
+    "FK_tcp_vs_physx_error_m": 5.791320507363939e-07,
+    "jacobian_position_max_absolute_error": 6.288914182073918e-07,
+    "jacobian_angular_max_absolute_error": 9.8438385909283e-07,
+    "PhysX_jacobian_singular_values": [
+      1.7461578845977783,
+      1.6281839609146118,
+      1.032421588897705,
+      0.26321548223495483,
+      0.19982250034809113,
+      0.002429851097986102
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.10975748300552368,
+      -8.537673950195312,
+      -0.6249001249670982,
+      0.010824203491210938,
+      0.017361594655085355,
+      -0.0006136894171504537
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.10698231720342846,
+      -8.829538572802413,
+      -0.7105037362962996,
+      0.0017526253406861952,
+      0.02998306250621874,
+      -8.331856666520063e-05
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "previous_pose",
+    "variant": "alternate_ik_seed400_slew3",
+    "FK_tcp_vs_physx_error_m": 6.251868386186028e-07,
+    "jacobian_position_max_absolute_error": 4.5984728152745347e-07,
+    "jacobian_angular_max_absolute_error": 8.651267642267868e-07,
+    "PhysX_jacobian_singular_values": [
+      1.8514235019683838,
+      1.7407705783843994,
+      0.5549407005310059,
+      0.2599545419216156,
+      0.18956853449344635,
+      0.007402235642075539
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.1178123988211155,
+      -8.8548943400383,
+      -0.8280604146420956,
+      -0.2511202124878764,
+      -0.10090810246765614,
+      0.281383516266942
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.10635588979282017,
+      -8.761726433256968,
+      -0.6428039201724989,
+      0.0013619372821167958,
+      -0.10524968741978835,
+      -3.274136387196097e-05
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "current_pose",
+    "variant": "native400_slew3",
+    "FK_tcp_vs_physx_error_m": 8.633773313948719e-07,
+    "jacobian_position_max_absolute_error": 8.068322651655357e-07,
+    "jacobian_angular_max_absolute_error": 6.905692406800057e-07,
+    "PhysX_jacobian_singular_values": [
+      1.7443517446517944,
+      1.63113534450531,
+      1.0416053533554077,
+      0.252710223197937,
+      0.1974879950284958,
+      0.00031505912193097174
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.03772101481445134,
+      -9.094193577766418,
+      -0.8175062946975231,
+      -0.3714213380590081,
+      0.013424576900433749,
+      0.3926582168787718
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.03292650047963563,
+      -8.945639820605102,
+      -0.7995291285117112,
+      0.0005266806709200433,
+      0.008789129680246394,
+      9.922604325093972e-05
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "current_pose",
+    "variant": "native400_no_slew_old_velocity5",
+    "FK_tcp_vs_physx_error_m": 8.633773313948719e-07,
+    "jacobian_position_max_absolute_error": 8.068322650545134e-07,
+    "jacobian_angular_max_absolute_error": 6.905692406800057e-07,
+    "PhysX_jacobian_singular_values": [
+      1.7443517446517944,
+      1.63113534450531,
+      1.0416053533554077,
+      0.252710223197937,
+      0.1974879950284958,
+      0.00031505912193097174
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.03772101481445134,
+      -9.094193577766418,
+      -0.8175062946975231,
+      -0.3714213380590081,
+      0.013424576900433749,
+      0.3926582168787718
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.03292650047963562,
+      -8.945639820605102,
+      -0.7995291285117077,
+      0.0005266806709200399,
+      0.008789129680246394,
+      9.922604325094016e-05
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "current_pose",
+    "variant": "kp800_slew3",
+    "FK_tcp_vs_physx_error_m": 2.4592231667350163e-07,
+    "jacobian_position_max_absolute_error": 2.509932797156722e-07,
+    "jacobian_angular_max_absolute_error": 7.33729780488801e-07,
+    "PhysX_jacobian_singular_values": [
+      1.744849681854248,
+      1.6301486492156982,
+      1.0467877388000488,
+      0.2560913562774658,
+      0.19728855788707733,
+      0.0003951454709749669
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.038212223444134,
+      -9.221003204584122,
+      -0.9463148191571236,
+      -0.5369882564991713,
+      0.008493359200656414,
+      0.5513191223144531
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.033455901614404426,
+      -9.06278973580159,
+      -0.9134832899976306,
+      0.0006412170959017027,
+      0.0005368823396237205,
+      7.15733781341257e-05
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "current_pose",
+    "variant": "position_only400_slew3",
+    "FK_tcp_vs_physx_error_m": 3.503629209076093e-07,
+    "jacobian_position_max_absolute_error": 5.580422782758276e-07,
+    "jacobian_angular_max_absolute_error": 1.0845684665916622e-06,
+    "PhysX_jacobian_singular_values": [
+      1.7450956106185913,
+      1.6451168060302734,
+      1.0263397693634033,
+      0.2565474808216095,
+      0.19673138856887817,
+      0.00016862225311342627
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.031595639302395284,
+      -9.258133172988892,
+      -0.956383254379034,
+      0.008435964264208451,
+      0.019859272288158536,
+      -2.908706733251165e-05
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.033292946908433076,
+      -9.076068226831339,
+      -0.9342937146236334,
+      0.0007031598978632109,
+      0.026645994791305694,
+      0.00021884200064633272
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "current_pose",
+    "variant": "camera_removed400_slew3",
+    "FK_tcp_vs_physx_error_m": 1.1008405679002294e-06,
+    "jacobian_position_max_absolute_error": 9.406323466130614e-07,
+    "jacobian_angular_max_absolute_error": 9.646206919899925e-07,
+    "PhysX_jacobian_singular_values": [
+      1.7444117069244385,
+      1.6313891410827637,
+      1.0415928363800049,
+      0.2530610263347626,
+      0.19746100902557373,
+      0.0003181008214596659
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.03619321505539119,
+      -8.693687617778778,
+      -0.7180383428931236,
+      -0.3744347020983696,
+      0.007968045974848792,
+      0.3825833788141608
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.032971104554364805,
+      -8.957681709169993,
+      -0.8112899241726161,
+      0.0005413102435112074,
+      0.009244375475820188,
+      9.81953307896354e-05
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  },
+  {
+    "pose": "current_pose",
+    "variant": "alternate_ik_seed400_slew3",
+    "FK_tcp_vs_physx_error_m": 4.3214470004750585e-07,
+    "jacobian_position_max_absolute_error": 4.784878175913797e-07,
+    "jacobian_angular_max_absolute_error": 8.705946584752766e-07,
+    "PhysX_jacobian_singular_values": [
+      1.9183859825134277,
+      1.740057110786438,
+      0.31506529450416565,
+      0.28561872243881226,
+      0.12609702348709106,
+      0.053795840591192245
+    ],
+    "drive_spring_torque_from_mean_joint_error_Nm": [
+      -0.0339766382239759,
+      -9.473338723182678,
+      -1.3459213078022003,
+      0.07245594169944525,
+      -0.11531400959938765,
+      0.0013361908713704906
+    ],
+    "mujoco_gravity_torque_at_final_pose_Nm": [
+      -0.03428643609602032,
+      -9.225490906642367,
+      -1.0867859057332598,
+      -0.0010700893757752301,
+      -0.11230548626992931,
+      6.203882676673091e-05
+    ],
+    "nonleg_contact_forces_N": {},
+    "note": "Drive torque proxy omits damping, contact/limit forces; gravity model is diagnostic, not calibrated PiPER feedforward. Camera-removed case uses current MJ mass for gravity and is excluded from mass-accurate torque comparison."
+  }
+]

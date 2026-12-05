@@ -1,0 +1,35 @@
+{
+  "checkpoint": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_45000.pt",
+  "sha256": "dc9a4550baa397c538373542288459479a81626bc550b31e5c7b25d04a5bef77",
+  "iteration": 45000,
+  "tensors": 164,
+  "finite": true,
+  "keys": [
+    "model_state_dict",
+    "optimizer_state_dict",
+    "iter",
+    "infos"
+  ],
+  "std": [
+    [
+      0.15000000596046448,
+      0.25,
+      0.25,
+      0.15000000596046448,
+      0.25,
+      0.25,
+      0.15000000596046448,
+      0.25,
+      0.25,
+      0.15000000596046448,
+      0.25,
+      0.25,
+      0.20000000298023224,
+      0.2002340704202652,
+      0.20007961988449097,
+      0.05000000074505806,
+      0.05000000074505806,
+      0.05000000074505806
+    ]
+  ]
+}

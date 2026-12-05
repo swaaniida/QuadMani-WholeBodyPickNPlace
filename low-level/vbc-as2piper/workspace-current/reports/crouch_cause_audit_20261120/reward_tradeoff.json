@@ -1,0 +1,48 @@
+{
+  "reward_deltas_current_minus_previous": {
+    "leg/action_rate": -1.6739563761802856e-06,
+    "leg/alive": 0.0,
+    "leg/ang_vel_xy": -3.7844700273126364e-05,
+    "leg/base_height": 0.056471966207027435,
+    "leg/collision": 0.0,
+    "leg/delta_torques": -1.828536699832739e-08,
+    "leg/dof_acc": -1.2068147498212056e-05,
+    "leg/dof_pos_limits": 0.0,
+    "leg/feet_air_time": 0.0,
+    "leg/feet_contact_forces": -0.04638811573386192,
+    "leg/feet_drag": -0.001400698907673359,
+    "leg/feet_height": 0.0,
+    "leg/feet_jerk": -9.352591587230563e-05,
+    "leg/hip_pos": -0.00022462289780378342,
+    "leg/lin_vel_z": -2.8080838092137128e-05,
+    "leg/roll": -0.0004370585083961487,
+    "leg/stand_still": 0.01624453067779541,
+    "leg/torques": 0.005377409979701042,
+    "leg/tracking_ang_vel": -0.0065042078495025635,
+    "leg/tracking_contacts_shaped_force": 0.0,
+    "leg/tracking_contacts_shaped_vel": 0.0,
+    "leg/tracking_lin_vel_max": -7.677078247070312e-05,
+    "leg/walking_dof": 0.0,
+    "leg/work": -0.0018094442784786224,
+    "arm/tracking_ee_world": -0.013209998607635498
+  },
+  "same_threshold_state_scores": {
+    "previous200N_32s": {
+      "actual_leg_reward": 4.1554040606179585,
+      "actual_arm_reward": 0.7576664090156555,
+      "leg_at_common_70": 4.105162005410468,
+      "leg_plus_arm_at_common_70": 4.862828414426123,
+      "leg_at_common_200": 4.1554040606179585,
+      "leg_plus_arm_at_common_200": 4.913070469633614
+    },
+    "current70N_32s": {
+      "actual_leg_reward": 4.176483836680816,
+      "actual_arm_reward": 0.74445641040802,
+      "leg_at_common_70": 4.176483836680816,
+      "leg_plus_arm_at_common_70": 4.920940247088836,
+      "leg_at_common_200": 4.222871952414678,
+      "leg_plus_arm_at_common_200": 4.967328362822698
+    }
+  },
+  "interpretation": "Counterfactual reweighting of recorded force states, not retraining or changed actions; leg+arm instant sum is diagnostic, not a PPO gradient or optimality proof."
+}

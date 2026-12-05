@@ -1,0 +1,253 @@
+{
+  "created_utc": "20261114T123254_841632Z",
+  "urdfs": [
+    {
+      "path": "low-level/resources/robots/as2piper/urdf/as2piper.urdf",
+      "before_sha256": "b86f1b013a11fc24dbbd708faecb5876ae2f4879ccffa606db11bec3c3acee46",
+      "after_sha256": "13e5451987a12bc6b25787a4ab3a60779705c94e6a1f59c91b375a503a59f7db"
+    },
+    {
+      "path": "low-level/resources/robots/as2piper/urdf/as2piper_study_plate_only_current.urdf",
+      "before_sha256": "71e29067a33977cd63b8b9df9230c6d473fb078f705717bb279f5867e9f73504",
+      "after_sha256": "2bfcfa32b22992098774add4dd42af68e88d77c6bdae6793d099e72d3f09237d"
+    },
+    {
+      "path": "low-level/resources/robots/as2piper/urdf/as2piper_study_plate_only_forward.urdf",
+      "before_sha256": "029cd5dcfc32ff49d8c1617eb03755c5e9be4f1e2dd86aaad058debf2b797d53",
+      "after_sha256": "74e3aa51894adf32e1c1050cf4e1c3ec82ae4705638714bc7743b989f4b4cc5e"
+    },
+    {
+      "path": "low-level/resources/robots/as2piper/urdf/as2piper_study_profiles_cantilever.urdf",
+      "before_sha256": "dae490934d9e3e4980df6db8fd7989ab3cbaea08b3dabd7d9e52c3f951a2da83",
+      "after_sha256": "3f2ccbbc6f5ea6bf51ce55041b298b19f0aa32998954b0cf467f4f9e3271ddca"
+    },
+    {
+      "path": "low-level/resources/robots/as2piper/urdf/as2piper_study_profiles_plate_current.urdf",
+      "before_sha256": "426b83104098b2f514c1069706ba91139fef65c778de8009bb28f0952aa60024",
+      "after_sha256": "306cb33342debbbae3612a5a3346d74effe6baffe95d990092047a727029e7b1"
+    },
+    {
+      "path": "low-level/resources/robots/as2piper/urdf/as2piper_study_profiles_plate_forward.urdf",
+      "before_sha256": "bf87e7d3cd6056b06005db1259b97efd633bef9b60b8ce39c370439576453145",
+      "after_sha256": "1bab07680fdcfc0153307b46a5722d0c928d4949401ab473033ad15d557a57f0"
+    },
+    {
+      "path": "low-level/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_plate_only.urdf",
+      "before_sha256": "71e29067a33977cd63b8b9df9230c6d473fb078f705717bb279f5867e9f73504",
+      "after_sha256": "2bfcfa32b22992098774add4dd42af68e88d77c6bdae6793d099e72d3f09237d"
+    },
+    {
+      "path": "low-level/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_profiles_plate.urdf",
+      "before_sha256": "426b83104098b2f514c1069706ba91139fef65c778de8009bb28f0952aa60024",
+      "after_sha256": "306cb33342debbbae3612a5a3346d74effe6baffe95d990092047a727029e7b1"
+    },
+    {
+      "path": "low-level-as2piper/resources/robots/as2piper/urdf/as2piper.urdf",
+      "before_sha256": "b86f1b013a11fc24dbbd708faecb5876ae2f4879ccffa606db11bec3c3acee46",
+      "after_sha256": "13e5451987a12bc6b25787a4ab3a60779705c94e6a1f59c91b375a503a59f7db"
+    },
+    {
+      "path": "low-level-as2piper/resources/robots/as2piper/urdf/as2piper_plate_training.urdf",
+      "before_sha256": "dad40e04ec5e05bb3a9078e6475424f86439fa8b7aab1335bd2458a0770bb570",
+      "after_sha256": "fabe998984baf13a1e74e729e8dce0dd23036314a9163a2454c789ebad3fb86f"
+    },
+    {
+      "path": "low-level-as2piper/resources/robots/as2piper/urdf/as2piper_umi_actuated_v6.urdf",
+      "before_sha256": "42cbfcb8ab14df053d57fc14fc1397d7228f88fda1054e7fc089e6fc6513b879",
+      "after_sha256": "2feee915cd0ac0fefe5e3d543213f57c1512ed1827a5cfba8db3374d266d944c"
+    },
+    {
+      "path": "low-level-as2piper/resources/robots/as2piper/urdf/as2piper_umi_actuated_v7.urdf",
+      "before_sha256": "2846c82b2139a2384c32db36c81e3da8c15c81fe9541ad28d5cd4b61c9713737",
+      "after_sha256": "a3c044b8a624fb7da6bd5a9c493769290127ed3711fd9bc6d0a954ff203c7fb2"
+    },
+    {
+      "path": "low-level-as2piper/resources/robots/as2piper/urdf/as2piper_umi_open_pose_v7.urdf",
+      "before_sha256": "a1428666f8ddf38a2ff2217e37abee1e58e6a33c493289f89015ac5d1b23be98",
+      "after_sha256": "db2e3bac945568524cd8ee8fa4ca3417ae586f8d65304c6610a2ccdac5047839"
+    },
+    {
+      "path": "low-level-as2piper/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_plate_only.urdf",
+      "before_sha256": "71e29067a33977cd63b8b9df9230c6d473fb078f705717bb279f5867e9f73504",
+      "after_sha256": "2bfcfa32b22992098774add4dd42af68e88d77c6bdae6793d099e72d3f09237d"
+    },
+    {
+      "path": "low-level-as2piper/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_profiles_plate.urdf",
+      "before_sha256": "426b83104098b2f514c1069706ba91139fef65c778de8009bb28f0952aa60024",
+      "after_sha256": "306cb33342debbbae3612a5a3346d74effe6baffe95d990092047a727029e7b1"
+    },
+    {
+      "path": "low-level-as2piper-forward/resources/robots/as2piper/urdf/as2piper.urdf",
+      "before_sha256": "b86f1b013a11fc24dbbd708faecb5876ae2f4879ccffa606db11bec3c3acee46",
+      "after_sha256": "13e5451987a12bc6b25787a4ab3a60779705c94e6a1f59c91b375a503a59f7db"
+    },
+    {
+      "path": "low-level-as2piper-forward/resources/robots/as2piper/urdf/as2piper_plate_forward_training.urdf",
+      "before_sha256": "b103445cd5378c80db4cd244d7a6e70487afc477874001b223a69e1f854c648c",
+      "after_sha256": "4e5d0efa323e14f7edd641f2cbe20046802d1bcb963e953c3d5fc33f58b8aa44"
+    },
+    {
+      "path": "low-level-as2piper-forward/resources/robots/as2piper/urdf/as2piper_plate_training.urdf",
+      "before_sha256": "dad40e04ec5e05bb3a9078e6475424f86439fa8b7aab1335bd2458a0770bb570",
+      "after_sha256": "fabe998984baf13a1e74e729e8dce0dd23036314a9163a2454c789ebad3fb86f"
+    },
+    {
+      "path": "low-level-as2piper-forward/resources/robots/as2piper/urdf/as2piper_umi_actuated_v6.urdf",
+      "before_sha256": "42cbfcb8ab14df053d57fc14fc1397d7228f88fda1054e7fc089e6fc6513b879",
+      "after_sha256": "2feee915cd0ac0fefe5e3d543213f57c1512ed1827a5cfba8db3374d266d944c"
+    },
+    {
+      "path": "low-level-as2piper-forward/resources/robots/as2piper/urdf/as2piper_umi_actuated_v7.urdf",
+      "before_sha256": "2846c82b2139a2384c32db36c81e3da8c15c81fe9541ad28d5cd4b61c9713737",
+      "after_sha256": "a3c044b8a624fb7da6bd5a9c493769290127ed3711fd9bc6d0a954ff203c7fb2"
+    },
+    {
+      "path": "low-level-as2piper-forward/resources/robots/as2piper/urdf/as2piper_umi_open_pose_v7.urdf",
+      "before_sha256": "a1428666f8ddf38a2ff2217e37abee1e58e6a33c493289f89015ac5d1b23be98",
+      "after_sha256": "db2e3bac945568524cd8ee8fa4ca3417ae586f8d65304c6610a2ccdac5047839"
+    },
+    {
+      "path": "low-level-as2piper-forward/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_plate_only.urdf",
+      "before_sha256": "71e29067a33977cd63b8b9df9230c6d473fb078f705717bb279f5867e9f73504",
+      "after_sha256": "2bfcfa32b22992098774add4dd42af68e88d77c6bdae6793d099e72d3f09237d"
+    },
+    {
+      "path": "low-level-as2piper-forward/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_profiles_plate.urdf",
+      "before_sha256": "426b83104098b2f514c1069706ba91139fef65c778de8009bb28f0952aa60024",
+      "after_sha256": "306cb33342debbbae3612a5a3346d74effe6baffe95d990092047a727029e7b1"
+    },
+    {
+      "path": "low-level-as2piper-gait/resources/robots/as2piper/urdf/as2piper.urdf",
+      "before_sha256": "b86f1b013a11fc24dbbd708faecb5876ae2f4879ccffa606db11bec3c3acee46",
+      "after_sha256": "13e5451987a12bc6b25787a4ab3a60779705c94e6a1f59c91b375a503a59f7db"
+    },
+    {
+      "path": "low-level-as2piper-gait/resources/robots/as2piper/urdf/as2piper_plate_forward_training.urdf",
+      "before_sha256": "b103445cd5378c80db4cd244d7a6e70487afc477874001b223a69e1f854c648c",
+      "after_sha256": "4e5d0efa323e14f7edd641f2cbe20046802d1bcb963e953c3d5fc33f58b8aa44"
+    },
+    {
+      "path": "low-level-as2piper-gait/resources/robots/as2piper/urdf/as2piper_plate_training.urdf",
+      "before_sha256": "dad40e04ec5e05bb3a9078e6475424f86439fa8b7aab1335bd2458a0770bb570",
+      "after_sha256": "fabe998984baf13a1e74e729e8dce0dd23036314a9163a2454c789ebad3fb86f"
+    },
+    {
+      "path": "low-level-as2piper-gait/resources/robots/as2piper/urdf/as2piper_umi_actuated_v6.urdf",
+      "before_sha256": "42cbfcb8ab14df053d57fc14fc1397d7228f88fda1054e7fc089e6fc6513b879",
+      "after_sha256": "2feee915cd0ac0fefe5e3d543213f57c1512ed1827a5cfba8db3374d266d944c"
+    },
+    {
+      "path": "low-level-as2piper-gait/resources/robots/as2piper/urdf/as2piper_umi_actuated_v7.urdf",
+      "before_sha256": "2846c82b2139a2384c32db36c81e3da8c15c81fe9541ad28d5cd4b61c9713737",
+      "after_sha256": "a3c044b8a624fb7da6bd5a9c493769290127ed3711fd9bc6d0a954ff203c7fb2"
+    },
+    {
+      "path": "low-level-as2piper-gait/resources/robots/as2piper/urdf/as2piper_umi_open_pose_v7.urdf",
+      "before_sha256": "a1428666f8ddf38a2ff2217e37abee1e58e6a33c493289f89015ac5d1b23be98",
+      "after_sha256": "db2e3bac945568524cd8ee8fa4ca3417ae586f8d65304c6610a2ccdac5047839"
+    },
+    {
+      "path": "low-level-as2piper-gait/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_plate_only.urdf",
+      "before_sha256": "71e29067a33977cd63b8b9df9230c6d473fb078f705717bb279f5867e9f73504",
+      "after_sha256": "2bfcfa32b22992098774add4dd42af68e88d77c6bdae6793d099e72d3f09237d"
+    },
+    {
+      "path": "low-level-as2piper-gait/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_profiles_plate.urdf",
+      "before_sha256": "426b83104098b2f514c1069706ba91139fef65c778de8009bb28f0952aa60024",
+      "after_sha256": "306cb33342debbbae3612a5a3346d74effe6baffe95d990092047a727029e7b1"
+    },
+    {
+      "path": "low-level-as2piper-head-orin/legged_gym/resources/robots/as2piper/urdf/as2piper.urdf",
+      "before_sha256": "b86f1b013a11fc24dbbd708faecb5876ae2f4879ccffa606db11bec3c3acee46",
+      "after_sha256": "13e5451987a12bc6b25787a4ab3a60779705c94e6a1f59c91b375a503a59f7db"
+    },
+    {
+      "path": "low-level-as2piper-head-orin/resources/robots/as2piper/urdf/as2piper_head_orin_training.urdf",
+      "before_sha256": "d0d667cbcdf9dbbad62432ed149764e305a395685e460a3bd3157c80bad94876",
+      "after_sha256": "8df7eb7b18d68bb376eca680bd09f256f8bd6f8cdfd9083d2fe5028fc0733139"
+    },
+    {
+      "path": "low-level-as2piper-head-orin/resources/robots/as2piper/urdf/as2piper_head_umi_orin64_backmount.urdf",
+      "before_sha256": "06b3709db4936c19104a37233f7d41951c5677e0c09b83903db2a034ee7f3e35",
+      "after_sha256": "8fe6a43e5019f43859dfa3e2369f68949a0efc5d7fa30abd14f7f76b018ccbfa"
+    },
+    {
+      "path": "low-level-as2piper-head-orin/validation/collision_model.urdf",
+      "before_sha256": "159e9d6af750e348d94ecd6b065e0c1fa409de024f312c448f095224db903a33",
+      "after_sha256": "985f141a894e3d21cbeff5b3d1889851966031a5d94eb18729dae8c45095e204"
+    },
+    {
+      "path": "low-level-as2piper-head-orin-nocontact/legged_gym/resources/robots/as2piper/urdf/as2piper.urdf",
+      "before_sha256": "b86f1b013a11fc24dbbd708faecb5876ae2f4879ccffa606db11bec3c3acee46",
+      "after_sha256": "13e5451987a12bc6b25787a4ab3a60779705c94e6a1f59c91b375a503a59f7db"
+    },
+    {
+      "path": "low-level-as2piper-head-orin-nocontact/resources/robots/as2piper/urdf/as2piper_head_orin_training.urdf",
+      "before_sha256": "d0d667cbcdf9dbbad62432ed149764e305a395685e460a3bd3157c80bad94876",
+      "after_sha256": "8df7eb7b18d68bb376eca680bd09f256f8bd6f8cdfd9083d2fe5028fc0733139"
+    },
+    {
+      "path": "low-level-as2piper-head-orin-nocontact/resources/robots/as2piper/urdf/as2piper_head_umi_orin64_backmount.urdf",
+      "before_sha256": "06b3709db4936c19104a37233f7d41951c5677e0c09b83903db2a034ee7f3e35",
+      "after_sha256": "8fe6a43e5019f43859dfa3e2369f68949a0efc5d7fa30abd14f7f76b018ccbfa"
+    },
+    {
+      "path": "low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper.urdf",
+      "before_sha256": "b86f1b013a11fc24dbbd708faecb5876ae2f4879ccffa606db11bec3c3acee46",
+      "after_sha256": "13e5451987a12bc6b25787a4ab3a60779705c94e6a1f59c91b375a503a59f7db"
+    },
+    {
+      "path": "low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper_head_umi_orin64_backmount.urdf",
+      "before_sha256": "06b3709db4936c19104a37233f7d41951c5677e0c09b83903db2a034ee7f3e35",
+      "after_sha256": "8fe6a43e5019f43859dfa3e2369f68949a0efc5d7fa30abd14f7f76b018ccbfa"
+    },
+    {
+      "path": "low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper_plate_forward_training.urdf",
+      "before_sha256": "b103445cd5378c80db4cd244d7a6e70487afc477874001b223a69e1f854c648c",
+      "after_sha256": "4e5d0efa323e14f7edd641f2cbe20046802d1bcb963e953c3d5fc33f58b8aa44"
+    },
+    {
+      "path": "low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper_plate_training.urdf",
+      "before_sha256": "dad40e04ec5e05bb3a9078e6475424f86439fa8b7aab1335bd2458a0770bb570",
+      "after_sha256": "fabe998984baf13a1e74e729e8dce0dd23036314a9163a2454c789ebad3fb86f"
+    },
+    {
+      "path": "low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper_umi_actuated_v6.urdf",
+      "before_sha256": "42cbfcb8ab14df053d57fc14fc1397d7228f88fda1054e7fc089e6fc6513b879",
+      "after_sha256": "2feee915cd0ac0fefe5e3d543213f57c1512ed1827a5cfba8db3374d266d944c"
+    },
+    {
+      "path": "low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper_umi_actuated_v7.urdf",
+      "before_sha256": "2846c82b2139a2384c32db36c81e3da8c15c81fe9541ad28d5cd4b61c9713737",
+      "after_sha256": "a3c044b8a624fb7da6bd5a9c493769290127ed3711fd9bc6d0a954ff203c7fb2"
+    },
+    {
+      "path": "low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper_umi_open_pose_v7.urdf",
+      "before_sha256": "a1428666f8ddf38a2ff2217e37abee1e58e6a33c493289f89015ac5d1b23be98",
+      "after_sha256": "db2e3bac945568524cd8ee8fa4ca3417ae586f8d65304c6610a2ccdac5047839"
+    },
+    {
+      "path": "low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_plate_only.urdf",
+      "before_sha256": "71e29067a33977cd63b8b9df9230c6d473fb078f705717bb279f5867e9f73504",
+      "after_sha256": "2bfcfa32b22992098774add4dd42af68e88d77c6bdae6793d099e72d3f09237d"
+    },
+    {
+      "path": "low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_profiles_plate.urdf",
+      "before_sha256": "426b83104098b2f514c1069706ba91139fef65c778de8009bb28f0952aa60024",
+      "after_sha256": "306cb33342debbbae3612a5a3346d74effe6baffe95d990092047a727029e7b1"
+    }
+  ],
+  "excluded": [],
+  "updated_asset_roots": [
+    "low-level-as2piper-forward/resources/robots/as2piper",
+    "low-level-as2piper-gait/resources/robots/as2piper",
+    "low-level-as2piper-head-orin-nocontact/legged_gym/resources/robots/as2piper",
+    "low-level-as2piper-head-orin-nocontact/resources/robots/as2piper",
+    "low-level-as2piper-head-orin/legged_gym/resources/robots/as2piper",
+    "low-level-as2piper-head-orin/resources/robots/as2piper",
+    "low-level-as2piper-hw/resources/robots/as2piper",
+    "low-level-as2piper/resources/robots/as2piper",
+    "low-level/resources/robots/as2piper"
+  ],
+  "note": "Only PiPER URDFs in this worktree; vendor/B1Z1/experiments/audit/before and legacy files excluded"
+}

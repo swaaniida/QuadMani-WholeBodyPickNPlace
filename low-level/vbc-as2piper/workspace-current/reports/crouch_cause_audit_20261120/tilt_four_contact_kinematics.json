@@ -1,0 +1,156 @@
+{
+  "purpose": "Offline kinematics only: retain old torso/arm pose and lower RR to the plane.",
+  "results": [
+    {
+      "time_s": 11.999999731779099,
+      "RR_original_clearance_mm": 45.82098071500636,
+      "RR_target_error_mm": 1.9032683517928148e-07,
+      "RR_angles_before_rad": [
+        0.023321667686104774,
+        0.7259128093719482,
+        -1.9290488958358765
+      ],
+      "RR_angles_after_rad": [
+        0.017932872799072564,
+        0.6098015737202169,
+        -1.6520571443531196
+      ],
+      "RR_angles_inside_joint_limits": true,
+      "foot_clearance_after_mm": {
+        "FL_foot": -0.03710572672498483,
+        "FR_foot": -0.04101955904005708,
+        "RL_foot": -0.012007724432969852,
+        "RR_foot": 1.743726517344779e-07
+      },
+      "all_four_within1mm_plane": true,
+      "static_com_projection_support_margin_mm": 132.78842959324635,
+      "EE_moved_m": 0.0
+    },
+    {
+      "time_s": 14.999999664723873,
+      "RR_original_clearance_mm": 26.67275002772809,
+      "RR_target_error_mm": 1.452032760356458e-06,
+      "RR_angles_before_rad": [
+        0.10524900257587433,
+        0.7112747430801392,
+        -1.8590807914733887
+      ],
+      "RR_angles_after_rad": [
+        0.09522354452448059,
+        0.6370586566554576,
+        -1.6925752305238606
+      ],
+      "RR_angles_inside_joint_limits": true,
+      "foot_clearance_after_mm": {
+        "FL_foot": -0.03949868174663376,
+        "FR_foot": -0.03412933549993072,
+        "RL_foot": -0.010480595792037445,
+        "RR_foot": 1.4374280619955382e-06
+      },
+      "all_four_within1mm_plane": true,
+      "static_com_projection_support_margin_mm": 126.27887886185113,
+      "EE_moved_m": 0.0
+    },
+    {
+      "time_s": 17.999999597668648,
+      "RR_original_clearance_mm": 18.99539482759707,
+      "RR_target_error_mm": 0.0005692202694046445,
+      "RR_angles_before_rad": [
+        0.19252175092697144,
+        0.7685991525650024,
+        -1.8998676538467407
+      ],
+      "RR_angles_after_rad": [
+        0.17879122086497662,
+        0.7142314245677833,
+        -1.7813289112665913
+      ],
+      "RR_angles_inside_joint_limits": true,
+      "foot_clearance_after_mm": {
+        "FL_foot": -0.0338994895737639,
+        "FR_foot": -0.043011793282508176,
+        "RL_foot": -0.025079238657525066,
+        "RR_foot": 0.00042317566424296404
+      },
+      "all_four_within1mm_plane": true,
+      "static_com_projection_support_margin_mm": 144.412342398942,
+      "EE_moved_m": 0.0
+    },
+    {
+      "time_s": 20.999999530613422,
+      "RR_original_clearance_mm": 1.4213140596894374,
+      "RR_target_error_mm": 1.5414690671162156e-07,
+      "RR_angles_before_rad": [
+        0.024554172530770302,
+        0.6398806571960449,
+        -1.7993139028549194
+      ],
+      "RR_angles_after_rad": [
+        0.024335122514362362,
+        0.6366798338757558,
+        -1.7908105292302958
+      ],
+      "RR_angles_inside_joint_limits": true,
+      "foot_clearance_after_mm": {
+        "FL_foot": -0.02402813745034163,
+        "FR_foot": -0.03164107192510715,
+        "RL_foot": -0.012653153489809027,
+        "RR_foot": 1.3495534897933759e-07
+      },
+      "all_four_within1mm_plane": true,
+      "static_com_projection_support_margin_mm": 140.73314768664594,
+      "EE_moved_m": 0.0
+    },
+    {
+      "time_s": 23.999999463558197,
+      "RR_original_clearance_mm": 19.591445083699945,
+      "RR_target_error_mm": 0.0005608522175421996,
+      "RR_angles_before_rad": [
+        0.1287854164838791,
+        0.7110047936439514,
+        -1.8504902124404907
+      ],
+      "RR_angles_after_rad": [
+        0.11958672197597384,
+        0.6572674532936652,
+        -1.7281349160688322
+      ],
+      "RR_angles_inside_joint_limits": true,
+      "foot_clearance_after_mm": {
+        "FL_foot": -0.048083159086362987,
+        "FR_foot": -0.029151777408534946,
+        "RL_foot": -0.005350784203415199,
+        "RR_foot": 0.0004360085786407619
+      },
+      "all_four_within1mm_plane": true,
+      "static_com_projection_support_margin_mm": 124.78957675243973,
+      "EE_moved_m": 0.0
+    },
+    {
+      "time_s": 26.99999939650297,
+      "RR_original_clearance_mm": 29.48032658333467,
+      "RR_target_error_mm": 5.526620438686904e-06,
+      "RR_angles_before_rad": [
+        0.0251863282173872,
+        0.7123293876647949,
+        -1.9275307655334473
+      ],
+      "RR_angles_after_rad": [
+        0.020452409525190306,
+        0.6416746150603709,
+        -1.752529682876495
+      ],
+      "RR_angles_inside_joint_limits": true,
+      "foot_clearance_after_mm": {
+        "FL_foot": -0.039516074803198215,
+        "FR_foot": -0.03254220639047414,
+        "RL_foot": -0.013883416569663437,
+        "RR_foot": 5.126645854364176e-06
+      },
+      "all_four_within1mm_plane": true,
+      "static_com_projection_support_margin_mm": 144.20169895950852,
+      "EE_moved_m": 0.0
+    }
+  ],
+  "limitations": "No dynamics, collision sweep, torque feasibility, contact force allocation, disturbance recovery or retrained policy certification. Current camera URDF; old torso/arm setpoints; RR-only point IK. Positive static CoM projection margin is a geometric diagnostic only."
+}

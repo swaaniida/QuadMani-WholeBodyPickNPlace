@@ -1,0 +1,42 @@
+{
+  "flange_to_TCP_offset_m": 0.188351719307,
+  "results": [
+    {
+      "target": "piper_flange_link",
+      "maximum_radial_distance_found_m": 0.7507415500450173,
+      "q_rad": [
+        0,
+        1.4349971273274356,
+        -2.831120194155649,
+        0.00016441065317926196,
+        -0.08839652319639496,
+        0
+      ],
+      "relative_xyz_m": [
+        -1.213393994325962e-05,
+        -1.3229945223658895e-06,
+        0.7507415499457936
+      ],
+      "note": "Position-only numerical maximization within joint limits; no orientation, collision, torque or stability constraints. Radial distance is measured from actual piper_base_link."
+    },
+    {
+      "target": "piper_umi_nominal_tcp",
+      "maximum_radial_distance_found_m": 0.9390932404657304,
+      "q_rad": [
+        0,
+        1.4350190421019926,
+        -2.831111154860167,
+        -8.348035317779158e-05,
+        -0.08772484250475722,
+        0
+      ],
+      "relative_xyz_m": [
+        1.1767589459948935e-05,
+        2.019247400527128e-06,
+        0.9390932403898308
+      ],
+      "note": "Position-only numerical maximization within joint limits; no orientation, collision, torque or stability constraints. Radial distance is measured from actual piper_base_link."
+    }
+  ],
+  "sampling_reference": "Current sphere radius is from a virtual center equal to actual arm base at nominal standing; height/roll/pitch movement changes its separation from actual arm base."
+}

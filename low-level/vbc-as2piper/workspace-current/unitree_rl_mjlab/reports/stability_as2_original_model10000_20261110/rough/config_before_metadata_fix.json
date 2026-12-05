@@ -1,0 +1,142 @@
+{
+  "robot": "as2",
+  "checkpoint": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/logs/rsl_rl/as2_velocity/2026-11-10_01-18-10_original/model_10000.pt",
+  "checkpoint_sha256": "5b41566279e2d28a0dde6cbfb82a53b99f6d8dd823d94c9dba007d8bc91f7f33",
+  "terrain": "rough",
+  "suite": "nominal",
+  "seed": 42,
+  "repeats": 8,
+  "seconds": 12.0,
+  "terrain_size_m": [
+    20,
+    20
+  ],
+  "step_dt": 0.02,
+  "mass_kg": 444017.6400000001,
+  "foot_order": [
+    "FL_foot_collision",
+    "FR_foot_collision",
+    "RL_foot_collision",
+    "RR_foot_collision"
+  ],
+  "cases": [
+    [
+      "stand",
+      [
+        0,
+        0,
+        0
+      ],
+      0.6,
+      null
+    ],
+    [
+      "forward_0p3",
+      [
+        0.3,
+        0,
+        0
+      ],
+      0.6,
+      null
+    ],
+    [
+      "forward_0p8",
+      [
+        0.8,
+        0,
+        0
+      ],
+      0.6,
+      null
+    ],
+    [
+      "yaw_0p6",
+      [
+        0,
+        0,
+        0.6
+      ],
+      0.6,
+      null
+    ]
+  ],
+  "payload": {
+    "source_urdf": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper_head_umi_orin64_backmount.urdf",
+    "source_mount_joint": "as2_to_piper",
+    "mount_xyz_m": [
+      0.22435,
+      0.0,
+      0.1319
+    ],
+    "fixed_arm_joint_pose_rad": {
+      "piper_joint2": 0.0,
+      "piper_joint3": 0.0,
+      "piper_joint5": 0.0,
+      "piper_gripper_joint1": 0.05,
+      "piper_gripper_joint2": -0.05
+    },
+    "mass_kg": 4.81556408133,
+    "com_in_piper_base_m": [
+      -0.05350018118592761,
+      -3.301931116430709e-05,
+      0.14416426880203717
+    ],
+    "inertia_about_com_kg_m2": [
+      [
+        0.025681717697357213,
+        0.00010039479218695911,
+        0.005014015948971556
+      ],
+      [
+        0.00010039479218695911,
+        0.16609258579346048,
+        0.00011605129887982141
+      ],
+      [
+        0.005014015948971556,
+        0.00011605129887982141,
+        0.14509396674661282
+      ]
+    ],
+    "orin64": {
+      "mass_kg": 0.8725,
+      "origin_in_as2_base_m": "-0.03 0 0.111875",
+      "inertia_about_com_kg_m2": [
+        [
+          0.0012530352401041668,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0012530352401041668,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0017595416666666668
+        ]
+      ]
+    },
+    "total_added_mass_kg": 5.688064081329999
+  },
+  "initial_yaw_rad": [
+    -0.03,
+    0.03
+  ],
+  "initial_joint_offsets_rad": [
+    -0.01,
+    0.01
+  ],
+  "settle_seconds": 2,
+  "command_ramp_seconds": 1,
+  "measurement_start_seconds": 4,
+  "push_time_seconds": 8,
+  "noise": false,
+  "encoder_bias": false,
+  "com_randomization": false,
+  "failures": "Official fell_over/illegal_contact; exclude reset step and all later samples",
+  "recovery": "XY velocity error <0.2m/s, yaw error <0.2rad/s, tilt <10deg continuously for 1s"
+}

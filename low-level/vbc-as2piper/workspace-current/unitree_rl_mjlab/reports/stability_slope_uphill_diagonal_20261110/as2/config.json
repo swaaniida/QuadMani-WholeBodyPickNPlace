@@ -1,0 +1,165 @@
+{
+  "robot": "as2",
+  "checkpoint": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/logs/rsl_rl/as2_velocity/2026-11-10_01-18-10_original/model_10000.pt",
+  "checkpoint_sha256": "5b41566279e2d28a0dde6cbfb82a53b99f6d8dd823d94c9dba007d8bc91f7f33",
+  "terrain": "slope",
+  "suite": "nominal",
+  "seed": 42,
+  "repeats": 8,
+  "seconds": 18.0,
+  "ccd_iterations": 2000,
+  "contact_sensor_maxmatch": 500,
+  "terrain_size_m": [
+    20,
+    20
+  ],
+  "uphill_diagonal": true,
+  "slope_difficulty": 0.25,
+  "slope_inverted": true,
+  "step_dt": 0.02,
+  "mass_kg": 17.64,
+  "robot_mass_kg": 17.64,
+  "scene_body_mass_sum_including_static_terrain_kg": 1569017.6400000001,
+  "foot_order": [
+    "FL_foot_collision",
+    "FR_foot_collision",
+    "RL_foot_collision",
+    "RR_foot_collision"
+  ],
+  "cases": [
+    [
+      "slope_uphill_diagonal_force_sequence",
+      [
+        0.3,
+        0,
+        0
+      ],
+      0.6,
+      null
+    ]
+  ],
+  "payload": null,
+  "initial_yaw_rad": [
+    0.15,
+    0.15
+  ],
+  "initial_joint_offsets_rad": [
+    -0.01,
+    0.01
+  ],
+  "settle_seconds": 2,
+  "command_ramp_seconds": 1,
+  "measurement_start_seconds": 4,
+  "push_time_seconds": 8,
+  "noise": false,
+  "encoder_bias": false,
+  "com_randomization": false,
+  "force_sequence": [
+    {
+      "event": 1,
+      "time_s": 3.2,
+      "duration_s": 0.18,
+      "magnitude_N": 70.0,
+      "azimuth_deg": 180.0,
+      "elevation_deg": 15.0,
+      "force_world_N": [
+        -67.61480784023477,
+        8.280425799650689e-15,
+        18.117333157176454
+      ]
+    },
+    {
+      "event": 2,
+      "time_s": 4.355789825720173,
+      "duration_s": 0.18,
+      "magnitude_N": 70.0,
+      "azimuth_deg": 225.0,
+      "elevation_deg": -15.0,
+      "force_world_N": [
+        -47.810889132455365,
+        -47.81088913245535,
+        -18.117333157176454
+      ]
+    },
+    {
+      "event": 3,
+      "time_s": 5.646865171489578,
+      "duration_s": 0.18,
+      "magnitude_N": 90.0,
+      "azimuth_deg": 315.0,
+      "elevation_deg": 15.0,
+      "force_world_N": [
+        61.471143170299726,
+        -61.471143170299754,
+        23.293714059226865
+      ]
+    },
+    {
+      "event": 4,
+      "time_s": 6.625876107149473,
+      "duration_s": 0.18,
+      "magnitude_N": 90.0,
+      "azimuth_deg": 0.0,
+      "elevation_deg": -15.0,
+      "force_world_N": [
+        86.93332436601615,
+        0.0,
+        -23.293714059226865
+      ]
+    },
+    {
+      "event": 5,
+      "time_s": 7.817328173059115,
+      "duration_s": 0.18,
+      "magnitude_N": 110.0,
+      "azimuth_deg": 135.0,
+      "elevation_deg": 15.0,
+      "force_world_N": [
+        -75.13139720814412,
+        75.13139720814414,
+        28.470094961277283
+      ]
+    },
+    {
+      "event": 6,
+      "time_s": 8.75061102817065,
+      "duration_s": 0.18,
+      "magnitude_N": 110.0,
+      "azimuth_deg": 270.0,
+      "elevation_deg": -15.0,
+      "force_world_N": [
+        -1.951814652774805e-14,
+        -106.25184089179751,
+        -28.470094961277283
+      ]
+    },
+    {
+      "event": 7,
+      "time_s": 9.709021581383789,
+      "duration_s": 0.18,
+      "magnitude_N": 130.0,
+      "azimuth_deg": 45.0,
+      "elevation_deg": 15.0,
+      "force_world_N": [
+        88.79165124598852,
+        88.7916512459885,
+        33.646475863327694
+      ]
+    },
+    {
+      "event": 8,
+      "time_s": 10.575799760223193,
+      "duration_s": 0.18,
+      "magnitude_N": 130.0,
+      "azimuth_deg": 90.0,
+      "elevation_deg": -15.0,
+      "force_world_N": [
+        7.688966813961355e-15,
+        125.57035741757888,
+        -33.646475863327694
+      ]
+    }
+  ],
+  "failures": "Official fell_over/illegal_contact; exclude reset step and all later samples",
+  "recovery": "XY velocity error <0.2m/s, yaw error <0.2rad/s, tilt <10deg continuously for 1s"
+}

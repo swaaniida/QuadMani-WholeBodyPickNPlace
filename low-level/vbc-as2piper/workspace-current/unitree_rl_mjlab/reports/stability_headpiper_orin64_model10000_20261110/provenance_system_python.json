@@ -1,0 +1,25 @@
+{
+  "versions": {
+    "mujoco": "3.5.0",
+    "mujoco-warp": "3.6.0",
+    "warp-lang": "1.19.0+cu12",
+    "torch": "2.7.1+cu118",
+    "mjlab": "1.2.0"
+  },
+  "source_sha256": {
+    "scripts/evaluate_headpiper.py": "aaf019acd6b397cee637893fba948153e1536b1925fee037006f5ec98750d316",
+    "scripts/render_stability.py": "b3a6abaa9efb3d56266e71f81e28b68a1281aa2bc56064659d94c6004e1f1485",
+    "scripts/as2_gui.py": "0428f6bdfb2d2b488df58157e71466d29f38388b34b58635522f29508d295627",
+    "scripts/as2_gui_assets.py": "45175d06d96d8b26da6e526a257a4646792df92bb2876c02f3a214f8f3933412",
+    "tools/write_stability_report.py": "4d58e584dd82c14f9875501621331435ddfdaf95aa102ed579c98966342e916b",
+    "src/assets/robots/unitree_as2/xmls/as2_piper_head.xml": "41aa57b9f2a9452645464a0410fada5f540feeb64085e546e64582ea604ec484"
+  },
+  "flat_stand_vertical_force_N": 228.84873962402344,
+  "model_weight_N": 228.84830863461002,
+  "sampled_flat_max_abs_torque_Nm": 40.34283447265625,
+  "evaluation_complete": true,
+  "excluded_attempts": {
+    "evaluation_init_attempt.log": "Recorder conversion failure before measurements",
+    "rough_ccd50_aborted": "Initial flat-solver rough attempt, superseded by diagnostic CCD500 run"
+  }
+}

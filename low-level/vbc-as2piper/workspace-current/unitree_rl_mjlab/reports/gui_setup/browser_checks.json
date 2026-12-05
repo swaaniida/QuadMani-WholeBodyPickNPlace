@@ -1,0 +1,9 @@
+{
+  "url": "http://127.0.0.1:8090/",
+  "canvas": true,
+  "yaw_initial": "0",
+  "yaw_changed": "30",
+  "server_reset_roundtrip": true,
+  "camera_orbit_zoom": true,
+  "page_errors": []
+}

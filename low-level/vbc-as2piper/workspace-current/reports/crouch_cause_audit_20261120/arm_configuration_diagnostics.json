@@ -1,0 +1,118 @@
+[
+  {
+    "model": "previous200N",
+    "segment": "ground target <=0.16m; representative env at 25Hz",
+    "joints": {
+      "piper_joint1": {
+        "mean_rad": -0.09358915686607361,
+        "lower": -2.6179938,
+        "upper": 2.6179938,
+        "min_margin_rad": 1.7545156478881836,
+        "within_0p02rad_limit_fraction": 0.0
+      },
+      "piper_joint2": {
+        "mean_rad": 2.7730748653411865,
+        "lower": 0.0,
+        "upper": 3.1415926,
+        "min_margin_rad": 0.18833398818969727,
+        "within_0p02rad_limit_fraction": 0.0
+      },
+      "piper_joint3": {
+        "mean_rad": -1.2442024946212769,
+        "lower": -2.9670597,
+        "upper": 0.0,
+        "min_margin_rad": 0.6046996712684631,
+        "within_0p02rad_limit_fraction": 0.0
+      },
+      "piper_joint4": {
+        "mean_rad": -0.2025797963142395,
+        "lower": -1.7453292,
+        "upper": 1.7453292,
+        "min_margin_rad": -0.00024759769439697266,
+        "within_0p02rad_limit_fraction": 0.18583333333333332
+      },
+      "piper_joint5": {
+        "mean_rad": -0.1624726802110672,
+        "lower": -1.2217304,
+        "upper": 1.2217304,
+        "min_margin_rad": 0.3667325973510742,
+        "within_0p02rad_limit_fraction": 0.0
+      },
+      "piper_joint6": {
+        "mean_rad": 0.23149541020393372,
+        "lower": -2.9670597,
+        "upper": 2.9670597,
+        "min_margin_rad": 0.18304848670959473,
+        "within_0p02rad_limit_fraction": 0.0
+      }
+    },
+    "observed_speed_p95_rad_s": [
+      0.5033831410866184,
+      0.3800067390503004,
+      0.3527104933420679,
+      1.249904623252999,
+      0.3744442099581102,
+      1.4476678098961957
+    ],
+    "observed_speed_gt3_fraction": 0.00020846362309776944,
+    "note": "Measured finite difference is not transmitted IK target slew; filter activity is not directly logged."
+  },
+  {
+    "model": "current70N",
+    "segment": "ground target <=0.16m; representative env at 25Hz",
+    "joints": {
+      "piper_joint1": {
+        "mean_rad": -0.08726582676172256,
+        "lower": -2.6179938,
+        "upper": 2.6179938,
+        "min_margin_rad": 1.536286473274231,
+        "within_0p02rad_limit_fraction": 0.0
+      },
+      "piper_joint2": {
+        "mean_rad": 2.9707841873168945,
+        "lower": 0.0,
+        "upper": 3.1415926,
+        "min_margin_rad": 0.022459983825683594,
+        "within_0p02rad_limit_fraction": 0.0
+      },
+      "piper_joint3": {
+        "mean_rad": -1.4121054410934448,
+        "lower": -2.9670597,
+        "upper": 0.0,
+        "min_margin_rad": 0.6756412386894226,
+        "within_0p02rad_limit_fraction": 0.0
+      },
+      "piper_joint4": {
+        "mean_rad": -0.3830159902572632,
+        "lower": -1.7453292,
+        "upper": 1.7453292,
+        "min_margin_rad": -0.002044081687927246,
+        "within_0p02rad_limit_fraction": 0.42583333333333334
+      },
+      "piper_joint5": {
+        "mean_rad": -0.13847537338733673,
+        "lower": -1.2217304,
+        "upper": 1.2217304,
+        "min_margin_rad": 0.39059823751449585,
+        "within_0p02rad_limit_fraction": 0.0
+      },
+      "piper_joint6": {
+        "mean_rad": 0.44941842555999756,
+        "lower": -2.9670597,
+        "upper": 2.9670597,
+        "min_margin_rad": 0.28737592697143555,
+        "within_0p02rad_limit_fraction": 0.0
+      }
+    },
+    "observed_speed_p95_rad_s": [
+      0.6465838249009206,
+      0.39743901187417674,
+      0.360498734425725,
+      1.0662661731153615,
+      0.35629735193321127,
+      1.3578680461168593
+    ],
+    "observed_speed_gt3_fraction": 0.0,
+    "note": "Measured finite difference is not transmitted IK target slew; filter activity is not directly logged."
+  }
+]

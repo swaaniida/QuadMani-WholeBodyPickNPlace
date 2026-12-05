@@ -1,0 +1,2 @@
+case,trials,survived,friction,cmd_vx,cmd_vy,cmd_yaw,valid_duration_s,velocity_xy_rmse_mps,yaw_rate_rmse_radps,roll_rms_deg,pitch_rms_deg,tilt_max_deg,base_height_min_m,base_height_std_m,contact_slip_mean_mps,foot_force_peak_N,torque_saturation_fraction,com_xy_excursion_m,push_recovery_s
+slope_uphill_diagonal_force_sequence,8,8,0.6,0.3,0.0,0.0,14.02,0.2976381219923496,0.07191116083413363,2.6557283103466034,9.258190393447876,18.68855619430542,0.30148057639598846,0.015218880027532578,0.046975260600447655,271.4415092468262,0.0,0.02133329794742167,

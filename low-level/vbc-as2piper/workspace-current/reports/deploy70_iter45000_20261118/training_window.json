@@ -1,0 +1,16 @@
+{
+  "first": 44500,
+  "last": 44999,
+  "n": 500,
+  "means": {
+    "Tracking/vx_rmse_m_s": 0.22178732490539552,
+    "Tracking/yaw_rmse_rad_s": 0.317076845407486,
+    "EE/position_mean_m": 0.04343898636102676,
+    "EE/position_p95_m": 0.1068068109638989,
+    "Reset/failures": 0.468,
+    "Force/norm_p95_N": 162.74416342620842,
+    "Force/norm_p99_N": 287.68786748107937
+  },
+  "failure_total": 234,
+  "all_numeric_finite": true
+}

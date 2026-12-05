@@ -1,0 +1,36 @@
+{
+  "baseline": "as2piper/legged_gym/resources/robots/as2piper/urdf/as2piper_center_umi.urdf",
+  "output": "as2piper/legged_gym/resources/robots/as2piper/urdf/as2piper_center_umi_orin64.urdf",
+  "baseline_sha256": "71e29067a33977cd63b8b9df9230c6d473fb078f705717bb279f5867e9f73504",
+  "device": "NVIDIA Jetson AGX Orin Developer Kit 64GB, complete on-robot unit",
+  "dimensions_m": [
+    0.11,
+    0.11,
+    0.07165
+  ],
+  "nominal_mass_kg": 0.8725,
+  "mass_status": "NVIDIA staff devkit figure; exact 64GB unit should be weighed. External AC adapter/cables, added SSD and mounting hardware are not included.",
+  "inertia_kg_m2": [
+    0.0012530352401041668,
+    0.0012530352401041668,
+    0.0017595416666666668
+  ],
+  "inertia_model": "uniform solid cuboid, CoM at geometric center; not CAD/measured inertia",
+  "center_xyz_in_as2_base_m": [
+    -0.15,
+    0.0,
+    0.11582500000000001
+  ],
+  "bottom_z_in_as2_base_m": 0.08,
+  "mount_status": "provisional placement only; support/fastener/cooling and connector clearances unverified",
+  "plate_rear_clearance_m": 0.005,
+  "rear_mesh_overhang_m_approx": 0.03,
+  "baseline_mass_kg": 22.72772408133,
+  "combined_mass_kg": 23.600224081329998,
+  "movable_joints": 20,
+  "sources": {
+    "dimensions_64gb_datasheet": "https://cdn.sparkfun.com/assets/2/a/a/d/c/jetson-agx-orin-64gb-developer-kit-datasheet-web-us.pdf",
+    "nominal_devkit_mass_staff_post": "https://forums.developer.nvidia.com/t/jetson-orin-devkit-weight/242644/8"
+  },
+  "scope": "New asset only; training config not connected. Existing robot links/joints unchanged."
+}

@@ -1,0 +1,4 @@
+mjlab==1.2.0
+mujoco-warp==3.6.0
+warp-lang==1.19.0
+wandb==0.23.0

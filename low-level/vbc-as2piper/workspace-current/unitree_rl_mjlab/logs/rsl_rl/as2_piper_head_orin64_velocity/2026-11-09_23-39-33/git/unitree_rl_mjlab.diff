@@ -1,0 +1,98 @@
+--- git commit ---
+1425b15f73bd4095f0df53709d7c389c3eb9e790
+
+
+--- git status ---
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   .gitignore
+	modified:   setup.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	docs/
+	scripts/apply_mjlab_cuda_compat.py
+	scripts/train_as2.sh
+	src/__pycache__/
+	src/assets/__pycache__/
+	src/assets/robots/__pycache__/
+	src/assets/robots/unitree_a2/__pycache__/
+	src/assets/robots/unitree_as2/__pycache__/
+	src/assets/robots/unitree_as2/as2_piper_head_constants.py
+	src/assets/robots/unitree_as2/xmls/as2_piper_head.xml
+	src/assets/robots/unitree_as2/xmls/as2_piper_head_payload.json
+	src/assets/robots/unitree_g1/__pycache__/
+	src/assets/robots/unitree_go2/__pycache__/
+	src/assets/robots/unitree_h1_2/__pycache__/
+	src/assets/robots/unitree_h2/__pycache__/
+	src/assets/robots/unitree_r1/__pycache__/
+	src/tasks/__pycache__/
+	src/tasks/tracking/__pycache__/
+	src/tasks/tracking/config/__pycache__/
+	src/tasks/tracking/config/g1/__pycache__/
+	src/tasks/tracking/config/g1_23dof/__pycache__/
+	src/tasks/tracking/mdp/__pycache__/
+	src/tasks/tracking/rl/__pycache__/
+	src/tasks/velocity/__pycache__/
+	src/tasks/velocity/config/__pycache__/
+	src/tasks/velocity/config/a2/__pycache__/
+	src/tasks/velocity/config/as2/__pycache__/
+	src/tasks/velocity/config/as2_piper_head/
+	src/tasks/velocity/config/g1/__pycache__/
+	src/tasks/velocity/config/g1_23dof/__pycache__/
+	src/tasks/velocity/config/go2/__pycache__/
+	src/tasks/velocity/config/h1_2/__pycache__/
+	src/tasks/velocity/config/h2/__pycache__/
+	src/tasks/velocity/config/r1/__pycache__/
+	src/tasks/velocity/mdp/__pycache__/
+	src/tasks/velocity/rl/__pycache__/
+	tools/
+
+no changes added to commit (use "git add" and/or "git commit -a") 
+
+
+--- git diff ---
+diff --git a/.gitignore b/.gitignore
+index 61a7750..56106ed 100755
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,4 +1,8 @@
+ *.egg-info
++.bootstrap/
++.cache/
++.python/
++.venv/
+ .idea
+ outputs
+ logs
+@@ -11,4 +15,4 @@ deploy/robots/g1_23dof/build
+ deploy/robots/r1/build
+ deploy/robots/a2/build
+ src/assets/motions/g1/dance1_subject2.npz
+-simulate/build
+\ No newline at end of file
++simulate/build
+diff --git a/setup.py b/setup.py
+index 45576db..9e2ee6c 100755
+--- a/setup.py
++++ b/setup.py
+@@ -5,7 +5,14 @@ from setuptools import setup, find_packages
+ # Minimum dependencies required prior to installation
+ INSTALL_REQUIRES = [
+     "mjlab==1.2.0",
+-    "mujoco-warp==3.5.0",
++    # 3.6.0 warns (rather than aborting) on CUDA < 12.4, allowing
++    # CUDA-12-compatible Warp wheels to run on supported older drivers.
++    "mujoco-warp==3.6.0",
++    "warp-lang==1.19.0",
++    # rsl-rl-lib 5.0.1 still passes Settings(start_method=...), removed later.
++    "wandb==0.23.0",
++    # mjlab imports scipy unconditionally for terrain generation.
++    "scipy>=1.14",
+ ]
+ 
+ # Installation operation

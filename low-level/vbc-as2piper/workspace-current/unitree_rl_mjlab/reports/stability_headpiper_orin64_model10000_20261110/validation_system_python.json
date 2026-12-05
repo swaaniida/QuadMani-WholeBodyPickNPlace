@@ -1,0 +1,42 @@
+[
+  {
+    "group": "flat",
+    "trials": 112,
+    "steps": 900,
+    "finite": true,
+    "reset_exclusion_verified": true,
+    "ccd_warnings": 0
+  },
+  {
+    "group": "flat_limits",
+    "trials": 40,
+    "steps": 900,
+    "finite": true,
+    "reset_exclusion_verified": true,
+    "ccd_warnings": 0
+  },
+  {
+    "group": "rough",
+    "trials": 32,
+    "steps": 600,
+    "finite": true,
+    "reset_exclusion_verified": true,
+    "ccd_warnings": 4386
+  },
+  {
+    "group": "slope",
+    "trials": 32,
+    "steps": 600,
+    "finite": true,
+    "reset_exclusion_verified": true,
+    "ccd_warnings": 121
+  },
+  {
+    "group": "stairs",
+    "trials": 32,
+    "steps": 600,
+    "finite": true,
+    "reset_exclusion_verified": true,
+    "ccd_warnings": 0
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "existing_files_checked": 139,
+  "changed_existing_files": [],
+  "same_initial_model_sha256": "fd0f3dfcbf5343c3f3e0a699ca50e71e4389fd069cfc445c8d09a90acec16f0f",
+  "same_dr_sha256": "f5509ed9f771a4bc48d0a4868219b7e0956f34b6eacba6f8f1522ade09b3c7fd",
+  "reward_sum_verified_all_cases": true,
+  "optimizer_steps": 0,
+  "training_started": false
+}

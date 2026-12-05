@@ -1,0 +1,912 @@
+{
+  "recommended_scale": -4.0,
+  "applied": false,
+  "formula": "weighted = scale * stop_mask * norm(clamp_min(sole_gap,0), dim=feet); raw is nonnegative",
+  "measurement": "Existing flat 32s forced EE trajectory, 8 environments per 45k policy, base linear/yaw commands zero. No new rollout or training.",
+  "clearance": "Flat plane: max(foot sphere center z - 0.028,0). No sensor or force thresholds.",
+  "results": [
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -0.2,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.04372643400186649,
+      "weighted_mean_before_div100": -0.0087452868003733,
+      "cost_p95_before_div100": 0.01616510733962059,
+      "cost_p99_before_div100": 0.017330860555171967,
+      "mean_per_env_accumulated_after_div100": -0.13039222619356583
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -1,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.04372643400186649,
+      "weighted_mean_before_div100": -0.04372643400186649,
+      "cost_p95_before_div100": 0.08082553669810295,
+      "cost_p99_before_div100": 0.08665430277585982,
+      "mean_per_env_accumulated_after_div100": -0.6519611309678294
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -2,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.04372643400186649,
+      "weighted_mean_before_div100": -0.08745286800373298,
+      "cost_p95_before_div100": 0.1616510733962059,
+      "cost_p99_before_div100": 0.17330860555171965,
+      "mean_per_env_accumulated_after_div100": -1.3039222619356587
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -3,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.04372643400186649,
+      "weighted_mean_before_div100": -0.13117930200559946,
+      "cost_p95_before_div100": 0.24247661009430885,
+      "cost_p99_before_div100": 0.25996290832757946,
+      "mean_per_env_accumulated_after_div100": -1.9558833929034882
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -4,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.04372643400186649,
+      "weighted_mean_before_div100": -0.17490573600746595,
+      "cost_p95_before_div100": 0.3233021467924118,
+      "cost_p99_before_div100": 0.3466172111034393,
+      "mean_per_env_accumulated_after_div100": -2.6078445238713175
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -5,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.04372643400186649,
+      "weighted_mean_before_div100": -0.21863217000933247,
+      "cost_p95_before_div100": 0.40412768349051476,
+      "cost_p99_before_div100": 0.43327151387929913,
+      "mean_per_env_accumulated_after_div100": -3.259805654839147
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "scale": -0.2,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.029814511285861954,
+      "weighted_mean_before_div100": -0.005962902257172391,
+      "cost_p95_before_div100": 0.009174977689981462,
+      "cost_p99_before_div100": 0.011549465343356134,
+      "mean_per_env_accumulated_after_div100": -0.059629022571723936
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "scale": -1,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.029814511285861954,
+      "weighted_mean_before_div100": -0.029814511285861954,
+      "cost_p95_before_div100": 0.0458748884499073,
+      "cost_p99_before_div100": 0.05774732671678067,
+      "mean_per_env_accumulated_after_div100": -0.29814511285861955
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "scale": -2,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.029814511285861954,
+      "weighted_mean_before_div100": -0.05962902257172391,
+      "cost_p95_before_div100": 0.0917497768998146,
+      "cost_p99_before_div100": 0.11549465343356134,
+      "mean_per_env_accumulated_after_div100": -0.5962902257172391
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "scale": -3,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.029814511285861954,
+      "weighted_mean_before_div100": -0.08944353385758587,
+      "cost_p95_before_div100": 0.1376246653497219,
+      "cost_p99_before_div100": 0.173241980150342,
+      "mean_per_env_accumulated_after_div100": -0.8944353385758587
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "scale": -4,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.029814511285861954,
+      "weighted_mean_before_div100": -0.11925804514344782,
+      "cost_p95_before_div100": 0.1834995537996292,
+      "cost_p99_before_div100": 0.23098930686712268,
+      "mean_per_env_accumulated_after_div100": -1.1925804514344782
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "scale": -5,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.029814511285861954,
+      "weighted_mean_before_div100": -0.14907255642930978,
+      "cost_p95_before_div100": 0.22937444224953651,
+      "cost_p99_before_div100": 0.28873663358390333,
+      "mean_per_env_accumulated_after_div100": -1.4907255642930977
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -0.2,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.050092797389405135,
+      "weighted_mean_before_div100": -0.010018559477881028,
+      "cost_p95_before_div100": 0.011485824808478356,
+      "cost_p99_before_div100": 0.011991590023040772,
+      "mean_per_env_accumulated_after_div100": -0.1493767218152061
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -1,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.050092797389405135,
+      "weighted_mean_before_div100": -0.050092797389405135,
+      "cost_p95_before_div100": 0.057429124042391776,
+      "cost_p99_before_div100": 0.059957950115203856,
+      "mean_per_env_accumulated_after_div100": -0.7468836090760306
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -2,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.050092797389405135,
+      "weighted_mean_before_div100": -0.10018559477881027,
+      "cost_p95_before_div100": 0.11485824808478355,
+      "cost_p99_before_div100": 0.11991590023040771,
+      "mean_per_env_accumulated_after_div100": -1.4937672181520611
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -3,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.050092797389405135,
+      "weighted_mean_before_div100": -0.1502783921682154,
+      "cost_p95_before_div100": 0.17228737212717532,
+      "cost_p99_before_div100": 0.17987385034561157,
+      "mean_per_env_accumulated_after_div100": -2.240650827228092
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -4,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.050092797389405135,
+      "weighted_mean_before_div100": -0.20037118955762054,
+      "cost_p95_before_div100": 0.2297164961695671,
+      "cost_p99_before_div100": 0.23983180046081543,
+      "mean_per_env_accumulated_after_div100": -2.9875344363041223
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "scale": -5,
+      "replicas": 8,
+      "selected_duration_s": 29.82,
+      "L2_height_mean_m": 0.050092797389405135,
+      "weighted_mean_before_div100": -0.25046398694702565,
+      "cost_p95_before_div100": 0.2871456202119589,
+      "cost_p99_before_div100": 0.29978975057601925,
+      "mean_per_env_accumulated_after_div100": -3.7344180453801528
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "scale": -0.2,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.04913173128431663,
+      "weighted_mean_before_div100": -0.009826346256863325,
+      "cost_p95_before_div100": 0.011043907590210436,
+      "cost_p99_before_div100": 0.012171228349208833,
+      "mean_per_env_accumulated_after_div100": -0.09826346256863318
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "scale": -1,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.04913173128431663,
+      "weighted_mean_before_div100": -0.04913173128431663,
+      "cost_p95_before_div100": 0.05521953795105218,
+      "cost_p99_before_div100": 0.06085614174604416,
+      "mean_per_env_accumulated_after_div100": -0.49131731284316627
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "scale": -2,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.04913173128431663,
+      "weighted_mean_before_div100": -0.09826346256863326,
+      "cost_p95_before_div100": 0.11043907590210436,
+      "cost_p99_before_div100": 0.12171228349208832,
+      "mean_per_env_accumulated_after_div100": -0.9826346256863325
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "scale": -3,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.04913173128431663,
+      "weighted_mean_before_div100": -0.14739519385294989,
+      "cost_p95_before_div100": 0.16565861385315653,
+      "cost_p99_before_div100": 0.1825684252381325,
+      "mean_per_env_accumulated_after_div100": -1.4739519385294988
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "scale": -4,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.04913173128431663,
+      "weighted_mean_before_div100": -0.19652692513726652,
+      "cost_p95_before_div100": 0.22087815180420872,
+      "cost_p99_before_div100": 0.24342456698417664,
+      "mean_per_env_accumulated_after_div100": -1.965269251372665
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "scale": -5,
+      "replicas": 8,
+      "selected_duration_s": 20.0,
+      "L2_height_mean_m": 0.04913173128431663,
+      "weighted_mean_before_div100": -0.24565865642158313,
+      "cost_p95_before_div100": 0.2760976897552609,
+      "cost_p99_before_div100": 0.3042807087302208,
+      "mean_per_env_accumulated_after_div100": -2.4565865642158315
+    }
+  ],
+  "existing_weighted_rewards": [
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/action_rate",
+      "weighted_mean_before_div100": -9.073767728295934e-07
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/alive",
+      "weighted_mean_before_div100": 1.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/ang_vel_xy",
+      "weighted_mean_before_div100": -0.00028832044336013496
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/base_height",
+      "weighted_mean_before_div100": -0.1357075572013855
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/collision",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/delta_torques",
+      "weighted_mean_before_div100": -6.827364451567064e-09
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/dof_acc",
+      "weighted_mean_before_div100": -3.534309598762775e-06
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/dof_pos_limits",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/feet_air_time",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/feet_contact_forces",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/feet_drag",
+      "weighted_mean_before_div100": -0.010376897640526295
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/feet_height",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/feet_jerk",
+      "weighted_mean_before_div100": -0.0004215214867144823
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/hip_pos",
+      "weighted_mean_before_div100": -0.0036521933507174253
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/lin_vel_z",
+      "weighted_mean_before_div100": -7.854271098040044e-05
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/roll",
+      "weighted_mean_before_div100": -0.013867038302123547
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/stand_still",
+      "weighted_mean_before_div100": 0.9339621663093567
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/torques",
+      "weighted_mean_before_div100": -0.021236157044768333
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/tracking_ang_vel",
+      "weighted_mean_before_div100": 0.4988793432712555
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/tracking_contacts_shaped_force",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/tracking_contacts_shaped_vel",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/tracking_lin_vel_max",
+      "weighted_mean_before_div100": 1.9905771017074585
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/walking_dof",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/work",
+      "weighted_mean_before_div100": -0.021050583571195602
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "all_after_2_2s",
+      "term": "arm/tracking_ee_world",
+      "weighted_mean_before_div100": 0.7617205381393433
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/action_rate",
+      "weighted_mean_before_div100": -1.1894624094566097e-06
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/alive",
+      "weighted_mean_before_div100": 1.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/ang_vel_xy",
+      "weighted_mean_before_div100": -0.00031535106245428324
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/base_height",
+      "weighted_mean_before_div100": -0.17941029369831085
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/collision",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/delta_torques",
+      "weighted_mean_before_div100": -9.332960182462102e-09
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/dof_acc",
+      "weighted_mean_before_div100": -4.753995654027676e-06
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/dof_pos_limits",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/feet_air_time",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/feet_contact_forces",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/feet_drag",
+      "weighted_mean_before_div100": -0.010313418693840504
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/feet_height",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/feet_jerk",
+      "weighted_mean_before_div100": -0.00047189765609800816
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/hip_pos",
+      "weighted_mean_before_div100": -0.005078997928649187
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/lin_vel_z",
+      "weighted_mean_before_div100": -8.962057472672313e-05
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/roll",
+      "weighted_mean_before_div100": -0.017262103036046028
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/stand_still",
+      "weighted_mean_before_div100": 0.9241366982460022
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/torques",
+      "weighted_mean_before_div100": -0.022913455963134766
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/tracking_ang_vel",
+      "weighted_mean_before_div100": 0.4986985921859741
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/tracking_contacts_shaped_force",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/tracking_contacts_shaped_vel",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/tracking_lin_vel_max",
+      "weighted_mean_before_div100": 1.988752007484436
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/walking_dof",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "leg/work",
+      "weighted_mean_before_div100": -0.020322145894169807
+    },
+    {
+      "model": "previous200N_32s",
+      "segment": "ground",
+      "term": "arm/tracking_ee_world",
+      "weighted_mean_before_div100": 0.7576664090156555
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/action_rate",
+      "weighted_mean_before_div100": -1.9736814920179313e-06
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/alive",
+      "weighted_mean_before_div100": 1.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/ang_vel_xy",
+      "weighted_mean_before_div100": -0.00027887686155736446
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/base_height",
+      "weighted_mean_before_div100": -0.10385903716087341
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/collision",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/delta_torques",
+      "weighted_mean_before_div100": -1.885812395130415e-08
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/dof_acc",
+      "weighted_mean_before_div100": -1.146124577644514e-05
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/dof_pos_limits",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/feet_air_time",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/feet_contact_forces",
+      "weighted_mean_before_div100": -0.04993721842765808
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/feet_drag",
+      "weighted_mean_before_div100": -0.011650430969893932
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/feet_height",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/feet_jerk",
+      "weighted_mean_before_div100": -0.0004540122172329575
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/hip_pos",
+      "weighted_mean_before_div100": -0.0039090560749173164
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/lin_vel_z",
+      "weighted_mean_before_div100": -9.491822129348293e-05
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/roll",
+      "weighted_mean_before_div100": -0.012970590963959694
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/stand_still",
+      "weighted_mean_before_div100": 0.9473272562026978
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/torques",
+      "weighted_mean_before_div100": -0.017258519306778908
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/tracking_ang_vel",
+      "weighted_mean_before_div100": 0.4946877658367157
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/tracking_contacts_shaped_force",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/tracking_contacts_shaped_vel",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/tracking_lin_vel_max",
+      "weighted_mean_before_div100": 1.9908173084259033
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/walking_dof",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "leg/work",
+      "weighted_mean_before_div100": -0.0223552193492651
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "all_after_2_2s",
+      "term": "arm/tracking_ee_world",
+      "weighted_mean_before_div100": 0.7529323101043701
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/action_rate",
+      "weighted_mean_before_div100": -2.8634187856368953e-06
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/alive",
+      "weighted_mean_before_div100": 1.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/ang_vel_xy",
+      "weighted_mean_before_div100": -0.0003531957627274096
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/base_height",
+      "weighted_mean_before_div100": -0.12293832749128342
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/collision",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/delta_torques",
+      "weighted_mean_before_div100": -2.7618327180789493e-08
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/dof_acc",
+      "weighted_mean_before_div100": -1.6822143152239732e-05
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/dof_pos_limits",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/feet_air_time",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/feet_contact_forces",
+      "weighted_mean_before_div100": -0.04638811573386192
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/feet_drag",
+      "weighted_mean_before_div100": -0.011714117601513863
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/feet_height",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/feet_jerk",
+      "weighted_mean_before_div100": -0.0005654235719703138
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/hip_pos",
+      "weighted_mean_before_div100": -0.0053036208264529705
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/lin_vel_z",
+      "weighted_mean_before_div100": -0.00011770141281886026
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/roll",
+      "weighted_mean_before_div100": -0.017699161544442177
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/stand_still",
+      "weighted_mean_before_div100": 0.9403812289237976
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/torques",
+      "weighted_mean_before_div100": -0.017536045983433723
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/tracking_ang_vel",
+      "weighted_mean_before_div100": 0.49219438433647156
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/tracking_contacts_shaped_force",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/tracking_contacts_shaped_vel",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/tracking_lin_vel_max",
+      "weighted_mean_before_div100": 1.9886752367019653
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/walking_dof",
+      "weighted_mean_before_div100": 0.0
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "leg/work",
+      "weighted_mean_before_div100": -0.02213159017264843
+    },
+    {
+      "model": "current70N_32s",
+      "segment": "ground",
+      "term": "arm/tracking_ee_world",
+      "weighted_mean_before_div100": 0.74445641040802
+    }
+  ],
+  "counterfactual_same70": {
+    "current_minus_previous_leg_plus_arm_before_div100": 0.05811183266271325,
+    "L2_gap_difference_m": 0.019317219998454677,
+    "lambda_break_even": 3.0082917038456896,
+    "lambda4_remaining_current_minus_previous": -0.01915704733110546
+  },
+  "limitations": [
+    "Counterfactual state score comparison is not a policy optimization/causal/gradient proof.",
+    "All observations refer to existing rmax .80 checkpoints; new rmax .65 behavior is unknown.",
+    "No empirical push recovery test for this new reward.",
+    "No reward implementation/activation in this copy pending review and correct rough clearance.",
+    "No unique optimal scale can be proven without controlled learning/evaluation."
+  ]
+}

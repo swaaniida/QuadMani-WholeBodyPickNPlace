@@ -1,0 +1,22 @@
+{
+  "cloned_config_import_passed": true,
+  "B_case_observed_values": {
+    "radius": [
+      0.35,
+      0.65
+    ],
+    "contact_force_threshold_N": 70,
+    "observation": 755
+  },
+  "changed_files": [
+    "CHANGES_KO.md",
+    "legged_gym/envs/manip_loco/as2_head_orin_config.py"
+  ],
+  "all_other_copied_files_identical": true,
+  "original_source_hashes_preserved": true,
+  "python_syntax_passed": true,
+  "training_started": false,
+  "new_foot_penalty_implemented": false,
+  "rough_clearance_implementation_pending": true,
+  "note": "Independent direct Python import succeeded. Earlier nested subprocess import probes exited -11 and were not used as validation evidence."
+}

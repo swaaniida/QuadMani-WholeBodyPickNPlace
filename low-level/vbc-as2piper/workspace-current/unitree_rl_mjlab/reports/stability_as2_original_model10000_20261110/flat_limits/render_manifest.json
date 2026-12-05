@@ -1,0 +1,25 @@
+{
+  "robot": "as2",
+  "terrain": "flat",
+  "checkpoint": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/logs/rsl_rl/as2_velocity/2026-11-10_01-18-10_original/model_10000.pt",
+  "step_dt": 0.02,
+  "stride": 4,
+  "fps": 12.5,
+  "frame_time_origin_s": 0.0,
+  "videos": [
+    {
+      "case": "forward_2p0",
+      "trial": 0,
+      "first_failure_s": null,
+      "first_frame_time_s": 0.02,
+      "video": "forward_2p0.mp4"
+    },
+    {
+      "case": "fast_diagonal",
+      "trial": 0,
+      "first_failure_s": null,
+      "first_frame_time_s": 0.02,
+      "video": "fast_diagonal.mp4"
+    }
+  ]
+}

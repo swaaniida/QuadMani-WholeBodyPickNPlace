@@ -1,0 +1,2 @@
+case,trials,survived,friction,cmd_vx,cmd_vy,cmd_yaw,valid_duration_s,velocity_xy_rmse_mps,yaw_rate_rmse_radps,roll_rms_deg,pitch_rms_deg,tilt_max_deg,base_height_min_m,base_height_std_m,contact_slip_mean_mps,foot_force_peak_N,torque_saturation_fraction,com_xy_excursion_m,push_recovery_s
+flat_escalating_lateral_force_ladder,8,8,0.6,0.3,0.0,0.6,14.02,0.20068499259650707,0.10306129604578018,1.3227663189172745,1.9993145763874054,8.087011218070984,0.3037273772060871,0.0032336633594240993,0.04587356839329004,333.4098091125488,0.0,0.08311708364635706,

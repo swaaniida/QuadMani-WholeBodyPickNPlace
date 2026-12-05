@@ -1,0 +1,28 @@
+{
+  "previous200N_45k": {
+    "n": 1000,
+    "means": {
+      "Tracking/vx_rmse_m_s": 0.22284406468272208,
+      "Tracking/yaw_rmse_rad_s": 0.3121589534878731,
+      "EE/position_mean_m": 0.019292040104046462,
+      "EE/position_p95_m": 0.037405835916288196,
+      "Reset/failures": 0.386,
+      "Force/norm_p95_N": 163.2809648956298,
+      "Force/norm_p99_N": 288.470412199097
+    },
+    "failure_total": 386
+  },
+  "current70N_45k": {
+    "n": 1000,
+    "means": {
+      "Tracking/vx_rmse_m_s": 0.22158495251834393,
+      "Tracking/yaw_rmse_rad_s": 0.31771691325306894,
+      "EE/position_mean_m": 0.043527549799531697,
+      "EE/position_p95_m": 0.10700760376267135,
+      "Reset/failures": 0.442,
+      "Force/norm_p95_N": 162.82606652069086,
+      "Force/norm_p99_N": 288.01204798767117
+    },
+    "failure_total": 442
+  }
+}

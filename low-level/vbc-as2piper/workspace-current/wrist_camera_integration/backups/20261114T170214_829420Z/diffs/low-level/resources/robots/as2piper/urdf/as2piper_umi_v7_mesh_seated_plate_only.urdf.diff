@@ -1,0 +1,11 @@
+--- low-level/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_plate_only.urdf (before)
++++ low-level/resources/robots/as2piper/urdf/as2piper_umi_v7_mesh_seated_plate_only.urdf (after)
+@@ -827,7 +827,7 @@
+ <joint name="piper_wrist_camera_mount_joint" type="fixed">
+     <parent link="piper_flange_link" />
+     <child link="piper_wrist_camera_mount" />
+-    <origin xyz="0.00726493478802 -0.00300214118671 -0.0044336730655" rpy="-1.57079632679 -0 -1.57079632679" />
++    <origin xyz="-0.00726493478802 0.00300214118671 -0.0044336730655" rpy="-1.57079632679 -0 1.57079632679" />
+   </joint>
+ <joint name="wrist_d435i_joint" type="fixed">
+     <origin rpy="9.22036457115e-10 0.52359878337 -1.57079632679" xyz="-0.0029390419632 -0.0226705878377 0.0539878474258" />

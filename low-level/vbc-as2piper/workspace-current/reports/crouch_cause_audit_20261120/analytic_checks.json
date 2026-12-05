@@ -1,0 +1,25 @@
+{
+  "arm_base_offset_m": [
+    0.22435,
+    0,
+    0.1319
+  ],
+  "nose_down_10deg_fixed_body_height_center_delta_m": [
+    0.019495814022556957,
+    0,
+    -0.040961826037265586
+  ],
+  "mass_kg": 23.4303404741327,
+  "gravity": 9.81,
+  "weight_N": 229.8516400512418,
+  "equal_four_feet_Fz_N": 57.46291001281045,
+  "two_front_zero_cost_vertical_force_fraction": 0.6090885406290302,
+  "minimal_three_support_force_cost70_before_div100": -0.01985164005124179,
+  "cost_examples_70_before_div100": {
+    "[57.5, 57.5, 57.5, 57.5]": -0.0,
+    "[70, 70, 45, 45]": -0.0,
+    "[80, 80, 35, 35]": -0.02,
+    "[77, 77, 76, 0]": -0.02
+  },
+  "assumptions": "Static flat ground, purely vertical foot forces, no gripper/support contacts, no acceleration; examples are calculations, not measured rollout."
+}

@@ -1,0 +1,605 @@
+{
+  "iterations": [
+    10000,
+    20000,
+    30000,
+    45000
+  ],
+  "checkpoints": [
+    {
+      "iteration": 10000,
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_10000.pt",
+      "sha256": "c54f03ab258f410f589656459bc1d46dd86b5d0a073140a3766302a8c9760821"
+    },
+    {
+      "iteration": 20000,
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_20000.pt",
+      "sha256": "262859ad99b63fc7ccf74583e6af2d11a6dd256f75ce22b061416b17bf22c544"
+    },
+    {
+      "iteration": 30000,
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_30000.pt",
+      "sha256": "6bb9bb71c006d213f4483acfb1a52111efca46536f38558b963f37823ec27687"
+    },
+    {
+      "iteration": 45000,
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_45000.pt",
+      "sha256": "dc9a4550baa397c538373542288459479a81626bc550b31e5c7b25d04a5bef77"
+    }
+  ],
+  "knots": [
+    [
+      0,
+      [
+        0.6148,
+        0,
+        0.6335
+      ],
+      [
+        0,
+        2.03353,
+        0
+      ],
+      "초기 정지"
+    ],
+    [
+      2,
+      [
+        0.6148,
+        0,
+        0.6335
+      ],
+      [
+        0,
+        2.03353,
+        0
+      ],
+      "정지 안정화"
+    ],
+    [
+      5,
+      [
+        0.68,
+        0,
+        0.23
+      ],
+      [
+        0,
+        2.7,
+        0
+      ],
+      "전진 + 바닥 접근"
+    ],
+    [
+      8,
+      [
+        0.52,
+        0.16,
+        0.03
+      ],
+      [
+        0.1,
+        2.95,
+        0.3
+      ],
+      "후진 + 왼쪽 바닥"
+    ],
+    [
+      11,
+      [
+        0.6,
+        -0.17,
+        0.03
+      ],
+      [
+        -0.1,
+        2.95,
+        -0.3
+      ],
+      "정지 + 오른쪽 바닥"
+    ],
+    [
+      14,
+      [
+        0.5,
+        0.16,
+        0.04
+      ],
+      [
+        0.1,
+        2.85,
+        0.3
+      ],
+      "정지 + 왼쪽 바닥"
+    ],
+    [
+      17,
+      [
+        0.7,
+        0,
+        0.12
+      ],
+      [
+        0,
+        2.7,
+        0
+      ],
+      "좌회전 + 전방 확장"
+    ],
+    [
+      20,
+      [
+        0.46,
+        0,
+        0.02
+      ],
+      [
+        0,
+        3.0,
+        0
+      ],
+      "우회전 + 가까운 바닥"
+    ],
+    [
+      23,
+      [
+        0.59,
+        -0.15,
+        0.02
+      ],
+      [
+        -0.1,
+        2.95,
+        -0.3
+      ],
+      "전진 + 바닥 쓸기"
+    ],
+    [
+      26,
+      [
+        0.65,
+        0.14,
+        0.13
+      ],
+      [
+        0.1,
+        2.7,
+        0.3
+      ],
+      "후진 + 들어올리기"
+    ],
+    [
+      29,
+      [
+        0.55,
+        0,
+        0.01
+      ],
+      [
+        0,
+        3.05,
+        0
+      ],
+      "전진 좌회전 + 접촉 목표"
+    ],
+    [
+      32,
+      [
+        0.69,
+        -0.15,
+        0.03
+      ],
+      [
+        -0.1,
+        2.9,
+        -0.3
+      ],
+      "후진 우회전 + 바닥 이동"
+    ],
+    [
+      34,
+      [
+        0.53,
+        0.15,
+        0.16
+      ],
+      [
+        0.1,
+        2.7,
+        0.3
+      ],
+      "전진 좌회전 + 들어올리기"
+    ],
+    [
+      36,
+      [
+        0.6148,
+        0,
+        0.6335
+      ],
+      [
+        0,
+        2.03353,
+        0
+      ],
+      "감속 정지 + 초기 자세 복귀"
+    ]
+  ],
+  "metrics": {
+    "10000": {
+      "position_mean_cm": 6.253519654273987,
+      "position_p95_cm": 26.020001173019363,
+      "orientation_mean_deg": 10.28567886352539,
+      "failures": 23,
+      "tcp_min_height_cm": -0.7831290364265442,
+      "video_replica_ground_segment_position_mean_cm": 5.658699944615364,
+      "video_replica_tcp_below_3cm_fraction": 0.3703170028818444,
+      "video_replica_finger_contact_frames": 30
+    },
+    "20000": {
+      "position_mean_cm": 2.290516532957554,
+      "position_p95_cm": 5.236462168395509,
+      "orientation_mean_deg": 6.317231178283691,
+      "failures": 0,
+      "tcp_min_height_cm": 0.059835612773895264,
+      "video_replica_ground_segment_position_mean_cm": 2.182215638458729,
+      "video_replica_tcp_below_3cm_fraction": 0.484149855907781,
+      "video_replica_finger_contact_frames": 18
+    },
+    "30000": {
+      "position_mean_cm": 2.3402923718094826,
+      "position_p95_cm": 5.2587636373937094,
+      "orientation_mean_deg": 6.118651390075684,
+      "failures": 0,
+      "tcp_min_height_cm": 0.004361569881439209,
+      "video_replica_ground_segment_position_mean_cm": 2.251080982387066,
+      "video_replica_tcp_below_3cm_fraction": 0.5273775216138329,
+      "video_replica_finger_contact_frames": 21
+    },
+    "45000": {
+      "position_mean_cm": 2.280879393219948,
+      "position_p95_cm": 5.4350461810827255,
+      "orientation_mean_deg": 5.843520641326904,
+      "failures": 0,
+      "tcp_min_height_cm": 0.06635934114456177,
+      "video_replica_ground_segment_position_mean_cm": 2.1541718393564224,
+      "video_replica_tcp_below_3cm_fraction": 0.4956772334293948,
+      "video_replica_finger_contact_frames": 15
+    }
+  },
+  "reset_events": [
+    {
+      "time": 7.819999825209379,
+      "env": 4,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 8.379999812692404,
+      "env": 6,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 9.619999784976244,
+      "env": 2,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 9.939999777823687,
+      "env": 6,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 10.019999776035547,
+      "env": 4,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 13.519999697804451,
+      "env": 2,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 14.299999680370092,
+      "env": 0,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 15.359999656677246,
+      "env": 4,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 15.659999649971724,
+      "env": 1,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 17.059999618679285,
+      "env": 7,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 17.419999610632658,
+      "env": 1,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 17.61999960616231,
+      "env": 2,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 18.139999594539404,
+      "env": 5,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 18.599999584257603,
+      "env": 0,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 19.999999552965164,
+      "env": 2,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 21.519999518990517,
+      "env": 7,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 22.219999503344297,
+      "env": 0,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 23.23999948054552,
+      "env": 1,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 24.47999945282936,
+      "env": 5,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 25.839999422430992,
+      "env": 4,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 29.059999350458384,
+      "env": 4,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 31.299999300390482,
+      "env": 2,
+      "iteration": 10000,
+      "timeout": false
+    },
+    {
+      "time": 32.51999927312136,
+      "env": 7,
+      "iteration": 10000,
+      "timeout": false
+    }
+  ],
+  "body_names": [
+    "base_link",
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FL_foot",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "FR_foot",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RL_foot",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf",
+    "RR_foot",
+    "piper_link1",
+    "piper_link2",
+    "piper_link3",
+    "piper_link4",
+    "piper_link5",
+    "piper_link6",
+    "piper_gripper_link1",
+    "piper_gripper_link2",
+    "piper_umi_nominal_tcp"
+  ],
+  "finger_force_bodies": [
+    "piper_gripper_link1",
+    "piper_gripper_link2"
+  ],
+  "dof_names": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "piper_joint1",
+    "piper_joint2",
+    "piper_joint3",
+    "piper_joint4",
+    "piper_joint5",
+    "piper_joint6",
+    "piper_gripper_joint1",
+    "piper_gripper_joint2"
+  ],
+  "fps": 25,
+  "terrain": "flat",
+  "duration_s": 36,
+  "velocity_segments": [
+    [
+      0,
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      2,
+      [
+        0.35,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      5,
+      [
+        -0.35,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      8,
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      11,
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      14,
+      [
+        0.0,
+        0.0,
+        0.7
+      ]
+    ],
+    [
+      17,
+      [
+        0.0,
+        0.0,
+        -0.7
+      ]
+    ],
+    [
+      20,
+      [
+        0.3,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      23,
+      [
+        -0.3,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      26,
+      [
+        0.3,
+        0.0,
+        0.65
+      ]
+    ],
+    [
+      29,
+      [
+        -0.3,
+        0.0,
+        -0.65
+      ]
+    ],
+    [
+      32,
+      [
+        0.25,
+        0.0,
+        0.65
+      ]
+    ],
+    [
+      34,
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  ],
+  "command_transition_s": 0.35,
+  "seed": 1,
+  "video_envs": [
+    0,
+    8,
+    16,
+    24
+  ],
+  "protocol": "4 policies, 8 nominal replicas each; common heading-relative EE xy and ground-relative z; identical varying body vx/yaw commands, vy fixed zero; nominal physics, DR/push off; no optimizer updates; failures retained",
+  "position_frame": "xy follows actual base position and yaw; z is ground-fixed",
+  "orientation_frame": "base yaw multiplied by local target quaternion; world XYZW recorded",
+  "out_of_training_range": true,
+  "lateral_command_note": "vy command fixed exactly zero, matching original training",
+  "optimizer_updates": 0,
+  "source_sha256": {
+    "legged_gym/envs/manip_loco/manip_loco.py": "6d1787ab0189c26d50ce9cb77dfa9c7582e68af250c526ee8b2045f1889e277c",
+    "legged_gym/envs/manip_loco/as2_head_orin_config.py": "97eff24495f8c5f555d4a709b51ea1636f0e9f1a88b9636397d93485d429a2e1",
+    "legged_gym/envs/manip_loco/b1z1_config.py": "71d0cbd174c42cfbae937c2d38436e017bf8f5fe387576c9f94bfd55eae4a7ea",
+    "legged_gym/envs/rewards/maniploco_rewards.py": "0c8e001a3047f5af7b7ba56ddecf09723724baccbef6718dc860c5c4df1dd3b4",
+    "rsl_rl_local/rsl_rl/algorithms/ppo.py": "ef5d310f30918b2b70f396477e895cfd821de8bd49c6ef8cb532dc3ef7449402",
+    "rsl_rl_local/rsl_rl/storage/rollout_storage.py": "b003609b55899faa7fdcf11ba90f09c6e54aa492054d977bab2c8f36cdbbe5d3",
+    "rsl_rl_local/rsl_rl/modules/actor_critic.py": "5c6bb26a58d32a78ec9d6a5028754da14b547324111b45b591c5d292cf6cedc4",
+    "rsl_rl_local/rsl_rl/runners/on_policy_runner.py": "ef5ab2afa0422efc68e90a92702c2930e94c604c65c489b23c06e644e3a612e4",
+    "validation/hardware.json": "1885fd92aca3d0fb974b049726b447f9a2a62fd660cddeca7e51e10070014ce9",
+    "resources/robots/as2piper/urdf/as2piper_head_orin_training.urdf": "7e37cadb8e55fddb50e6bcd10440c772997c72e11f72c7afddeef281954de02b",
+    "force_ablation/configs.py": "fd6ef8461f605d8a4685f1224272176af5c8ea168193cfb008aa8a1726d68679",
+    "force_ablation/runtime.py": "1ca9c274af32f2397d7f2c6fd7fdbcdfc739978492826fa098f5c0de3114bbf7",
+    "force_ablation/run.py": "58fceb59b5bc018e9fcfae3cc1c6bec34c4a205e52d0953640abca9ef6498dca"
+  },
+  "initial_q_max_difference": 0.036427855491638184,
+  "initial_root_max_difference": 0.017395347356796265,
+  "urdf": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/resources/robots/as2piper/urdf/as2piper_head_orin_training.urdf"
+}

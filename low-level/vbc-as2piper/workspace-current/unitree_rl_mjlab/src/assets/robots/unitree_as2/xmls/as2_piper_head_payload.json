@@ -1,0 +1,61 @@
+{
+  "source_urdf": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/resources/robots/as2piper/urdf/as2piper_head_umi_orin64_backmount.urdf",
+  "source_mount_joint": "as2_to_piper",
+  "mount_xyz_m": [
+    0.22435,
+    0.0,
+    0.1319
+  ],
+  "fixed_arm_joint_pose_rad": {
+    "piper_joint2": 0.0,
+    "piper_joint3": 0.0,
+    "piper_joint5": 0.0,
+    "piper_gripper_joint1": 0.05,
+    "piper_gripper_joint2": -0.05
+  },
+  "mass_kg": 4.81556408133,
+  "com_in_piper_base_m": [
+    -0.05350018118592761,
+    -3.301931116430709e-05,
+    0.14416426880203717
+  ],
+  "inertia_about_com_kg_m2": [
+    [
+      0.025681717697357213,
+      0.00010039479218695911,
+      0.005014015948971556
+    ],
+    [
+      0.00010039479218695911,
+      0.16609258579346048,
+      0.00011605129887982141
+    ],
+    [
+      0.005014015948971556,
+      0.00011605129887982141,
+      0.14509396674661282
+    ]
+  ],
+  "orin64": {
+    "mass_kg": 0.8725,
+    "origin_in_as2_base_m": "-0.03 0 0.111875",
+    "inertia_about_com_kg_m2": [
+      [
+        0.0012530352401041668,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0012530352401041668,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0017595416666666668
+      ]
+    ]
+  },
+  "total_added_mass_kg": 5.688064081329999
+}

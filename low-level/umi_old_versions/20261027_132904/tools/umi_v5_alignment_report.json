@@ -1,0 +1,36 @@
+{
+  "source": "/data/team/users/suhwan/vbc-as2piper/low-level/resources/robots/as2piper/urdf/as2piper_umi_actuated_v4_candidate.urdf",
+  "rotation_about_gripper_base_Z_deg": 90,
+  "inner_contact_face_print_normal": [
+    0,
+    -1,
+    0
+  ],
+  "rail_geometry_source": "collision STL ONLY (DAE coordinates need scene transforms or scale validation)",
+  "contacts": [
+    {
+      "finger": 1,
+      "pla_bottom_mm_before": 51.000001604788295,
+      "rail_under_plate_p90_mm": 62.39776313304901,
+      "rail_under_plate_max_mm": 64.7977963089943,
+      "pla_lift_mm": 14.497794704206008,
+      "estimated_back_clearance_mm": 0.7000000000000062,
+      "number_rail_samples": 16061
+    },
+    {
+      "finger": 2,
+      "pla_bottom_mm_before": 51.000001604788295,
+      "rail_under_plate_p90_mm": 62.39781528711319,
+      "rail_under_plate_max_mm": 64.79784101247787,
+      "pla_lift_mm": 14.49783940768959,
+      "estimated_back_clearance_mm": 0.7000000000000062,
+      "number_rail_samples": 16073
+    }
+  ],
+  "open_gap_mm": 57.72093551186938,
+  "open_finger_positions_m": [
+    0.05,
+    -0.05
+  ],
+  "visual_mating_only": "No bolt clearance or verified soft TPU contact; collision/inertia from source approximations."
+}

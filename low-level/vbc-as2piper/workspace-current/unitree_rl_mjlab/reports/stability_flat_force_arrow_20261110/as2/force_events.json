@@ -1,0 +1,113 @@
+{
+  "frame": "world",
+  "application_body": "robot/base_link",
+  "profile_seed": 20261110,
+  "same_profile_for_all_repeats_and_robots": true,
+  "profile": "alternating_left_right_flat_force_ladder_max_130N",
+  "events": [
+    {
+      "event": 1,
+      "time_s": 3.2,
+      "duration_s": 0.18,
+      "magnitude_N": 70.0,
+      "azimuth_deg": 90.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        4.2862637970157365e-15,
+        70.0,
+        0.0
+      ]
+    },
+    {
+      "event": 2,
+      "time_s": 4.369127596220946,
+      "duration_s": 0.18,
+      "magnitude_N": 70.0,
+      "azimuth_deg": 270.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        -1.2858791391047208e-14,
+        -70.0,
+        0.0
+      ]
+    },
+    {
+      "event": 3,
+      "time_s": 5.3688689203137745,
+      "duration_s": 0.18,
+      "magnitude_N": 90.0,
+      "azimuth_deg": 90.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        5.5109105961630896e-15,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "event": 4,
+      "time_s": 6.5420766901193055,
+      "duration_s": 0.18,
+      "magnitude_N": 90.0,
+      "azimuth_deg": 270.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        -1.6532731788489267e-14,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "event": 5,
+      "time_s": 7.6757001900833925,
+      "duration_s": 0.18,
+      "magnitude_N": 110.0,
+      "azimuth_deg": 90.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        6.735557395310443e-15,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "event": 6,
+      "time_s": 8.873452426410621,
+      "duration_s": 0.18,
+      "magnitude_N": 110.0,
+      "azimuth_deg": 270.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        -2.0206672185931328e-14,
+        -110.0,
+        0.0
+      ]
+    },
+    {
+      "event": 7,
+      "time_s": 10.037505304414742,
+      "duration_s": 0.18,
+      "magnitude_N": 130.0,
+      "azimuth_deg": 90.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        7.960204194457796e-15,
+        130.0,
+        0.0
+      ]
+    },
+    {
+      "event": 8,
+      "time_s": 11.296258046453326,
+      "duration_s": 0.18,
+      "magnitude_N": 130.0,
+      "azimuth_deg": 270.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        -2.3880612583373385e-14,
+        -130.0,
+        0.0
+      ]
+    }
+  ]
+}

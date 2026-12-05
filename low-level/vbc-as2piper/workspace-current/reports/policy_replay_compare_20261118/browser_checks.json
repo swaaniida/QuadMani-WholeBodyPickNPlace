@@ -1,0 +1,191 @@
+{
+  "motion36_vy0": {
+    "state": {
+      "scenario": "motion36_vy0",
+      "duration": 36,
+      "root": [
+        0.17693710327148438,
+        0.6623058319091797,
+        0.31246212124824524
+      ],
+      "command": [
+        0,
+        0,
+        -0.699999988079071
+      ],
+      "actualVelocity": [
+        0.026667548343539238,
+        0.14843854308128357,
+        -0.6646199822425842
+      ],
+      "ready": true,
+      "frame": 449,
+      "time": 18,
+      "selected": 5,
+      "compare": true,
+      "playing": false,
+      "meshCount": 64,
+      "camera": [
+        0.4269371032714844,
+        -1.2376941680908151,
+        0.7899999999999995
+      ],
+      "target": [
+        0.3070335388183594,
+        1.3011703491210938,
+        0.09999004751443863
+      ],
+      "actual": [
+        0.30851173400878906,
+        1.2973289489746094,
+        0.09616564214229584
+      ]
+    },
+    "labels": [
+      "이전 200N · 20,000 iteration",
+      "이전 200N · 30,000 iteration",
+      "이전 200N · 45,000 iteration",
+      "현재 70N · 20,000 iteration",
+      "현재 70N · 30,000 iteration",
+      "현재 70N · 45,000 iteration"
+    ],
+    "grid_2rows_3columns": true,
+    "boxes": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 396.65625,
+        "height": 490
+      },
+      {
+        "x": 396.65625,
+        "y": 0,
+        "width": 396.671875,
+        "height": 490
+      },
+      {
+        "x": 793.328125,
+        "y": 0,
+        "width": 396.65625,
+        "height": 490
+      },
+      {
+        "x": 0,
+        "y": 490,
+        "width": 396.65625,
+        "height": 490
+      },
+      {
+        "x": 396.65625,
+        "y": 490,
+        "width": 396.671875,
+        "height": 490
+      },
+      {
+        "x": 793.328125,
+        "y": 490,
+        "width": 396.65625,
+        "height": 490
+      }
+    ],
+    "triangles": 887833,
+    "font_loaded": true,
+    "orbit_zoom_play_pause": true
+  },
+  "ground64": {
+    "state": {
+      "scenario": "ground64",
+      "duration": 64,
+      "root": [
+        -0.011251449584960938,
+        -0.00724029541015625,
+        0.3058643341064453
+      ],
+      "command": [
+        0,
+        0,
+        0
+      ],
+      "actualVelocity": [
+        -0.0016167156863957644,
+        null,
+        0.021101363003253937
+      ],
+      "ready": true,
+      "frame": 449,
+      "time": 18,
+      "selected": 5,
+      "compare": true,
+      "playing": false,
+      "meshCount": 64,
+      "camera": [
+        0.25,
+        -1.899999999999988,
+        0.7899999999999954
+      ],
+      "target": [
+        0.5499992370605469,
+        0.18000030517578125,
+        0.019999969750642776
+      ],
+      "actual": [
+        0.5426101684570312,
+        0.17083168029785156,
+        0.01024731993675232
+      ]
+    },
+    "labels": [
+      "이전 200N · 20,000 iteration",
+      "이전 200N · 30,000 iteration",
+      "이전 200N · 45,000 iteration",
+      "현재 70N · 20,000 iteration",
+      "현재 70N · 30,000 iteration",
+      "현재 70N · 45,000 iteration"
+    ],
+    "grid_2rows_3columns": true,
+    "boxes": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 396.65625,
+        "height": 490
+      },
+      {
+        "x": 396.65625,
+        "y": 0,
+        "width": 396.671875,
+        "height": 490
+      },
+      {
+        "x": 793.328125,
+        "y": 0,
+        "width": 396.65625,
+        "height": 490
+      },
+      {
+        "x": 0,
+        "y": 490,
+        "width": 396.65625,
+        "height": 490
+      },
+      {
+        "x": 396.65625,
+        "y": 490,
+        "width": 396.671875,
+        "height": 490
+      },
+      {
+        "x": 793.328125,
+        "y": 490,
+        "width": 396.65625,
+        "height": 490
+      }
+    ],
+    "triangles": 887833,
+    "font_loaded": true,
+    "orbit_zoom_play_pause": true
+  },
+  "offline_file_ready": true,
+  "external_offline_requests": [],
+  "page_errors": []
+}

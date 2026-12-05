@@ -1,0 +1,326 @@
+{
+  "conditions": [
+    {
+      "pose": "previous_pose",
+      "variant": "native400_slew3"
+    },
+    {
+      "pose": "previous_pose",
+      "variant": "native400_no_slew_old_velocity5"
+    },
+    {
+      "pose": "previous_pose",
+      "variant": "kp800_slew3"
+    },
+    {
+      "pose": "previous_pose",
+      "variant": "position_only400_slew3"
+    },
+    {
+      "pose": "current_pose",
+      "variant": "native400_slew3"
+    },
+    {
+      "pose": "current_pose",
+      "variant": "native400_no_slew_old_velocity5"
+    },
+    {
+      "pose": "current_pose",
+      "variant": "kp800_slew3"
+    },
+    {
+      "pose": "current_pose",
+      "variant": "position_only400_slew3"
+    }
+  ],
+  "summary_last4s": [
+    {
+      "pose": "previous_pose",
+      "variant": "native400_slew3",
+      "mean_error_cm": 1.1638538911938667,
+      "signed_error_cm": [
+        0.9081482887268066,
+        -0.0182481836527586,
+        0.7276615500450134
+      ],
+      "orientation_error_deg": 3.0184340476989746,
+      "joint_mean_rad": [
+        -0.13538549840450287,
+        2.7885797023773193,
+        -1.3014711141586304,
+        1.745328664779663,
+        0.015422406606376171,
+        -1.7852394580841064
+      ],
+      "target_measured_joint_delta_mean_rad": [
+        -0.0002844780683517456,
+        -0.02231454849243164,
+        -0.0018051862716674805,
+        2.384185791015625e-06,
+        8.044391870498657e-05,
+        2.86102294921875e-06
+      ],
+      "smallest_jacobian_singular_value_mean": 0.0024022702127695084,
+      "slew_clipped_fraction_last4s": 0.0
+    },
+    {
+      "pose": "previous_pose",
+      "variant": "native400_no_slew_old_velocity5",
+      "mean_error_cm": 172.57797718048096,
+      "signed_error_cm": [
+        171.9259490966797,
+        -0.7579345107078552,
+        -14.964164733886719
+      ],
+      "orientation_error_deg": 12.684003829956055,
+      "joint_mean_rad": [
+        -0.10839326679706573,
+        3.0120489597320557,
+        -2.801485300064087,
+        0.004370418377220631,
+        1.000597357749939,
+        0.004003564361482859
+      ],
+      "target_measured_joint_delta_mean_rad": [
+        -0.00027414681972004473,
+        -0.05361245200037956,
+        0.0788917988538742,
+        -2.4801480321912095e-05,
+        -0.007377738133072853,
+        7.12547898729099e-06
+      ],
+      "smallest_jacobian_singular_value_mean": 0.0040014018304646015,
+      "slew_clipped_fraction_last4s": 0.0
+    },
+    {
+      "pose": "previous_pose",
+      "variant": "kp800_slew3",
+      "mean_error_cm": 359.2195987701416,
+      "signed_error_cm": [
+        358.16748046875,
+        -1.1601029634475708,
+        -27.44389533996582
+      ],
+      "orientation_error_deg": 46.48472213745117,
+      "joint_mean_rad": [
+        -0.1063094213604927,
+        2.9685025215148926,
+        -2.837307929992676,
+        0.02231663465499878,
+        0.4899018108844757,
+        -0.01668536104261875
+      ],
+      "target_measured_joint_delta_mean_rad": [
+        -0.0001367495278827846,
+        -0.021525749936699867,
+        -0.009751200675964355,
+        0.00015315384371206164,
+        -0.0012920909794047475,
+        2.4007735191844404e-05
+      ],
+      "smallest_jacobian_singular_value_mean": 0.0014766039093956351,
+      "slew_clipped_fraction_last4s": 0.5833333333333334
+    },
+    {
+      "pose": "previous_pose",
+      "variant": "position_only400_slew3",
+      "mean_error_cm": 600.8084297180176,
+      "signed_error_cm": [
+        600.8067016601562,
+        -0.03574436902999878,
+        0.9511512517929077
+      ],
+      "orientation_error_deg": 2.9250707626342773,
+      "joint_mean_rad": [
+        -0.13416239619255066,
+        2.7967193126678467,
+        -1.3119055032730103,
+        1.6609808206558228,
+        0.014356443658471107,
+        -1.6860238313674927
+      ],
+      "target_measured_joint_delta_mean_rad": [
+        0.042169321328401566,
+        0.34487342834472656,
+        -1.6551519632339478,
+        0.08434687554836273,
+        0.5717440247535706,
+        5.3048132997446373e-08
+      ],
+      "smallest_jacobian_singular_value_mean": 0.0022075127344578505,
+      "slew_clipped_fraction_last4s": 0.0
+    },
+    {
+      "pose": "current_pose",
+      "variant": "native400_slew3",
+      "mean_error_cm": 135.63250303268433,
+      "signed_error_cm": [
+        10.708267211914062,
+        129.86984252929688,
+        -37.618167877197266
+      ],
+      "orientation_error_deg": 82.55329895019531,
+      "joint_mean_rad": [
+        1.5058996677398682,
+        3.1417269706726074,
+        -2.8203539848327637,
+        1.7452219724655151,
+        -0.72765052318573,
+        -1.7390282154083252
+      ],
+      "target_measured_joint_delta_mean_rad": [
+        0.000637886521872133,
+        -0.0002748834958765656,
+        -0.019313078373670578,
+        0.00010771453526103869,
+        -0.0005212381365709007,
+        -4.318177525419742e-05
+      ],
+      "smallest_jacobian_singular_value_mean": 0.0010534680914133787,
+      "slew_clipped_fraction_last4s": 0.3333333333333333
+    },
+    {
+      "pose": "current_pose",
+      "variant": "native400_no_slew_old_velocity5",
+      "mean_error_cm": 240.77997207641602,
+      "signed_error_cm": [
+        170.50933837890625,
+        165.4300079345703,
+        -39.16138458251953
+      ],
+      "orientation_error_deg": 95.52654266357422,
+      "joint_mean_rad": [
+        0.7878496050834656,
+        3.0992190837860107,
+        -2.8001909255981445,
+        1.7448241710662842,
+        -0.7802583575248718,
+        -2.839911699295044
+      ],
+      "target_measured_joint_delta_mean_rad": [
+        0.0004199859395157546,
+        -0.043714988976716995,
+        0.016003547236323357,
+        0.0005056256195530295,
+        -0.0011995029635727406,
+        0.01623612456023693
+      ],
+      "smallest_jacobian_singular_value_mean": 0.0031536919996142387,
+      "slew_clipped_fraction_last4s": 0.0
+    },
+    {
+      "pose": "current_pose",
+      "variant": "kp800_slew3",
+      "mean_error_cm": 402.71434783935547,
+      "signed_error_cm": [
+        361.405517578125,
+        172.76637268066406,
+        -41.38595962524414
+      ],
+      "orientation_error_deg": 103.4618911743164,
+      "joint_mean_rad": [
+        0.4896487295627594,
+        3.0864791870117188,
+        -2.8167922496795654,
+        1.744529366493225,
+        -0.2905753254890442,
+        -2.9550247192382812
+      ],
+      "target_measured_joint_delta_mean_rad": [
+        8.775234164204448e-05,
+        -0.021515846252441406,
+        -0.009492415934801102,
+        0.0007985412958078086,
+        -0.00015255965990945697,
+        0.0029636346735060215
+      ],
+      "smallest_jacobian_singular_value_mean": 0.0007254625670611858,
+      "slew_clipped_fraction_last4s": 0.7083333333333334
+    },
+    {
+      "pose": "current_pose",
+      "variant": "position_only400_slew3",
+      "mean_error_cm": 587.5102043151855,
+      "signed_error_cm": [
+        558.6260986328125,
+        175.78921508789062,
+        -46.9390754699707
+      ],
+      "orientation_error_deg": 175.3592529296875,
+      "joint_mean_rad": [
+        0.3445171117782593,
+        3.065373420715332,
+        -2.824432373046875,
+        -0.0020986562594771385,
+        -0.08466978371143341,
+        -2.9670801162719727
+      ],
+      "target_measured_joint_delta_mean_rad": [
+        9.230911382474005e-05,
+        -0.04378099367022514,
+        -0.022626928985118866,
+        0.006739744916558266,
+        -0.00324713671579957,
+        1.8031596482614987e-05
+      ],
+      "smallest_jacobian_singular_value_mean": 0.000732742075342685,
+      "slew_clipped_fraction_last4s": 0.5
+    }
+  ],
+  "dof_names": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "piper_joint1",
+    "piper_joint2",
+    "piper_joint3",
+    "piper_joint4",
+    "piper_joint5",
+    "piper_joint6",
+    "piper_gripper_joint1",
+    "piper_gripper_joint2"
+  ],
+  "body_names": [
+    "base_link",
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FL_foot",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "FR_foot",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RL_foot",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf",
+    "RR_foot",
+    "piper_link1",
+    "piper_link2",
+    "piper_link3",
+    "piper_link4",
+    "piper_link5",
+    "piper_link6",
+    "piper_gripper_link1",
+    "piper_gripper_link2",
+    "piper_umi_nominal_tcp"
+  ],
+  "dt": 0.02,
+  "seconds": 12,
+  "asset": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/resources/robots/as2piper/urdf/as2piper_head_orin_training.urdf",
+  "fixture": "Current camera URDF for all cases, fixed torso from saved55.5s old/current pose; legs and fingers held at recorded positions; flat plane; no policy/learning. This isolates local arm control at one target, not full-policy locomotion performance.",
+  "jacobian_row": "fixed-base rows exclude base; row=tcp_index-1 (floating-base training uses tcp_index)",
+  "optimizer_updates": 0
+}

@@ -1,0 +1,133 @@
+{
+  "video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_flat_force_ladder_20261110/flat_lateral_force_ladder_fixed_view.mp4",
+  "frames": 450,
+  "fps": 25.0,
+  "duration_s": 17.96,
+  "resolution_wh": [
+    1280,
+    424
+  ],
+  "terrain": "flat",
+  "robots": {
+    "loaded_checkpoint": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/logs/rsl_rl/as2_piper_head_orin64_velocity/2026-11-09_23-50-14_headpiper_orin64_official_20261109T145001Z/model_10000.pt",
+    "as2_checkpoint": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/logs/rsl_rl/as2_velocity/2026-11-10_01-18-10_original/model_10000.pt"
+  },
+  "camera_azimuths_deg": [
+    135.0
+  ],
+  "fixed_camera": true,
+  "fixed_camera_azimuth_deg": 135.0,
+  "force_events_requested": 8,
+  "force_events": [
+    {
+      "event": 1,
+      "time_s": 3.2,
+      "duration_s": 0.18,
+      "magnitude_N": 50.0,
+      "azimuth_deg": 90.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        3.061616997868383e-15,
+        50.0,
+        0.0
+      ]
+    },
+    {
+      "event": 2,
+      "time_s": 4.369127596220946,
+      "duration_s": 0.18,
+      "magnitude_N": 50.0,
+      "azimuth_deg": 270.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        -9.184850993605149e-15,
+        -50.0,
+        0.0
+      ]
+    },
+    {
+      "event": 3,
+      "time_s": 5.3688689203137745,
+      "duration_s": 0.18,
+      "magnitude_N": 70.0,
+      "azimuth_deg": 90.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        4.2862637970157365e-15,
+        70.0,
+        0.0
+      ]
+    },
+    {
+      "event": 4,
+      "time_s": 6.5420766901193055,
+      "duration_s": 0.18,
+      "magnitude_N": 70.0,
+      "azimuth_deg": 270.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        -1.2858791391047208e-14,
+        -70.0,
+        0.0
+      ]
+    },
+    {
+      "event": 5,
+      "time_s": 7.6757001900833925,
+      "duration_s": 0.18,
+      "magnitude_N": 90.0,
+      "azimuth_deg": 90.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        5.5109105961630896e-15,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "event": 6,
+      "time_s": 8.873452426410621,
+      "duration_s": 0.18,
+      "magnitude_N": 90.0,
+      "azimuth_deg": 270.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        -1.6532731788489267e-14,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "event": 7,
+      "time_s": 10.037505304414742,
+      "duration_s": 0.18,
+      "magnitude_N": 110.0,
+      "azimuth_deg": 90.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        6.735557395310443e-15,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "event": 8,
+      "time_s": 11.296258046453326,
+      "duration_s": 0.18,
+      "magnitude_N": 110.0,
+      "azimuth_deg": 270.0,
+      "elevation_deg": 0.0,
+      "force_world_N": [
+        -2.0206672185931328e-14,
+        -110.0,
+        0.0
+      ]
+    }
+  ],
+  "trial_0_force_event_counts": {
+    "loaded": 8,
+    "as2": 8
+  },
+  "synchronized_end_sample": 900,
+  "terminated_before_video_end": false
+}

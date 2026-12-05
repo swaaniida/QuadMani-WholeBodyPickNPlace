@@ -1,0 +1,50 @@
+[
+  {
+    "model": "previous200N",
+    "checkpoint": 20000,
+    "iterations": 1000,
+    "EE_mean_cm": 1.9607047634199262,
+    "EE_P95_cm": 3.8195806277915834,
+    "note": "Mean of training-iteration aggregate metrics, randomized tasks/DR included; old/new target distributions differ."
+  },
+  {
+    "model": "previous200N",
+    "checkpoint": 30000,
+    "iterations": 1000,
+    "EE_mean_cm": 1.9580016927793622,
+    "EE_P95_cm": 3.813882942777127,
+    "note": "Mean of training-iteration aggregate metrics, randomized tasks/DR included; old/new target distributions differ."
+  },
+  {
+    "model": "previous200N",
+    "checkpoint": 45000,
+    "iterations": 1000,
+    "EE_mean_cm": 1.9292040104046462,
+    "EE_P95_cm": 3.7405835916288197,
+    "note": "Mean of training-iteration aggregate metrics, randomized tasks/DR included; old/new target distributions differ."
+  },
+  {
+    "model": "current70N",
+    "checkpoint": 20000,
+    "iterations": 1000,
+    "EE_mean_cm": 4.471359996497632,
+    "EE_P95_cm": 10.9646263923496,
+    "note": "Mean of training-iteration aggregate metrics, randomized tasks/DR included; old/new target distributions differ."
+  },
+  {
+    "model": "current70N",
+    "checkpoint": 30000,
+    "iterations": 1000,
+    "EE_mean_cm": 4.419491128250956,
+    "EE_P95_cm": 10.808424101024865,
+    "note": "Mean of training-iteration aggregate metrics, randomized tasks/DR included; old/new target distributions differ."
+  },
+  {
+    "model": "current70N",
+    "checkpoint": 45000,
+    "iterations": 1000,
+    "EE_mean_cm": 4.352754979953169,
+    "EE_P95_cm": 10.700760376267135,
+    "note": "Mean of training-iteration aggregate metrics, randomized tasks/DR included; old/new target distributions differ."
+  }
+]

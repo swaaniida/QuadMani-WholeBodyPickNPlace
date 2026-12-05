@@ -1,0 +1,36 @@
+{
+  "python": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+  "platform": "Linux-5.15.0-1053-nvidia-x86_64-with-glibc2.29",
+  "versions": {
+    "mujoco": null,
+    "mujoco-warp": null,
+    "warp-lang": null,
+    "torch": "1.13.1+cu117",
+    "mjlab": null,
+    "numpy": "1.23.5",
+    "imageio": "2.34.2"
+  },
+  "git_revision": "1425b15f73bd4095f0df53709d7c389c3eb9e790",
+  "source_sha256": {
+    "scripts/evaluate_headpiper.py": "6a0f34b2f5def61fde3c8455ca39c7fb9707f45fe123a2cbf56ceb3ed3799d2e",
+    "scripts/render_stability.py": "a8324c7b09af76f1fdaf2f812ac867c81c23f132c186625d2b208bbb5380f4a9",
+    "scripts/as2_gui.py": "01a092fc16fb8112c094bfabdb125c9e5289a334cf3852b7163814f2beeadf33",
+    "scripts/as2_gui_assets.py": "45175d06d96d8b26da6e526a257a4646792df92bb2876c02f3a214f8f3933412",
+    "tools/write_stability_report.py": "685ae33c8c5924d9f198357c34fd3551353c2bf700c9d2d0721c9e5c12e8c869",
+    "tools/compare_stability.py": "925855d284e2c5849635ce0b42071c6b519c829b679aaa69fb2589817b155d33",
+    "tools/fix_stability_metadata.py": "ae12b37b42e430acf83f0c61c0de274e2a10eb1d54c020d37d594f5f84ff67e6",
+    "tools/validate_stability.py": "7f793d9a349f77ccb4fc7d09f164d5376339b984b1128fd8e3cee0d3a96b295f",
+    "src/assets/robots/unitree_as2/xmls/as2.xml": "bdfe2c6dc4c0f29aaf51992cdc7c40c7302f4e2e04305a71ee061b04216e55c8",
+    "src/assets/robots/unitree_as2/xmls/as2_piper_head.xml": "41aa57b9f2a9452645464a0410fada5f540feeb64085e546e64582ea604ec484"
+  },
+  "robot_identities": [
+    "as2"
+  ],
+  "checkpoint_sha256": {
+    "flat": "5b41566279e2d28a0dde6cbfb82a53b99f6d8dd823d94c9dba007d8bc91f7f33",
+    "flat_limits": "5b41566279e2d28a0dde6cbfb82a53b99f6d8dd823d94c9dba007d8bc91f7f33",
+    "rough": "5b41566279e2d28a0dde6cbfb82a53b99f6d8dd823d94c9dba007d8bc91f7f33",
+    "slope": "5b41566279e2d28a0dde6cbfb82a53b99f6d8dd823d94c9dba007d8bc91f7f33",
+    "stairs": "5b41566279e2d28a0dde6cbfb82a53b99f6d8dd823d94c9dba007d8bc91f7f33"
+  }
+}

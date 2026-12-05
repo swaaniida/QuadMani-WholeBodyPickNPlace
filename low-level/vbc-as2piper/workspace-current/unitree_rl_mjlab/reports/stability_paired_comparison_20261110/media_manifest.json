@@ -1,0 +1,263 @@
+{
+  "loaded_root": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110",
+  "as2_root": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_as2_original_model10000_20261110",
+  "comparisons": [
+    {
+      "condition": "forward_0p8",
+      "loaded_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat/forward_0p8.mp4",
+      "as2_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_as2_original_model10000_20261110/flat/forward_0p8.mp4",
+      "output_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_paired_comparison_20261110/compare_forward_0p8.mp4",
+      "loaded": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          640,
+          360
+        ],
+        "physics_time_origin_s": 0.02,
+        "trial": {
+          "csv": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat/trials.csv",
+          "trial": 0,
+          "survived": true,
+          "velocity_xy_rmse_mps": 0.10387299954891205,
+          "failure_reason": null
+        }
+      },
+      "as2": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          640,
+          360
+        ],
+        "physics_time_origin_s": 0.02,
+        "trial": {
+          "csv": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_as2_original_model10000_20261110/flat/trials.csv",
+          "trial": 0,
+          "survived": true,
+          "velocity_xy_rmse_mps": 0.09719777852296829,
+          "failure_reason": null
+        }
+      },
+      "output": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          1280,
+          424
+        ]
+      },
+      "synchronization": {
+        "video_timestamp_origin_s": 0,
+        "physics_time_origin_s": 0.02,
+        "sampling": "nearest source frame at each output timestamp",
+        "duration_difference_s": 0.0,
+        "shorter_video_padded_by_freezing_last_frame": false,
+        "loaded_source_resolution_wh": [
+          640,
+          360
+        ],
+        "as2_source_resolution_wh": [
+          640,
+          360
+        ]
+      }
+    },
+    {
+      "condition": "forward_2p0",
+      "loaded_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat_limits/forward_2p0.mp4",
+      "as2_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_as2_original_model10000_20261110/flat_limits/forward_2p0.mp4",
+      "output_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_paired_comparison_20261110/compare_forward_2p0.mp4",
+      "loaded": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          640,
+          360
+        ],
+        "physics_time_origin_s": 0.02,
+        "trial": {
+          "csv": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat_limits/trials.csv",
+          "trial": 0,
+          "survived": true,
+          "velocity_xy_rmse_mps": 1.9992895126342773,
+          "failure_reason": null
+        }
+      },
+      "as2": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          640,
+          360
+        ],
+        "physics_time_origin_s": 0.02,
+        "trial": {
+          "csv": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_as2_original_model10000_20261110/flat_limits/trials.csv",
+          "trial": 0,
+          "survived": true,
+          "velocity_xy_rmse_mps": 2.013678550720215,
+          "failure_reason": null
+        }
+      },
+      "output": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          1280,
+          424
+        ]
+      },
+      "synchronization": {
+        "video_timestamp_origin_s": 0,
+        "physics_time_origin_s": 0.02,
+        "sampling": "nearest source frame at each output timestamp",
+        "duration_difference_s": 0.0,
+        "shorter_video_padded_by_freezing_last_frame": false,
+        "loaded_source_resolution_wh": [
+          640,
+          360
+        ],
+        "as2_source_resolution_wh": [
+          640,
+          360
+        ]
+      }
+    },
+    {
+      "condition": "push_lateral_0p5",
+      "loaded_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat/push_lateral_0p5.mp4",
+      "as2_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_as2_original_model10000_20261110/flat/push_lateral_0p5.mp4",
+      "output_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_paired_comparison_20261110/compare_push_lateral_0p5.mp4",
+      "loaded": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          640,
+          360
+        ],
+        "physics_time_origin_s": 0.02,
+        "trial": {
+          "csv": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat/trials.csv",
+          "trial": 0,
+          "survived": true,
+          "velocity_xy_rmse_mps": 0.08244878053665161,
+          "failure_reason": null
+        }
+      },
+      "as2": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          640,
+          360
+        ],
+        "physics_time_origin_s": 0.02,
+        "trial": {
+          "csv": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_as2_original_model10000_20261110/flat/trials.csv",
+          "trial": 0,
+          "survived": true,
+          "velocity_xy_rmse_mps": 0.08937430381774902,
+          "failure_reason": null
+        }
+      },
+      "output": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          1280,
+          424
+        ]
+      },
+      "synchronization": {
+        "video_timestamp_origin_s": 0,
+        "physics_time_origin_s": 0.02,
+        "sampling": "nearest source frame at each output timestamp",
+        "duration_difference_s": 0.0,
+        "shorter_video_padded_by_freezing_last_frame": false,
+        "loaded_source_resolution_wh": [
+          640,
+          360
+        ],
+        "as2_source_resolution_wh": [
+          640,
+          360
+        ]
+      }
+    },
+    {
+      "condition": "fast_diagonal",
+      "loaded_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat_limits/fast_diagonal.mp4",
+      "as2_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_as2_original_model10000_20261110/flat_limits/fast_diagonal.mp4",
+      "output_video": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_paired_comparison_20261110/compare_fast_diagonal.mp4",
+      "loaded": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          640,
+          360
+        ],
+        "physics_time_origin_s": 0.02,
+        "trial": {
+          "csv": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat_limits/trials.csv",
+          "trial": 0,
+          "survived": true,
+          "velocity_xy_rmse_mps": 1.8364835977554321,
+          "failure_reason": null
+        }
+      },
+      "as2": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          640,
+          360
+        ],
+        "physics_time_origin_s": 0.02,
+        "trial": {
+          "csv": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_as2_original_model10000_20261110/flat_limits/trials.csv",
+          "trial": 0,
+          "survived": true,
+          "velocity_xy_rmse_mps": 1.8283939361572266,
+          "failure_reason": null
+        }
+      },
+      "output": {
+        "frames": 225,
+        "fps": 12.5,
+        "duration_s": 17.92,
+        "resolution_wh": [
+          1280,
+          424
+        ]
+      },
+      "synchronization": {
+        "video_timestamp_origin_s": 0,
+        "physics_time_origin_s": 0.02,
+        "sampling": "nearest source frame at each output timestamp",
+        "duration_difference_s": 0.0,
+        "shorter_video_padded_by_freezing_last_frame": false,
+        "loaded_source_resolution_wh": [
+          640,
+          360
+        ],
+        "as2_source_resolution_wh": [
+          640,
+          360
+        ]
+      }
+    }
+  ],
+  "contact_sheet": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_paired_comparison_20261110/comparison_contact_sheet.jpg"
+}

@@ -1,0 +1,2689 @@
+{
+  "base": "/data/team/users/suhwan",
+  "uid": 1101,
+  "apply": true,
+  "scanned": 258609,
+  "needed": 128155,
+  "changed": 127858,
+  "already_open": 130454,
+  "protected_count": 2750,
+  "failed": [
+    {
+      "path": "/data/team/users/suhwan/robot-sources",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources'"
+    },
+    {
+      "path": "/data/team/users/suhwan/umi_old_versions",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/umi_old_versions'"
+    },
+    {
+      "path": "/data/team/users/suhwan/piper_umi_description",
+      "before": "0o755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/piper_umi_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/venv-mujoco38",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/venv-mujoco38'"
+    },
+    {
+      "path": "/data/team/users/suhwan/deep-wbc-as2piper/resources",
+      "before": "0o2755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/deep-wbc-as2piper/resources'"
+    },
+    {
+      "path": "/data/team/users/suhwan/deep-wbc-as2piper/resources/robots",
+      "before": "0o2755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/deep-wbc-as2piper/resources/robots'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/agx_gripper",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/agx_gripper'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_h",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_h'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/revo2",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/revo2'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/nero",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/nero'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_l",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_l'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_x",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_x'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/agx_gripper/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/agx_gripper/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/agx_gripper/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/agx_gripper/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/agx_gripper/meshes/dae",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/agx_gripper/meshes/dae'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper/meshes/dae",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper/meshes/dae'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_h/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_h/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_h/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_h/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_h/meshes/dae",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_h/meshes/dae'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/revo2/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/revo2/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/revo2/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/revo2/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/revo2/meshes/revo2_right_hand",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/revo2/meshes/revo2_right_hand'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/revo2/meshes/revo2_left_hand",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/revo2/meshes/revo2_left_hand'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/nero/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/nero/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/nero/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/nero/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/nero/meshes/dae",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/nero/meshes/dae'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_l/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_l/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_l/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_l/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_l/meshes/dae",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_l/meshes/dae'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_x/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_x/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_x/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_x/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_x/meshes/dae",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/agx_arm_urdf/piper_x/meshes/dae'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_ros_to_real",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_ros_to_real'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_controller",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_controller'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_legged_control",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_legged_control'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_controller/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_controller/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_controller/src",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_controller/src'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_controller/include",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_controller/include'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo/plugin",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo/plugin'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo/worlds",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo/worlds'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo/worlds/building_editor_models",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo/worlds/building_editor_models'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo/worlds/building_editor_models/stairs",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_gazebo/worlds/building_editor_models/stairs'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_with_brainco_hand",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_with_brainco_hand'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_d_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_d_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_air_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_air_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_a5_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_a5_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/as2_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/as2_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_a7_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_a7_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengoZ1_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengoZ1_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_plus",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_plus'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1d_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1d_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/a2_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/a2_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_2_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_2_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_7a_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_7a_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description_mujoco",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description_mujoco'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b1_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b1_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2d_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2d_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2w_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2w_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2x_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2x_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/as2w_description",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/as2w_description'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_with_brainco_hand/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_with_brainco_hand/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_d_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_d_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description/xacro",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description/xacro'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_air_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_air_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description/xacro",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description/xacro'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengo_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_a5_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_a5_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/as2_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/as2_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/as2_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/as2_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_a7_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_a7_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengoZ1_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengoZ1_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengoZ1_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengoZ1_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengoZ1_description/xacro",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengoZ1_description/xacro'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengoZ1_description/worlds",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/aliengoZ1_description/worlds'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_plus/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_plus/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_plus/meshes/right_sharpa",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_plus/meshes/right_sharpa'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_plus/meshes/left_sharpa",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_plus/meshes/left_sharpa'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1d_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1d_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/a2_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/a2_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/a2_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/a2_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex1_1",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex1_1'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex2_5",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex2_5'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex5_1",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex5_1'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex3_1",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex3_1'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex1_1/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex1_1/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex2_5/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex2_5/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex5_1/Dex5-URDF-L",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex5_1/Dex5-URDF-L'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex5_1/Dex5-URDF-R",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex5_1/Dex5-URDF-R'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex5_1/Dex5-URDF-L/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex5_1/Dex5-URDF-L/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex5_1/Dex5-URDF-R/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex5_1/Dex5-URDF-R/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex3_1/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/dexterous_hand_description/dex3_1/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description/xacro",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description/xacro'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2w_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_2_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_2_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_7a_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/r1_7a_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/xacro",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/xacro'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/dae",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2_description/dae'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description_mujoco/xml",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description_mujoco/xml'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description_mujoco/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b2_description_mujoco/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description/mjcf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description/mjcf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description/doc",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description/doc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h1_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description/xacro",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description/xacro'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/a1_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b1_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b1_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b1_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b1_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b1_description/xacro",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b1_description/xacro'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/b1_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/b1_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description/xacro",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description/xacro'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go1_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2d_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2d_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2w_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2w_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2w_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2w_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2w_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2w_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2w_description/dae",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/go2w_description/dae'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2x_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/h2x_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description/xacro",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description/xacro'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/laikago_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_description/inspire_hand",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_description/inspire_hand'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_description/images",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_description/images'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/g1_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/launch",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/launch'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/config",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/config'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/xacro",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/xacro'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/meshes/visual",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/meshes/visual'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/meshes/collision",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/z1_description/meshes/collision'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/robots/as2w_description/meshes",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/robots/as2w_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_legged_control/src",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_legged_control/src'"
+    },
+    {
+      "path": "/data/team/users/suhwan/robot-sources/unitree_ros/unitree_legged_control/include",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/robot-sources/unitree_ros/unitree_legged_control/include'"
+    },
+    {
+      "path": "/data/team/users/suhwan/umi_old_versions/20261027_132904",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/umi_old_versions/20261027_132904'"
+    },
+    {
+      "path": "/data/team/users/suhwan/umi_old_versions/20261027_132915",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/umi_old_versions/20261027_132915'"
+    },
+    {
+      "path": "/data/team/users/suhwan/umi_old_versions/20261027_132904/tools",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/umi_old_versions/20261027_132904/tools'"
+    },
+    {
+      "path": "/data/team/users/suhwan/umi_old_versions/20261027_132904/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/umi_old_versions/20261027_132904/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/umi_old_versions/20261027_132915/tools",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/umi_old_versions/20261027_132915/tools'"
+    },
+    {
+      "path": "/data/team/users/suhwan/umi_old_versions/20261027_132915/urdf",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/umi_old_versions/20261027_132915/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/captures",
+      "before": "0o755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/captures'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/captures/d435i_latest",
+      "before": "0o755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/captures/d435i_latest'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/captures/d435i_latest/depth.png",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/captures/d435i_latest/depth.png'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/captures/d435i_latest/grasp_input_cloud.npz",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/captures/d435i_latest/grasp_input_cloud.npz'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/captures/d435i_latest/camera_info.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/captures/d435i_latest/camera_info.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/captures/d435i_latest/color.png",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/captures/d435i_latest/color.png'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/captures/d435i_latest/robot_state.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/captures/d435i_latest/robot_state.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/captures/d435i_latest/grasp_result.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/captures/d435i_latest/grasp_result.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/captures/d435i_latest/roi.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/captures/d435i_latest/roi.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/captures/d435i_latest/grasp_mask.png",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/captures/d435i_latest/grasp_mask.png'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/graspgenx-realsense/scripts/infer_captured_rgbd.py",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/graspgenx-realsense/scripts/infer_captured_rgbd.py'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/graspgenx-realsense/scripts/__pycache__/infer_captured_rgbd.cpython-310.pyc",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/graspgenx-realsense/scripts/__pycache__/infer_captured_rgbd.cpython-310.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/grasp-pose/graspgenx-realsense/assets/wrist_camera_mount/RealSense_D435_camera_piper_wrist.stl",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/grasp-pose/graspgenx-realsense/assets/wrist_camera_mount/RealSense_D435_camera_piper_wrist.stl'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/wandb/run-20261115_223145-l8onmp0b/files/wandb-summary.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/wandb/run-20261115_223145-l8onmp0b/files/wandb-summary.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/wandb/run-20261115_223145-l8onmp0b/files/output.log",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/wandb/run-20261115_223145-l8onmp0b/files/output.log'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/wandb/run-20261115_223145-l8onmp0b/files/config.yaml",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/wandb/run-20261115_223145-l8onmp0b/files/config.yaml'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/wandb/run-20261115_223145-l8onmp0b/files/wandb-metadata.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/wandb/run-20261115_223145-l8onmp0b/files/wandb-metadata.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__",
+      "before": "0o2755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__/__init__.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__/__init__.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__/patterns.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__/patterns.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__/events.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__/events.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__",
+      "before": "0o2755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/compat.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/compat.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/__init__.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/__init__.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/dirsnapshot.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/dirsnapshot.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/platform.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/platform.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/unicode_paths.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/unicode_paths.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/bricks.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/bricks.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/delayed_queue.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/delayed_queue.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__",
+      "before": "0o2755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/__init__.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/__init__.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/api.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/api.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/polling.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/polling.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/inotify_buffer.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/inotify_buffer.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/inotify.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/inotify.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/inotify_c.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/inotify_c.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sync/__pycache__",
+      "before": "0o2755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sync/__pycache__'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sync/__pycache__/__init__.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sync/__pycache__/__init__.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sync/__pycache__/sync.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sync/__pycache__/sync.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__",
+      "before": "0o2755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/__init__.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/__init__.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/upload_job.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/upload_job.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/dir_watcher.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/dir_watcher.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/stats.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/stats.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/step_prepare.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/step_prepare.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/step_checksum.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/step_checksum.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/step_upload.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/step_upload.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/old/__pycache__/summary.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/old/__pycache__/summary.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__",
+      "before": "0o2755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__/__init__.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__/__init__.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__/beta.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__/beta.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__/cli.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__/cli.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/agents/__pycache__/__init__.cpython-311.pyc",
+      "before": "0o660",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/agents/__pycache__/__init__.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/agents/__pycache__/pyagent.cpython-311.pyc",
+      "before": "0o660",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/agents/__pycache__/pyagent.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/handler.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/handler.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/job_builder.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/job_builder.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/sender.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/sender.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/sender_config.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/sender_config.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/datastore.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/datastore.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/file_pusher.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/file_pusher.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/run.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/run.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/settings_static.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/settings_static.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/tb_watcher.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/tb_watcher.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/file_stream.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/file_stream.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/sample.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/sample.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/interface/__pycache__/interface_queue.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/interface/__pycache__/interface_queue.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/artifacts/__pycache__/artifact_saver.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/artifacts/__pycache__/artifact_saver.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/artifacts/__pycache__/_internal_artifact.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/artifacts/__pycache__/_internal_artifact.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/lib/__pycache__/file_stream_utils.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/lib/__pycache__/file_stream_utils.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/lib/__pycache__/handler_util.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/lib/__pycache__/handler_util.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/verify/__pycache__",
+      "before": "0o2755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/verify/__pycache__'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/verify/__pycache__/__init__.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/verify/__pycache__/__init__.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/verify/__pycache__/verify.cpython-311.pyc",
+      "before": "0o640",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/verify/__pycache__/verify.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/mujoco_warp/_src/__pycache__/sensor.cpython-311.pyc",
+      "before": "0o660",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/mujoco_warp/_src/__pycache__/sensor.cpython-311.pyc'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/debug-cli.root.log",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/debug-cli.root.log'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261109_235020-headpiper_orin64_official_20261109T145001Z/files/wandb-summary.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261109_235020-headpiper_orin64_official_20261109T145001Z/files/wandb-summary.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261109_235020-headpiper_orin64_official_20261109T145001Z/files/output.log",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261109_235020-headpiper_orin64_official_20261109T145001Z/files/output.log'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261109_235020-headpiper_orin64_official_20261109T145001Z/files/config.yaml",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261109_235020-headpiper_orin64_official_20261109T145001Z/files/config.yaml'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261109_235020-headpiper_orin64_official_20261109T145001Z/files/wandb-metadata.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261109_235020-headpiper_orin64_official_20261109T145001Z/files/wandb-metadata.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261110_011816-original/files/wandb-summary.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261110_011816-original/files/wandb-summary.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261110_011816-original/files/output.log",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261110_011816-original/files/output.log'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261110_011816-original/files/config.yaml",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261110_011816-original/files/config.yaml'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261110_011816-original/files/wandb-metadata.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261110_011816-original/files/wandb-metadata.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261109_234640-5pwvdtjf/files/wandb-summary.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/wandb/run-20261109_234640-5pwvdtjf/files/wandb-summary.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175151-am07s8qv/files/wandb-summary.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175151-am07s8qv/files/wandb-summary.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175539-i1msvyes/files/wandb-summary.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175539-i1msvyes/files/wandb-summary.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175539-i1msvyes/files/output.log",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175539-i1msvyes/files/output.log'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175539-i1msvyes/files/config.yaml",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175539-i1msvyes/files/config.yaml'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175539-i1msvyes/files/wandb-metadata.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175539-i1msvyes/files/wandb-metadata.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175420-y8d13d8o/files/wandb-summary.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175420-y8d13d8o/files/wandb-summary.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175420-y8d13d8o/files/output.log",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175420-y8d13d8o/files/output.log'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175420-y8d13d8o/files/config.yaml",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175420-y8d13d8o/files/config.yaml'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175420-y8d13d8o/files/wandb-metadata.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/wandb/run-20261028_175420-y8d13d8o/files/wandb-metadata.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/wandb/run-20261111_225352-gdr8lou4/files/wandb-summary.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/wandb/run-20261111_225352-gdr8lou4/files/wandb-summary.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/wandb/run-20261111_225352-gdr8lou4/files/output.log",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/wandb/run-20261111_225352-gdr8lou4/files/output.log'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/wandb/run-20261111_225352-gdr8lou4/files/config.yaml",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/wandb/run-20261111_225352-gdr8lou4/files/config.yaml'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/wandb/run-20261111_225352-gdr8lou4/files/wandb-metadata.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-nocontact/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_200N_0.18m/wandb/run-20261111_225352-gdr8lou4/files/wandb-metadata.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper/logs/as2piper-low/plate_only_C_original_20261028/wandb/run-20261028_154103-as2piper_plate_C_orig_20261028_01/files/output.log",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper/logs/as2piper-low/plate_only_C_original_20261028/wandb/run-20261028_154103-as2piper_plate_C_orig_20261028_01/files/output.log'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper/logs/as2piper-low/plate_only_C_original_20261028/wandb/run-20261028_154103-as2piper_plate_C_orig_20261028_01/files/wandb-metadata.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper/logs/as2piper-low/plate_only_C_original_20261028/wandb/run-20261028_154103-as2piper_plate_C_orig_20261028_01/files/wandb-metadata.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/wandb/run-20261029_224706-as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/files/wandb-summary.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/wandb/run-20261029_224706-as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/files/wandb-summary.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/wandb/run-20261029_224706-as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/files/output.log",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/wandb/run-20261029_224706-as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/files/output.log'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/wandb/run-20261029_224706-as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/files/config.yaml",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/wandb/run-20261029_224706-as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/files/config.yaml'"
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/wandb/run-20261029_224706-as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/files/wandb-metadata.json",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-hw/logs/as2piper-low/as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/wandb/run-20261029_224706-as2piper_hw_gaitfix_vbcsampler_scratch_20261029_134701/files/wandb-metadata.json'"
+    },
+    {
+      "path": "/data/team/users/suhwan/piper_umi_description/meshes",
+      "before": "0o755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/piper_umi_description/meshes'"
+    },
+    {
+      "path": "/data/team/users/suhwan/piper_umi_description/urdf",
+      "before": "0o755",
+      "after": "0o2775",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/piper_umi_description/urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/piper_umi_description/CMakeLists.txt",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/piper_umi_description/CMakeLists.txt'"
+    },
+    {
+      "path": "/data/team/users/suhwan/piper_umi_description/package.xml",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/piper_umi_description/package.xml'"
+    },
+    {
+      "path": "/data/team/users/suhwan/piper_umi_description/urdf/piper_umi.urdf",
+      "before": "0o644",
+      "after": "0o664",
+      "owner_uid": 0,
+      "group_gid": 0,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/piper_umi_description/urdf/piper_umi.urdf'"
+    },
+    {
+      "path": "/data/team/users/suhwan/venv-mujoco38/bin",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/venv-mujoco38/bin'"
+    },
+    {
+      "path": "/data/team/users/suhwan/venv-mujoco38/lib",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/venv-mujoco38/lib'"
+    },
+    {
+      "path": "/data/team/users/suhwan/venv-mujoco38/include",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/venv-mujoco38/include'"
+    },
+    {
+      "path": "/data/team/users/suhwan/venv-mujoco38/lib/python3.8",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/venv-mujoco38/lib/python3.8'"
+    },
+    {
+      "path": "/data/team/users/suhwan/venv-mujoco38/lib/python3.8/site-packages",
+      "before": "0o775",
+      "after": "0o2775",
+      "owner_uid": 1000,
+      "group_gid": 1000,
+      "status": "failed",
+      "error": "[Errno 1] Operation not permitted: '/data/team/users/suhwan/venv-mujoco38/lib/python3.8/site-packages'"
+    }
+  ],
+  "walk_errors": [],
+  "skip_baseline": "/data/team/users/suhwan/vbc-legacy",
+  "policy": "directories: add group rwx, other rx, setgid; files: add group rw, other r; existing executable files: also group/other x; credentials, .git metadata, private Codex home excluded",
+  "journal": "/data/team/users/suhwan/vbc-as2piper/reports/shared_access_20261118/chmod_20261118T062505Z.jsonl"
+}

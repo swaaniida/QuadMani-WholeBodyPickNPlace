@@ -1,0 +1,39 @@
+{
+  "source": "/data/team/users/suhwan/vbc-as2piper/low-level/resources/robots/as2piper/urdf/as2piper_umi_actuated_v5.urdf",
+  "unit": "mm except joint_q_limits_m and paths",
+  "chassis_width_mm": 142.5,
+  "requested_outer_inset_each_side_mm": 6.0,
+  "full_open_outer_width_mm": 130.49999999997368,
+  "full_open_inner_gap_mm": 64.46056135476938,
+  "min_closed_inner_gap_AABB_mm": 2.0605613547694452,
+  "old_finger_z_ranges_mm": {
+    "1": [
+      65.49779565323895,
+      183.85169695254135
+    ],
+    "2": [
+      65.49784035723894,
+      183.85174166254134
+    ]
+  },
+  "z_shift_mm": {
+    "1": 2.235350000934222e-05,
+    "2": -2.235350000934222e-05
+  },
+  "y_shift_printed_geometry_mm": {
+    "1": -3.3698133331454825,
+    "2": 3.3698125097808216
+  },
+  "joint_q_limits_m": {
+    "piper_gripper_joint1": [
+      0.0188,
+      0.05
+    ],
+    "piper_gripper_joint2": [
+      -0.05,
+      -0.0188
+    ]
+  },
+  "outer_reference": "outermost printed-mesh Y at max open; chassis centered Y=0 in piper_gripper_base",
+  "IMPORTANT": "Geometry-fit candidate. Changing the print mount Y offsets does NOT change OEM rail/slider stroke or screw locations; check PLA holes vs moving carriage! Min-gap uses lateral STL AABB, not full dynamic mesh collision. Do not run contact RL without corrected printed collision/inertia and hardware fit."
+}

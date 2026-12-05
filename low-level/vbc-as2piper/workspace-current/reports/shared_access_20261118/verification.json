@@ -1,0 +1,264 @@
+{
+  "changed": 127858,
+  "chmod_failed": 297,
+  "failed_owners": {
+    "1000": 201,
+    "0": 96
+  },
+  "remaining_read_or_traverse_blocked": [
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__/__init__.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__/patterns.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/__pycache__/events.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/compat.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/__init__.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/dirsnapshot.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/platform.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/unicode_paths.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/bricks.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/utils/__pycache__/delayed_queue.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/__init__.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/api.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/polling.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/inotify_buffer.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/inotify.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/vendor/watchdog_0_9_0/wandb_watchdog/observers/__pycache__/inotify_c.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sync/__pycache__/__init__.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sync/__pycache__/sync.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/__init__.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/upload_job.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/dir_watcher.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/stats.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/step_prepare.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/step_checksum.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/filesync/__pycache__/step_upload.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/old/__pycache__/summary.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__/__init__.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__/beta.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/cli/__pycache__/cli.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/agents/__pycache__/__init__.cpython-311.pyc",
+      "mode": "0o660",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/agents/__pycache__/pyagent.cpython-311.pyc",
+      "mode": "0o660",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/handler.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/job_builder.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/sender.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/sender_config.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/datastore.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/file_pusher.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/run.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/settings_static.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/tb_watcher.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/file_stream.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/internal/__pycache__/sample.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/interface/__pycache__/interface_queue.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/artifacts/__pycache__/artifact_saver.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/artifacts/__pycache__/_internal_artifact.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/lib/__pycache__/file_stream_utils.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/lib/__pycache__/handler_util.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/verify/__pycache__/__init__.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/wandb/sdk/verify/__pycache__/verify.cpython-311.pyc",
+      "mode": "0o640",
+      "uid": 0
+    },
+    {
+      "path": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/.venv/lib/python3.11/site-packages/mujoco_warp/_src/__pycache__/sensor.cpython-311.pyc",
+      "mode": "0o660",
+      "uid": 0
+    }
+  ],
+  "codex_home_mode": "0o700",
+  "checkpoint": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_45000.pt",
+  "checkpoint_other_read": true,
+  "checkpoint_all_parent_other_search": true
+}

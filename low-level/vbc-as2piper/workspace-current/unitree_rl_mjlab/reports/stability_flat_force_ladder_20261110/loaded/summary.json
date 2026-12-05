@@ -1,0 +1,24 @@
+[
+  {
+    "case": "flat_escalating_lateral_force_ladder",
+    "trials": 8,
+    "survived": 8,
+    "friction": 0.6,
+    "cmd_vx": 0.3,
+    "cmd_vy": 0.0,
+    "cmd_yaw": 0.0,
+    "valid_duration_s": 14.02,
+    "velocity_xy_rmse_mps": 0.1677103377878666,
+    "yaw_rate_rmse_radps": 0.0703441146761179,
+    "roll_rms_deg": 1.6263909190893173,
+    "pitch_rms_deg": 1.846770092844963,
+    "tilt_max_deg": 7.5893577337265015,
+    "base_height_min_m": 0.30547869578003883,
+    "base_height_std_m": 0.003133709164103493,
+    "contact_slip_mean_mps": 0.037433551624417305,
+    "foot_force_peak_N": 285.7916793823242,
+    "torque_saturation_fraction": 0.0,
+    "com_xy_excursion_m": 0.012871004175394773,
+    "push_recovery_s": null
+  }
+]

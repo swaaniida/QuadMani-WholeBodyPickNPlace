@@ -1,0 +1,21 @@
+{
+  "arm_induced_pitch_rad": 2.455216137744035,
+  "previous_elevation_rad": [
+    0.1,
+    0.5
+  ],
+  "current_elevation_rad": [
+    -1.2566370614359172,
+    1.0471975511965976
+  ],
+  "previous_default_pitch_deg": [
+    112.02563272860262,
+    134.94394453383555
+  ],
+  "current_default_pitch_deg": [
+    80.67352248514379,
+    212.6735224851438
+  ],
+  "orientation_delta_deg": 4.583662361046586,
+  "note": "Unwrapped default pitch before orientation delta and collision/height rejection. These are candidate bounds, not measured accepted-command distribution."
+}

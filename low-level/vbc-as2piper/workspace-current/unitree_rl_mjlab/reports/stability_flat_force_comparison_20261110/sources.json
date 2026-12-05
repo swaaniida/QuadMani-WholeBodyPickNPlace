@@ -1,0 +1,38 @@
+[
+  {
+    "condition": "직진",
+    "robot": "loaded",
+    "config": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_flat_force_arrow_20261110/loaded/config.json",
+    "checkpoint_sha256": "457fb567bfb454414d8bf5d09321ac2698c94c56e19db46265d268d14b0582c8",
+    "mass_kg": 23.328064080999997,
+    "applied_events": 64,
+    "requested_events": 64
+  },
+  {
+    "condition": "직진",
+    "robot": "as2",
+    "config": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_flat_force_arrow_20261110/as2/config.json",
+    "checkpoint_sha256": "5b41566279e2d28a0dde6cbfb82a53b99f6d8dd823d94c9dba007d8bc91f7f33",
+    "mass_kg": 17.64,
+    "applied_events": 64,
+    "requested_events": 64
+  },
+  {
+    "condition": "전진 + 회전",
+    "robot": "loaded",
+    "config": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_flat_force_arrow_turning_20261110/loaded/config.json",
+    "checkpoint_sha256": "457fb567bfb454414d8bf5d09321ac2698c94c56e19db46265d268d14b0582c8",
+    "mass_kg": 23.328064080999997,
+    "applied_events": 64,
+    "requested_events": 64
+  },
+  {
+    "condition": "전진 + 회전",
+    "robot": "as2",
+    "config": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_flat_force_arrow_turning_20261110/as2/config.json",
+    "checkpoint_sha256": "5b41566279e2d28a0dde6cbfb82a53b99f6d8dd823d94c9dba007d8bc91f7f33",
+    "mass_kg": 17.64,
+    "applied_events": 64,
+    "requested_events": 64
+  }
+]

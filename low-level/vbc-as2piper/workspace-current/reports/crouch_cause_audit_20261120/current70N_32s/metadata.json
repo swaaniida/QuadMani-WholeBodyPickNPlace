@@ -1,0 +1,481 @@
+{
+  "iterations": [
+    45000
+  ],
+  "checkpoints": [
+    {
+      "iteration": 45000,
+      "path": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/experiments/contact_force_ablation/runs/as2piper_headpiper_orin_70N_20261115T133137Z/model_45000.pt",
+      "sha256": "dc9a4550baa397c538373542288459479a81626bc550b31e5c7b25d04a5bef77"
+    }
+  ],
+  "knots": [
+    [
+      0,
+      [
+        0.6148,
+        0,
+        0.6335
+      ],
+      [
+        0,
+        2.03353,
+        0
+      ],
+      "초기 자세"
+    ],
+    [
+      3,
+      [
+        0.6148,
+        0,
+        0.6335
+      ],
+      [
+        0,
+        2.03353,
+        0
+      ],
+      "정지 안정화"
+    ],
+    [
+      6,
+      [
+        0.52,
+        0,
+        0.8
+      ],
+      [
+        0,
+        1.7,
+        0
+      ],
+      "상단 접근"
+    ],
+    [
+      9,
+      [
+        0.72,
+        0,
+        0.43
+      ],
+      [
+        0,
+        2.25,
+        0
+      ],
+      "전방 확장"
+    ],
+    [
+      12,
+      [
+        0.6,
+        0,
+        0.16
+      ],
+      [
+        0,
+        2.8,
+        0
+      ],
+      "바닥 접근"
+    ],
+    [
+      15,
+      [
+        0.6,
+        0,
+        0.01
+      ],
+      [
+        0,
+        3.05,
+        0
+      ],
+      "바닥 접촉 목표"
+    ],
+    [
+      18,
+      [
+        0.55,
+        0.18,
+        0.02
+      ],
+      [
+        0.12,
+        2.9,
+        0.35
+      ],
+      "바닥 왼쪽"
+    ],
+    [
+      21,
+      [
+        0.55,
+        -0.18,
+        0.02
+      ],
+      [
+        -0.12,
+        2.9,
+        -0.35
+      ],
+      "바닥 오른쪽"
+    ],
+    [
+      24,
+      [
+        0.72,
+        0,
+        0.02
+      ],
+      [
+        0,
+        2.8,
+        0
+      ],
+      "바닥 먼 위치"
+    ],
+    [
+      27,
+      [
+        0.45,
+        0,
+        0.02
+      ],
+      [
+        0,
+        3.0,
+        0
+      ],
+      "바닥 가까운 위치"
+    ],
+    [
+      30,
+      [
+        0.5,
+        0.12,
+        0.13
+      ],
+      [
+        0.1,
+        2.65,
+        0.25
+      ],
+      "살짝 들어올리기"
+    ],
+    [
+      33,
+      [
+        0.5,
+        0.12,
+        0.01
+      ],
+      [
+        0.1,
+        3.0,
+        0.25
+      ],
+      "왼쪽 내려놓기"
+    ],
+    [
+      36,
+      [
+        0.68,
+        -0.15,
+        0.03
+      ],
+      [
+        -0.1,
+        2.85,
+        -0.25
+      ],
+      "바닥 대각선 이동"
+    ],
+    [
+      39,
+      [
+        0.66,
+        -0.12,
+        0.16
+      ],
+      [
+        0,
+        2.7,
+        -0.3
+      ],
+      "오른쪽 들어올리기"
+    ],
+    [
+      42,
+      [
+        0.66,
+        -0.12,
+        0.01
+      ],
+      [
+        0,
+        3.0,
+        -0.3
+      ],
+      "오른쪽 내려놓기"
+    ],
+    [
+      45,
+      [
+        0.56,
+        0,
+        0.02
+      ],
+      [
+        0,
+        3.0,
+        0
+      ],
+      "바닥 중앙"
+    ],
+    [
+      48,
+      [
+        0.48,
+        -0.18,
+        0.04
+      ],
+      [
+        -0.12,
+        2.85,
+        -0.35
+      ],
+      "가까운 오른쪽"
+    ],
+    [
+      51,
+      [
+        0.69,
+        0.16,
+        0.04
+      ],
+      [
+        0.12,
+        2.85,
+        0.35
+      ],
+      "먼 왼쪽"
+    ],
+    [
+      54,
+      [
+        0.58,
+        0,
+        0.01
+      ],
+      [
+        0,
+        3.05,
+        0
+      ],
+      "중앙 접촉 목표"
+    ],
+    [
+      57,
+      [
+        0.58,
+        0,
+        0.01
+      ],
+      [
+        0,
+        3.05,
+        0
+      ],
+      "바닥 유지"
+    ],
+    [
+      60,
+      [
+        0.58,
+        0,
+        0.16
+      ],
+      [
+        0,
+        2.8,
+        0
+      ],
+      "바닥에서 들어올리기"
+    ],
+    [
+      64,
+      [
+        0.6148,
+        0,
+        0.6335
+      ],
+      [
+        0,
+        2.03353,
+        0
+      ],
+      "초기 자세 복귀"
+    ]
+  ],
+  "metrics": {
+    "45000": {
+      "position_mean_cm": 2.203012816607952,
+      "position_p95_cm": 5.4924982227385035,
+      "orientation_mean_deg": 7.591574192047119,
+      "failures": 0,
+      "tcp_min_height_cm": 0.03477036952972412,
+      "video_replica_ground_segment_position_mean_cm": 2.8312088921666145,
+      "video_replica_tcp_below_3cm_fraction": 0.694,
+      "video_replica_finger_contact_frames": 139
+    }
+  },
+  "reset_events": [],
+  "body_names": [
+    "base_link",
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FL_foot",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "FR_foot",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RL_foot",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf",
+    "RR_foot",
+    "piper_link1",
+    "piper_link2",
+    "piper_link3",
+    "piper_link4",
+    "piper_link5",
+    "piper_link6",
+    "piper_gripper_link1",
+    "piper_gripper_link2",
+    "piper_umi_nominal_tcp"
+  ],
+  "finger_force_bodies": [
+    "piper_gripper_link1",
+    "piper_gripper_link2"
+  ],
+  "dof_names": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "piper_joint1",
+    "piper_joint2",
+    "piper_joint3",
+    "piper_joint4",
+    "piper_joint5",
+    "piper_joint6",
+    "piper_gripper_joint1",
+    "piper_gripper_joint2"
+  ],
+  "fps": 25,
+  "terrain": "flat",
+  "duration_s": 32,
+  "seed": 1,
+  "video_envs": [
+    0
+  ],
+  "protocol": "1 policy, 8 nominal replicas; world-frame identical targets; velocity commands all zero; nominal physics; DR and push off; 90s evaluation timeout; identical reset setpoints, initial jitter removed; post-reset PhysX variation measured; failures retained",
+  "position_frame": "ground-fixed, relative to initial AS2 base xy",
+  "orientation_frame": "world XYZW quaternion",
+  "out_of_training_range": true,
+  "optimizer_updates": 0,
+  "source_sha256": {
+    "legged_gym/envs/manip_loco/manip_loco.py": "6d1787ab0189c26d50ce9cb77dfa9c7582e68af250c526ee8b2045f1889e277c",
+    "legged_gym/envs/manip_loco/as2_head_orin_config.py": "97eff24495f8c5f555d4a709b51ea1636f0e9f1a88b9636397d93485d429a2e1",
+    "legged_gym/envs/manip_loco/b1z1_config.py": "71d0cbd174c42cfbae937c2d38436e017bf8f5fe387576c9f94bfd55eae4a7ea",
+    "legged_gym/envs/rewards/maniploco_rewards.py": "0c8e001a3047f5af7b7ba56ddecf09723724baccbef6718dc860c5c4df1dd3b4",
+    "rsl_rl_local/rsl_rl/algorithms/ppo.py": "ef5d310f30918b2b70f396477e895cfd821de8bd49c6ef8cb532dc3ef7449402",
+    "rsl_rl_local/rsl_rl/storage/rollout_storage.py": "b003609b55899faa7fdcf11ba90f09c6e54aa492054d977bab2c8f36cdbbe5d3",
+    "rsl_rl_local/rsl_rl/modules/actor_critic.py": "5c6bb26a58d32a78ec9d6a5028754da14b547324111b45b591c5d292cf6cedc4",
+    "rsl_rl_local/rsl_rl/runners/on_policy_runner.py": "ef5ab2afa0422efc68e90a92702c2930e94c604c65c489b23c06e644e3a612e4",
+    "validation/hardware.json": "1885fd92aca3d0fb974b049726b447f9a2a62fd660cddeca7e51e10070014ce9",
+    "resources/robots/as2piper/urdf/as2piper_head_orin_training.urdf": "7e37cadb8e55fddb50e6bcd10440c772997c72e11f72c7afddeef281954de02b",
+    "force_ablation/configs.py": "fd6ef8461f605d8a4685f1224272176af5c8ea168193cfb008aa8a1726d68679",
+    "force_ablation/runtime.py": "1ca9c274af32f2397d7f2c6fd7fdbcdfc739978492826fa098f5c0de3114bbf7",
+    "force_ablation/run.py": "58fceb59b5bc018e9fcfae3cc1c6bec34c4a205e52d0953640abca9ef6498dca"
+  },
+  "initial_q_max_difference": 0.03642749786376953,
+  "initial_root_max_difference": 0.017395347356796265,
+  "urdf": "/data/team/users/suhwan/vbc-as2piper/low-level-as2piper-head-orin-deploy/resources/robots/as2piper/urdf/as2piper_head_orin_training.urdf",
+  "diagnostic_terms": [
+    "leg/action_rate",
+    "leg/alive",
+    "leg/ang_vel_xy",
+    "leg/base_height",
+    "leg/collision",
+    "leg/delta_torques",
+    "leg/dof_acc",
+    "leg/dof_pos_limits",
+    "leg/feet_air_time",
+    "leg/feet_contact_forces",
+    "leg/feet_drag",
+    "leg/feet_height",
+    "leg/feet_jerk",
+    "leg/hip_pos",
+    "leg/lin_vel_z",
+    "leg/roll",
+    "leg/stand_still",
+    "leg/torques",
+    "leg/tracking_ang_vel",
+    "leg/tracking_contacts_shaped_force",
+    "leg/tracking_contacts_shaped_vel",
+    "leg/tracking_lin_vel_max",
+    "leg/walking_dof",
+    "leg/work",
+    "arm/tracking_ee_world"
+  ],
+  "diagnostic_feet_indices": [
+    4,
+    8,
+    12,
+    16
+  ],
+  "diagnostic_feet_names": [
+    "FL_foot",
+    "FR_foot",
+    "RL_foot",
+    "RR_foot"
+  ],
+  "diagnostic_columns": {
+    "root_xyz_quat": [
+      0,
+      7
+    ],
+    "target": [
+      7,
+      10
+    ],
+    "ee": [
+      10,
+      13
+    ],
+    "forces_xyz": [
+      13,
+      25
+    ],
+    "feet_xyz": [
+      25,
+      37
+    ]
+  },
+  "diagnostic_reward_note": "weighted before div100; read cached reward values, no reward callbacks rerun"
+}

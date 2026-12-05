@@ -1,0 +1,130 @@
+{
+  "Loss/arm_torques_loss": {
+    "n": 1000,
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "last": 0,
+    "finite": true
+  },
+  "Loss/hist_latent_loss": {
+    "n": 1000,
+    "mean": 0.010680084512568985,
+    "min": 0.01001528357155621,
+    "max": 0.011355317709967495,
+    "last": 0.010980485705658793,
+    "finite": true
+  },
+  "Loss/learning_rate": {
+    "n": 1000,
+    "mean": 0.00020000000000000367,
+    "min": 0.0002,
+    "max": 0.0002,
+    "last": 0.0002,
+    "finite": true
+  },
+  "Loss/priv_ref_lambda": {
+    "n": 1000,
+    "mean": 0.09999999999999859,
+    "min": 0.1,
+    "max": 0.1,
+    "last": 0.1,
+    "finite": true
+  },
+  "Loss/priv_reg_loss": {
+    "n": 1000,
+    "mean": 0.010575066325580697,
+    "min": 0.00969923585653305,
+    "max": 0.011487661395221949,
+    "last": 0.010575275821611285,
+    "finite": true
+  },
+  "Loss/surrogate": {
+    "n": 1000,
+    "mean": -0.005313478824714891,
+    "min": -0.006509906966675772,
+    "max": -0.0034763724805088715,
+    "last": -0.005380856931878952,
+    "finite": true
+  },
+  "Loss/torque_supervision_weight": {
+    "n": 1000,
+    "mean": 0.0,
+    "min": 0,
+    "max": 0,
+    "last": 0,
+    "finite": true
+  },
+  "Loss/value_function": {
+    "n": 1000,
+    "mean": 0.003249271113367283,
+    "min": 0.002567048417404294,
+    "max": 0.007413979340344668,
+    "last": 0.002901505003683269,
+    "finite": true
+  },
+  "Loss/value_mixing_ratio": {
+    "n": 1000,
+    "mean": 1.0,
+    "min": 1,
+    "max": 1,
+    "last": 1,
+    "finite": true
+  },
+  "Perf/collection time": {
+    "n": 1000,
+    "mean": 6.235810911893845,
+    "min": 5.741831541061401,
+    "max": 6.9768383502960205,
+    "last": 6.153006553649902,
+    "finite": true
+  },
+  "Perf/learning_time": {
+    "n": 1000,
+    "mean": 0.30992421293258665,
+    "min": 0.23030900955200195,
+    "max": 0.32277727127075195,
+    "last": 0.3138923645019531,
+    "finite": true
+  },
+  "Perf/total_fps": {
+    "n": 1000,
+    "mean": 22553.24,
+    "min": 20226,
+    "max": 24401,
+    "last": 22801,
+    "finite": true
+  },
+  "Train/dones": {
+    "n": 1000,
+    "mean": 0.0019923372395833365,
+    "min": 0.0017203776041666667,
+    "max": 0.0022900390625,
+    "last": 0.002262369791666667,
+    "finite": true
+  },
+  "Train/mean_arm_reward": {
+    "n": 1000,
+    "mean": 3.566863890487249,
+    "min": 3.5023964619636536,
+    "max": 3.6177778172492983,
+    "last": 3.582360088825226,
+    "finite": true
+  },
+  "Train/mean_episode_length": {
+    "n": 1000,
+    "mean": 501.7028599999998,
+    "min": 495.03,
+    "max": 502,
+    "last": 501.91,
+    "finite": true
+  },
+  "Train/mean_reward": {
+    "n": 1000,
+    "mean": 15.648532555563456,
+    "min": 14.78135145664215,
+    "max": 16.363585186004638,
+    "last": 15.777527942657471,
+    "finite": true
+  }
+}

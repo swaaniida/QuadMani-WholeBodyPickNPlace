@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "r_m": 0.8,
+      "elevation_deg": 0.0,
+      "goal_height_above_ground_m": 0.4563069024246581,
+      "required_shoulder_to_flange_distance_m": 0.6810126782255332,
+      "unconstrained_shoulder_chain_upper_bound_m": 0.6277415500858932,
+      "violates_necessary_distance_bound": true
+    },
+    {
+      "r_m": 0.8,
+      "elevation_deg": 59.99999999999999,
+      "goal_height_above_ground_m": 1.149127225452209,
+      "required_shoulder_to_flange_distance_m": 0.5802545866809895,
+      "unconstrained_shoulder_chain_upper_bound_m": 0.6277415500858932,
+      "violates_necessary_distance_bound": false
+    },
+    {
+      "r_m": 0.8,
+      "elevation_deg": -33.05088332680631,
+      "goal_height_above_ground_m": 0.020000000000000073,
+      "required_shoulder_to_flange_distance_m": 0.7489291346272852,
+      "unconstrained_shoulder_chain_upper_bound_m": 0.6277415500858932,
+      "violates_necessary_distance_bound": true
+    }
+  ],
+  "standing_ground2cm_radius_necessary_upper_bound_m": 0.6640525351761417,
+  "standing_ground2cm_x_relative_virtual_center_m": 0.5006016943343887,
+  "standing_horizontal_radius_necessary_upper_bound_m": 0.7466967402502197,
+  "assumptions": "Nominal standing actual arm base equals virtual center; zero torso tilt/roll; default sampled orientation roll0, deltaRPY0, yaw0; upper bound only, ignores joint orientation constraints/collision/torque/stability. Crouch/tilt alters the bound; do not use as certified sampler setting."
+}

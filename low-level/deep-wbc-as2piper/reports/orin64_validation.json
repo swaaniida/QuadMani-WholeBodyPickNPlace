@@ -1,0 +1,32 @@
+{
+  "xml_tree": "passed",
+  "original_links_and_joints_unchanged": true,
+  "action_scale_revert": "byte-identical to upstream config",
+  "movable_dofs": 20,
+  "relative_meshes": "all present",
+  "nominal_pose_rad_m": {
+    "FL_hip_joint": 0,
+    "FL_thigh_joint": 0.8,
+    "FL_calf_joint": -1.6,
+    "FR_hip_joint": 0,
+    "FR_thigh_joint": 0.8,
+    "FR_calf_joint": -1.6,
+    "RL_hip_joint": 0,
+    "RL_thigh_joint": 0.8,
+    "RL_calf_joint": -1.6,
+    "RR_hip_joint": 0,
+    "RR_thigh_joint": 0.8,
+    "RR_calf_joint": -1.6,
+    "piper_joint1": 0,
+    "piper_joint2": 0.76,
+    "piper_joint3": -0.89,
+    "piper_joint4": 0,
+    "piper_joint5": 0.45,
+    "piper_joint6": 0,
+    "piper_gripper_joint1": 0.049,
+    "piper_gripper_joint2": -0.049
+  },
+  "mesh_triangle_intersections_at_nominal_pose": {},
+  "limitations": "Triangle-surface check only, no containment/primitive collision, motion sweep, thermal, mounting strength or dynamics validation.",
+  "output_sha256": "8301fc5f43961e2422c42ee2758beb7e11df68f3a51ee4a5b9a2e2b4733e4a45"
+}

@@ -1,0 +1,15 @@
+--- low-level-as2piper-head-orin-deploy/legged_gym/envs/manip_loco/as2_head_orin_config.py
++++ low-level-as2piper-head-orin-r065/legged_gym/envs/manip_loco/as2_head_orin_config.py
+@@ -78,10 +78,10 @@
+             # Independent continuous spherical sampling, as in original VBC.
+             # VBC position angles. Height ceiling follows r_max / elevation_max.
+             # Ground/body-box rejection remains; no online IK validity or bank.
+-            pos_l = [.35, .80]
++            pos_l = [.35, .65]
+             pos_p = [-math.pi / 2.5, math.pi / 3.]
+             pos_y = [-1.2, 1.2]
+-            height_above_ground = [.02, .4563069024246581 + .80 * math.sin(math.pi / 3.)]
++            height_above_ground = [.02, .4563069024246581 + .65 * math.sin(math.pi / 3.)]
+             delta_orn_r = [-.08, .08]
+             delta_orn_p = [-.08, .08]
+             delta_orn_y = [-.08, .08]

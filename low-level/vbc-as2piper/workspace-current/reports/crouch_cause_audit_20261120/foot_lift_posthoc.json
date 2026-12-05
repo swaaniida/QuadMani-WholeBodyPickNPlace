@@ -1,0 +1,38 @@
+[
+  {
+    "model": "previous200N_32s",
+    "segment": "ground,8 replicas,flat",
+    "foot_clearance_mean_mm": {
+      "FL_foot": -0.03894719108939171,
+      "FR_foot": -0.039274271577596664,
+      "RL_foot": -0.011384213343262672,
+      "RR_foot": 29.814495086669922
+    },
+    "foot_clearance_p95_mm": {
+      "FL_foot": -0.025976076722145088,
+      "FR_foot": -0.027235597372055054,
+      "RL_foot": 0.00855810940265654,
+      "RR_foot": 45.8748884499073
+    },
+    "proposed_lift_penalty_lambda0p2_posthoc_mean": -0.1043502539396286,
+    "note": "Posthoc candidate only, not implemented or trained; flat sphere-bottom clearance, not rough-triangle approximation."
+  },
+  {
+    "model": "current70N_32s",
+    "segment": "ground,8 replicas,flat",
+    "foot_clearance_mean_mm": {
+      "FL_foot": 0.17926226556301117,
+      "FR_foot": -0.0626697689294815,
+      "RL_foot": -0.018613165244460106,
+      "RR_foot": 49.06007766723633
+    },
+    "foot_clearance_p95_mm": {
+      "FL_foot": -0.00895187258720398,
+      "FR_foot": -0.040572136640548706,
+      "RL_foot": -0.004794448614120483,
+      "RR_foot": 55.054328218102455
+    },
+    "proposed_lift_penalty_lambda0p2_posthoc_mean": -0.15929028391838074,
+    "note": "Posthoc candidate only, not implemented or trained; flat sphere-bottom clearance, not rough-triangle approximation."
+  }
+]

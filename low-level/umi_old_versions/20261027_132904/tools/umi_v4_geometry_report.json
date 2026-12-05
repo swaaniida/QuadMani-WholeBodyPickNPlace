@@ -1,0 +1,27 @@
+{
+  "source": "/data/team/users/suhwan/vbc-as2piper/low-level/resources/robots/as2piper/urdf/as2piper_umi_actuated.urdf",
+  "rail_stl": "/data/team/users/suhwan/vbc-as2piper/low-level/resources/robots/as2piper/meshes/piper/gripper_base.stl",
+  "finger_local_longitudinal_shift_m": -0.08699999999999998,
+  "oem_mesh_nearest_surface_stats": [
+    {
+      "finger": 1,
+      "closest_mm": 0.29393458126004574,
+      "p10_mm": 0.6338591082514151,
+      "fraction_within_2mm": 0.6363636363636364
+    },
+    {
+      "finger": 2,
+      "closest_mm": 0.30508848464571975,
+      "p10_mm": 0.5924212793346415,
+      "fraction_within_2mm": 0.6363636363636364
+    }
+  ],
+  "opened_gap_mm": 63.00000184664773,
+  "tip_symmetry_mm": 0.0,
+  "near_surface_contact_estimate": true,
+  "constraints": "assembly axes verified; rail nearest surface NOT a fastener/physical collision guarantee",
+  "open_targets_m": {
+    "piper_gripper_joint1": 0.05,
+    "piper_gripper_joint2": -0.05
+  }
+}

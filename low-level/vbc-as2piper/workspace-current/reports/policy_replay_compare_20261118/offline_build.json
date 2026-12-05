@@ -1,0 +1,11 @@
+{
+  "html": "reports/ee_ground_compare_20261114/viewer/comparison_20261118/downloads/as2piper_200N_vs_70N_3d_offline.html",
+  "html_bytes": 45926046,
+  "zip_bytes": 31442225,
+  "scenarios": [
+    "motion36_vy0",
+    "ground64"
+  ],
+  "unique_binary_assets": 6,
+  "network_dependencies": 0
+}

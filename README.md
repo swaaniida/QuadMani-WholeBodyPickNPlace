@@ -1,5 +1,26 @@
 # QuadMani-WholeBodyPickNPlace
 
+## 2026-12-05 작업 디렉터리 통합
+
+현재 서버의 프로젝트 디렉터리를 `low-level/<원래 디렉터리명>/`으로 정리했습니다.
+
+| 경로 | 내용 |
+|---|---|
+| [deep-wbc-as2piper](low-level/deep-wbc-as2piper/) | Deep Whole-Body Control AS2 포팅 코드·참고 upstream·모델 자산 |
+| [grasp-pose](low-level/grasp-pose/) | RealSense / Tracking SAM / GraspGenX 소스·문서·CAD |
+| [piper_umi_description](low-level/piper_umi_description/) | PiPER + UMI ROS 모델 패키지 |
+| [robot-sources](low-level/robot-sources/) | Unitree 및 AGX 원본 URDF·메시·출처 |
+| [umi_old_versions](low-level/umi_old_versions/) | 이전 UMI 모델 보존 |
+| [vbc-as2piper/workspace-current](low-level/vbc-as2piper/workspace-current/) | 2026-12-05 현재 VBC 작업본의 코드·설정·자산·선별 모델 |
+| [vbc-legacy](low-level/vbc-legacy/) | 읽기 전용 B1 + Z1 baseline 소스·자산·run별 마지막 모델 |
+
+기존 `low-level/vbc-as2piper/`의 2026-11-17 검증 스냅샷과 체크포인트는 그대로 보존했습니다. 최신 작업본과 당시 학습 자산을 섞지 않도록 현재 VBC는 `workspace-current/`에 있습니다. 학습·서비스를 실행하거나 원본 파일을 변경하지 않았습니다.
+
+[포함·제외 사유 및 재현 한계](low-level/_workspace-publication/README_KO.md) · [포함 파일 SHA256](low-level/_workspace-publication/included-files.json) · [제외 경로와 사유](low-level/_workspace-publication/excluded-paths.json)
+
+아래 VBC 실행·성능·스냅샷 설명은 기존 2026-11-17 아카이브 기준입니다.
+
+
 사족보행 로봇과 매니퓰레이터를 이용한 전신 Pick-and-Place 프로젝트입니다. Low-Level 이외의 구성도 함께 관리할 수 있도록 하위 디렉터리를 분리합니다.
 
 ## 구성

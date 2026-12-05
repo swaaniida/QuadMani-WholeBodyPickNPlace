@@ -1,0 +1,60 @@
+{
+  "created_utc": "2026-11-10T05:09:30.268079+00:00",
+  "robot": "loaded",
+  "robot_mass_source_xml": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/src/assets/robots/unitree_as2/xmls/as2_piper_head.xml",
+  "robot_mass_source_xml_sha256": "41aa57b9f2a9452645464a0410fada5f540feeb64085e546e64582ea604ec484",
+  "corrected_robot_mass_kg": 23.328064081000004,
+  "rationale": "Prior mass_kg used model.body_mass.sum(), which includes static generated terrain bodies for non-flat groups. mass_kg now means robot-only mass; scene_body_mass_sum_including_static_terrain_kg preserves the previous total. Trajectory data and physics are unchanged.",
+  "groups": [
+    {
+      "group": "flat",
+      "config": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat/config.json",
+      "backup": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat/config_before_metadata_fix.json",
+      "old_mass_kg": 23.328064081,
+      "new_robot_mass_kg": 23.328064081000004,
+      "scene_body_mass_sum_including_static_terrain_kg": 23.328064081,
+      "inferred_static_scene_body_mass_kg": -3.552713678800501e-15,
+      "payload_cleared": false
+    },
+    {
+      "group": "flat_limits",
+      "config": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat_limits/config.json",
+      "backup": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/flat_limits/config_before_metadata_fix.json",
+      "old_mass_kg": 23.328064081,
+      "new_robot_mass_kg": 23.328064081000004,
+      "scene_body_mass_sum_including_static_terrain_kg": 23.328064081,
+      "inferred_static_scene_body_mass_kg": -3.552713678800501e-15,
+      "payload_cleared": false
+    },
+    {
+      "group": "rough",
+      "config": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/rough/config.json",
+      "backup": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/rough/config_before_metadata_fix.json",
+      "old_mass_kg": 444023.328064081,
+      "new_robot_mass_kg": 23.328064081000004,
+      "scene_body_mass_sum_including_static_terrain_kg": 444023.328064081,
+      "inferred_static_scene_body_mass_kg": 444000.0,
+      "payload_cleared": false
+    },
+    {
+      "group": "slope",
+      "config": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/slope/config.json",
+      "backup": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/slope/config_before_metadata_fix.json",
+      "old_mass_kg": 1332023.328064081,
+      "new_robot_mass_kg": 23.328064081000004,
+      "scene_body_mass_sum_including_static_terrain_kg": 1332023.328064081,
+      "inferred_static_scene_body_mass_kg": 1332000.0,
+      "payload_cleared": false
+    },
+    {
+      "group": "stairs",
+      "config": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/stairs/config.json",
+      "backup": "/data/team/users/suhwan/vbc-as2piper/unitree_rl_mjlab/reports/stability_headpiper_orin64_model10000_20261110/stairs/config_before_metadata_fix.json",
+      "old_mass_kg": 459883.328064081,
+      "new_robot_mass_kg": 23.328064081000004,
+      "scene_body_mass_sum_including_static_terrain_kg": 459883.328064081,
+      "inferred_static_scene_body_mass_kg": 459860.0,
+      "payload_cleared": false
+    }
+  ]
+}

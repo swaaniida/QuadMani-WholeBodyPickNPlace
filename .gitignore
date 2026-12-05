@@ -1,0 +1,21 @@
+# Local runtime and private material must remain outside publication.
+**/.git/
+**/.venv*/
+**/venv/
+**/__pycache__/
+**/.cache/
+**/.pytest_cache/
+**/node_modules/
+**/.env
+**/.env.*
+**/auth.json
+**/credentials.json
+**/.netrc
+**/id_rsa*
+**/id_ed25519*
+**/*.pem
+**/*.key
+**/*.pyc
+**/*.log
+**/*.pid
+**/.DS_Store

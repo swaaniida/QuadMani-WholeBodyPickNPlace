@@ -1,0 +1,50 @@
+[
+  {
+    "terrain": "flat",
+    "condition": "stand",
+    "previous_cm": 1.5387630090117455,
+    "current_cm": 1.6449449583888054
+  },
+  {
+    "terrain": "flat",
+    "condition": "forward",
+    "previous_cm": 1.5248484909534454,
+    "current_cm": 1.6936931759119034
+  },
+  {
+    "terrain": "flat",
+    "condition": "turn",
+    "previous_cm": 1.5347225591540337,
+    "current_cm": 1.6610953956842422
+  },
+  {
+    "terrain": "flat",
+    "condition": "forward_turn",
+    "previous_cm": 1.5383698046207428,
+    "current_cm": 1.7513979226350784
+  },
+  {
+    "terrain": "rough",
+    "condition": "stand",
+    "previous_cm": 1.5470655634999275,
+    "current_cm": 1.6820153221488
+  },
+  {
+    "terrain": "rough",
+    "condition": "forward",
+    "previous_cm": 1.5578009188175201,
+    "current_cm": 2.2621819749474525
+  },
+  {
+    "terrain": "rough",
+    "condition": "turn",
+    "previous_cm": 1.5613064169883728,
+    "current_cm": 1.777689903974533
+  },
+  {
+    "terrain": "rough",
+    "condition": "forward_turn",
+    "previous_cm": 1.5716476365923882,
+    "current_cm": 2.1330293267965317
+  }
+]

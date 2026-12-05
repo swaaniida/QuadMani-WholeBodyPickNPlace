@@ -1,0 +1,66 @@
+[
+  {
+    "terrain": "flat",
+    "nq": 19,
+    "nv": 18,
+    "nu": 12,
+    "mass_kg": 23.328064081000004,
+    "actor_terms": [
+      "base_ang_vel",
+      "projected_gravity",
+      "command",
+      "phase",
+      "joint_pos",
+      "joint_vel",
+      "actions"
+    ]
+  },
+  {
+    "terrain": "rough",
+    "nq": 19,
+    "nv": 18,
+    "nu": 12,
+    "mass_kg": 201623.32806408106,
+    "actor_terms": [
+      "base_ang_vel",
+      "projected_gravity",
+      "command",
+      "phase",
+      "joint_pos",
+      "joint_vel",
+      "actions"
+    ]
+  },
+  {
+    "terrain": "slope",
+    "nq": 19,
+    "nv": 18,
+    "nu": 12,
+    "mass_kg": 231863.32806408106,
+    "actor_terms": [
+      "base_ang_vel",
+      "projected_gravity",
+      "command",
+      "phase",
+      "joint_pos",
+      "joint_vel",
+      "actions"
+    ]
+  },
+  {
+    "terrain": "stairs",
+    "nq": 19,
+    "nv": 18,
+    "nu": 12,
+    "mass_kg": 195859.32806408106,
+    "actor_terms": [
+      "base_ang_vel",
+      "projected_gravity",
+      "command",
+      "phase",
+      "joint_pos",
+      "joint_vel",
+      "actions"
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "source": "robot-sources/agx_arm_urdf",
+    "head": "680fa925cd00db7e2628563d2edc5540963045de",
+    "origin": "https://github.com/agilexrobotics/agx_arm_urdf.git",
+    "note": "Snapshot includes local working files, not just HEAD; per-file hashes are authoritative."
+  },
+  {
+    "source": "robot-sources/unitree_ros",
+    "head": "15ebe53f4cd77e7d745ae83b9d7ff90e685e8998",
+    "origin": "https://github.com/unitreerobotics/unitree_ros.git",
+    "note": "Snapshot includes local working files, not just HEAD; per-file hashes are authoritative."
+  },
+  {
+    "source": "deep-wbc-as2piper/upstream/Deep-Whole-Body-Control",
+    "head": "8159e4ed8695b2d3f62a40d2ab8d88205ac5021a",
+    "origin": "https://github.com/MarkFzp/Deep-Whole-Body-Control.git",
+    "note": "Snapshot includes local working files, not just HEAD; per-file hashes are authoritative."
+  },
+  {
+    "source": "vbc-as2piper/unitree_rl_mjlab",
+    "head": "1425b15f73bd4095f0df53709d7c389c3eb9e790",
+    "origin": "https://github.com/unitreerobotics/unitree_rl_mjlab.git",
+    "note": "Snapshot includes local working files, not just HEAD; per-file hashes are authoritative."
+  },
+  {
+    "source": "vbc-legacy",
+    "head": "869104c31953718f30ad20675e5291fcb5c5ea23",
+    "origin": "https://github.com/Ericonaldo/visual_wholebody.git",
+    "note": "Snapshot includes local working files, not just HEAD; per-file hashes are authoritative."
+  }
+]

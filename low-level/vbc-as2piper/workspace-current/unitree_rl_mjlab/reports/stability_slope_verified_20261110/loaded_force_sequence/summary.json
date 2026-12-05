@@ -1,0 +1,24 @@
+[
+  {
+    "case": "slope_randomized_force_sequence",
+    "trials": 8,
+    "survived": 8,
+    "friction": 0.6,
+    "cmd_vx": 0.3,
+    "cmd_vy": 0.0,
+    "cmd_yaw": 0.0,
+    "valid_duration_s": 14.02,
+    "velocity_xy_rmse_mps": 0.264820484444499,
+    "yaw_rate_rmse_radps": 0.0762495119124651,
+    "roll_rms_deg": 3.593104213476181,
+    "pitch_rms_deg": 9.277851819992065,
+    "tilt_max_deg": 15.360920429229736,
+    "base_height_min_m": -0.6691620647907257,
+    "base_height_std_m": 0.3316388763487339,
+    "contact_slip_mean_mps": 0.0773973511531949,
+    "foot_force_peak_N": 341.6830368041992,
+    "torque_saturation_fraction": 0.0,
+    "com_xy_excursion_m": 0.017321938648819923,
+    "push_recovery_s": null
+  }
+]
