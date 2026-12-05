@@ -5,10 +5,10 @@
   "archived_vbc_checkpoint_payloads_verified": 487,
   "archived_vbc_tree": "038cd52e5d5fbc449259d588a22240b000bc24b9",
   "model_inference_or_hardware_tests": false,
-  "staged_paths": 9435,
+  "staged_paths": 114,
   "indexed_missing_source_files": [],
   "unexpected_archived_vbc_changes": [],
-  "new_snapshot_lfs_files": 3270,
+  "new_snapshot_lfs_files": 3384,
   "new_snapshot_lfs_oid_mismatches": [],
   "index_secret_signature_objects": [],
   "non_lfs_objects_at_least_50MiB": [],
@@ -21,5 +21,8 @@
   "grasp_staged_publish_audit": {
     "files": 4,
     "errors": []
-  }
+  },
+  "local_unique_lfs_payloads_verified": 1497,
+  "missing_local_lfs_payloads": [],
+  "empty_files_retained_as_git_blobs": 4
 }
