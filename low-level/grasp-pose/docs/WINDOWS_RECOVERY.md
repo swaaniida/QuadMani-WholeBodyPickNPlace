@@ -12,7 +12,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-백업 시 확인한 Python은 3.11.9다. 같은 Windows 환경의 패키지 버전을 재현할 때는 별도 백업의 `requirements-windows-freeze.txt`를 사용한다. `.venv`는 새 경로에서 생성한다. SSH 접속에는 서버 접근 권한과 해당 장치에서 설정한 SSH 키가 필요하다. 모델 가중치와 서비스 설치는 [DEPENDENCIES.json](DEPENDENCIES.json) 및 [REPRODUCE.md](REPRODUCE.md)를 참조한다.
+백업 시 확인한 Python은 3.11.9다. 같은 Windows 환경의 패키지 버전을 재현할 때는 당시 설치된 버전은 [Windows 패키지 목록](../graspgenx-realsense/configs/client-windows-freeze.txt)을 참조한다. 새 환경에는 먼저 위의 requirements를 설치한다. `.venv`는 새 경로에서 생성한다. SSH 접속에는 서버 접근 권한과 해당 장치에서 설정한 SSH 키가 필요하다. 모델 가중치와 서비스 설치는 [DEPENDENCIES.json](DEPENDENCIES.json) 및 [REPRODUCE.md](REPRODUCE.md)를 참조한다.
 
 ## 원본 파일 복원
 
