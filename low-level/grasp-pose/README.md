@@ -5,6 +5,7 @@ Intel RealSense D435i의 RGB-D를 서버로 전송하고, SAM 초기 분할 + AO
 ## 먼저 읽을 문서
 
 - [처음부터 설치·실행](docs/REPRODUCE.md)
+- [Windows 배포본과 원본 실험 기록 복원](docs/WINDOWS_RECOVERY.md)
 - [현재 알고리즘·좌표계·제약](docs/CURRENT_STATE.md)
 - [시행착오·측정 결과·배운 점](docs/LESSONS.md)
 - [필수 파일과 제외 대상](docs/FILE_MAP.md)
