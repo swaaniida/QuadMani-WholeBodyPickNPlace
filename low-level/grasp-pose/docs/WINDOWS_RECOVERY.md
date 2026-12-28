@@ -1,6 +1,6 @@
 # Windows 클라이언트 백업과 복원
 
-공개 Git에는 실행 코드, 요구사항, 서버 설치 스크립트, 모델 출처와 고정 revision, 장착 형상, 선별한 검증 문서를 보관한다. 원본 RGB-D, 장치별 캘리브레이션, 이전 Windows 배포 ZIP과 실험 결과는 별도 파일 백업으로 복원한다. 이 문서는 복구 순서를 다루며, 실제 서버 설치와 모델 준비는 [REPRODUCE.md](REPRODUCE.md)를 따른다.
+공개 Git에는 실행 코드, 요구사항, 서버 설치 스크립트, 모델 출처와 고정 revision, 장착 형상, 선별한 검증 문서를 보관한다. 이전 Windows 배포본의 원본 RGB-D, 실험 결과와 ZIP은 [공개 Git LFS 백업](../recovery/windows-20261228/README.md)에서 복원한다. 이 문서는 복구 순서를 다루며, 실제 서버 설치와 모델 준비는 [REPRODUCE.md](REPRODUCE.md)를 따른다.
 
 ## 클라이언트 재설치
 

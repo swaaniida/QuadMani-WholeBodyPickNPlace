@@ -48,3 +48,15 @@
 **/camera_tcp_transform*.json
 **/*device_calibrated*.urdf
 /graspgenx-realsense/assets/**/*.pdf
+
+# Allow only the explicitly published, dated snapshot.
+!/recovery/
+/recovery/*
+!/recovery/windows-20261228/
+/recovery/windows-20261228/*
+!/recovery/windows-20261228/.gitattributes
+!/recovery/windows-20261228/README.md
+!/recovery/windows-20261228/restore.py
+!/recovery/windows-20261228/archives.json
+!/recovery/windows-20261228/windows-snapshot-sha256.json
+!/recovery/windows-20261228/windows-snapshot-0[1-8].zip

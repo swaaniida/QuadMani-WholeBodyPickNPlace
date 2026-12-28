@@ -1,0 +1,34 @@
+{
+  "windows-snapshot-01.zip": {
+    "sha256": "244a8fa845fc17fed00b8caee4e838f4496a29ad5ca2b0be1e2e57b92657fd19",
+    "bytes": 377812719
+  },
+  "windows-snapshot-02.zip": {
+    "sha256": "4dde40e0964e51905b5271d9c99d1a20739eeace172e9f8f71a28cafe00e74e9",
+    "bytes": 377884068
+  },
+  "windows-snapshot-03.zip": {
+    "sha256": "d90ed95422822d03e8528b9b1060df6d15346d721c8820b3c7b7eed188c079a5",
+    "bytes": 377817348
+  },
+  "windows-snapshot-04.zip": {
+    "sha256": "ebfca72ab42dd925813e4a8014976eee28c4af2faa8133c8884e26ebe6f220d2",
+    "bytes": 377795307
+  },
+  "windows-snapshot-05.zip": {
+    "sha256": "dc9a8f2a22fbfa0a36744fd9f2f46cb96f5958331004ef5fcf1e8d4e2c2fe1c3",
+    "bytes": 377788176
+  },
+  "windows-snapshot-06.zip": {
+    "sha256": "640265443a6734790a93e758e57e5e7e2f0d0c51b1ea1413d573732c5eedcf64",
+    "bytes": 377992445
+  },
+  "windows-snapshot-07.zip": {
+    "sha256": "d8557e74c0eb6ee97df4e3d455cb4d0c4455a7e6c5086180b6f8fd2a4fafd92a",
+    "bytes": 377995439
+  },
+  "windows-snapshot-08.zip": {
+    "sha256": "bf13c014e49779bb65203b30395a9dc7a05c131d0e59630cbfa44c6905756603",
+    "bytes": 152065100
+  }
+}
