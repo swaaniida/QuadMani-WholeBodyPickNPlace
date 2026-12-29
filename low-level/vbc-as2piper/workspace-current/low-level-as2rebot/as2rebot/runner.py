@@ -1,0 +1,57 @@
+"""VBC runner plus full-state checkpoints and a JSONL metric log. PPO updates are inherited unchanged."""
+import json, os, random
+from pathlib import Path
+import numpy as np
+import torch
+import wandb
+from legged_gym.envs.manip_loco.as2_rebot_config import HW
+from rsl_rl.runners.on_policy_runner import OnPolicyRunner
+
+
+class Runner(OnPolicyRunner):
+    def log(self, locs, *args, **kwargs):
+        values = self.env.meter.summary()
+        if values:
+            floor = self.env.floor_goal
+            values['Goal/floor_draw_share'] = float(floor.float().mean())
+            # About 1 when every foot contact is reported; earlier PiPER runs on rough ground recorded 0.47.
+            values['Force/support_ratio'] = sum(values['Force/%s_mean_N' % leg] for leg in ('FL', 'FR', 'RL', 'RR')) / (HW['mass_kg'] * 9.81)
+            wandb.log(values, step=locs['it'], commit=False)
+            row = {'iteration': locs['it'], **values,
+                   'Train/mean_reward': float(np.mean(locs['rewbuffer'])) if locs['rewbuffer'] else None,
+                   'Train/mean_episode_length': float(np.mean(locs['lenbuffer'])) if locs['lenbuffer'] else None,
+                   'Perf/seconds': locs['collection_time'] + locs['learn_time'],
+                   'Perf/gpu_reserved_GB': torch.cuda.max_memory_reserved() / 1e9 if torch.cuda.is_available() else 0.}
+            with (Path(self.log_dir) / 'metrics.jsonl').open('a') as f: f.write(json.dumps(row) + '\n')
+        self.env.meter.clear()
+        return super().log(locs, *args, **kwargs)
+
+    def save(self, path, it, infos=None):
+        alg, env = self.alg, self.env
+        state = dict(model_state_dict=alg.actor_critic.state_dict(), optimizer_state_dict=alg.optimizer.state_dict(),
+                     history_optimizer_state_dict=alg.hist_encoder_optimizer.state_dict(), iter=it, algorithm_counter=alg.counter,
+                     global_steps=env.global_steps, common_step_counter=env.common_step_counter, tot_timesteps=self.tot_timesteps,
+                     tot_time=self.tot_time, python_rng=random.getstate(), numpy_rng=np.random.get_state(), torch_rng=torch.get_rng_state(),
+                     cuda_rng=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [], infos=infos)
+        # Write then rename, so a power loss cannot leave a truncated latest checkpoint.
+        torch.save(state, path + '.tmp'); os.replace(path + '.tmp', path)
+
+    def load(self, path, load_optimizer=True):
+        d = torch.load(path, map_location=self.device)
+        self.alg.actor_critic.load_state_dict(d['model_state_dict'], strict=True)
+        if 'algorithm_counter' not in d:            # model-only warm start from an earlier VBC-format checkpoint
+            self.alg.counter = self.current_learning_iteration = d['iter']; self.env.global_steps = d['iter'] * self.num_steps_per_env
+            return d.get('infos')
+        self.alg.optimizer.load_state_dict(d['optimizer_state_dict'])
+        self.alg.hist_encoder_optimizer.load_state_dict(d['history_optimizer_state_dict'])
+        self.alg.counter = self.current_learning_iteration = d['algorithm_counter']
+        self.env.global_steps = d['global_steps']; self.env.common_step_counter = d['common_step_counter']
+        self.tot_timesteps, self.tot_time = d['tot_timesteps'], d['tot_time']
+        metrics = Path(self.log_dir or '.') / 'metrics.jsonl'
+        if metrics.is_file():                       # drop rows newer than the checkpoint; they are trained again
+            rows = [x for x in metrics.read_text().splitlines() if json.loads(x)['iteration'] < d['algorithm_counter']]
+            metrics.write_text(''.join(x + '\n' for x in rows))
+        random.setstate(d['python_rng']); np.random.set_state(d['numpy_rng']); torch.set_rng_state(d['torch_rng'].cpu())
+        if torch.cuda.is_available() and len(d['cuda_rng']) == torch.cuda.device_count():
+            torch.cuda.set_rng_state_all([x.cpu() for x in d['cuda_rng']])
+        return d.get('infos')

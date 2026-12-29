@@ -1,0 +1,15 @@
+_pydelatin.cpython-38-x86_64-linux-gnu.so,sha256=2VoCVVXEaO5S0iFWTj9hIdVaYfgvmGnwHmacyyDurwc,528272
+pydelatin-0.2.8.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4
+pydelatin-0.2.8.dist-info/LICENSE,sha256=nibXnqSIeJlpfnQR5MVbs8vUPl-FZQQeoZjiEko4vnY,1068
+pydelatin-0.2.8.dist-info/METADATA,sha256=mDczO7Vz0O4Y9ubiljJKX9c_Jj_-S4xmVyiF2i6a1Lc,8868
+pydelatin-0.2.8.dist-info/RECORD,,
+pydelatin-0.2.8.dist-info/REQUESTED,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0
+pydelatin-0.2.8.dist-info/WHEEL,sha256=1AZaS6k3HYedtGpKDye1W4l5_eVg2r09mFXaP3pqfag,147
+pydelatin-0.2.8.dist-info/top_level.txt,sha256=IqYA-uufehdU9pHdj2P87jTGDW8dsH1x3WEVnpTbAYw,21
+pydelatin/__init__.py,sha256=w6TjUUxbIWJt37i6kebbz0uAXkpEYeHhEWicC7rOiGg,178
+pydelatin/__pycache__/__init__.cpython-38.pyc,,
+pydelatin/__pycache__/delatin.cpython-38.pyc,,
+pydelatin/__pycache__/util.cpython-38.pyc,,
+pydelatin/delatin.py,sha256=qzQ6ttOQu7276bP7Tpsz-POCyl3yiEn9nEdSnzGU010,2703
+pydelatin/py.typed,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0
+pydelatin/util.py,sha256=2_MLA5yfOBM1CbN9195kIpK3WQlh79cMjys0PRuwNls,2643

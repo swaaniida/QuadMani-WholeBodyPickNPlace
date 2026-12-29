@@ -1,0 +1,4 @@
+# About 16 MB in total: stored as ordinary Git files so the training PC needs no Git LFS.
+*.STL -filter -diff -merge
+*.stl -filter -diff -merge
+*.pt -filter -diff -merge

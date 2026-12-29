@@ -1,0 +1,20 @@
+--- a/legged_gym/envs/manip_loco/manip_loco.py
++++ b/legged_gym/envs/manip_loco/manip_loco.py
+@@ -532,7 +532,7 @@
+         self.body_names = self.gym.get_asset_rigid_body_names(robot_asset)
+         self.body_names_to_idx = self.gym.get_asset_rigid_body_dict(robot_asset)
+         self.dof_names = self.gym.get_asset_dof_names(robot_asset)
+-        expected = [leg + '_' + name + '_joint' for leg in ('FL', 'FR', 'RL', 'RR') for name in ('hip', 'thigh', 'calf')] + ['piper_joint' + str(i) for i in range(1, 7)] + ['piper_gripper_joint1', 'piper_gripper_joint2']
++        expected = [leg + '_' + name + '_joint' for leg in ('FL', 'FR', 'RL', 'RR') for name in ('hip', 'thigh', 'calf')] + list(getattr(self.cfg.asset, 'arm_dof_names', ['piper_joint' + str(i) for i in range(1, 7)] + ['piper_gripper_joint1', 'piper_gripper_joint2']))
+         if self.dof_names != expected:
+             raise RuntimeError('Unexpected AS2 DOF order: ' + str(self.dof_names))
+         self.base_body_index = self.body_names_to_idx['base_link']
+@@ -827,7 +827,7 @@
+         self.ee_pos = self.rigid_body_state[:, self.gripper_idx, :3]
+         self.ee_orn = self.rigid_body_state[:, self.gripper_idx, 3:7]
+         self.ee_vel = self.rigid_body_state[:, self.gripper_idx, 7:]
+-        self.ee_j_eef = self.jacobian_whole[:, self.gripper_idx, :6, -(6 + self.cfg.env.num_gripper_joints):-self.cfg.env.num_gripper_joints]
++        self.ee_j_eef = self.jacobian_whole[:, self.gripper_idx - int(self.cfg.asset.fix_base_link), :6, -(6 + self.cfg.env.num_gripper_joints):-self.cfg.env.num_gripper_joints]
+ 
+         # box info & target_ee info
+         self.box_pos = self.box_root_state[:, 0:3]

@@ -1,0 +1,67 @@
+"""Experiment presets. Each comparison run (A1-A4) changes exactly one setting of B0."""
+import json
+from legged_gym.envs.manip_loco.as2_rebot_config import AS2RebotCfg, AS2RebotCfgPPO
+from legged_gym.utils.helpers import class_to_dict
+
+DEFAULTS = dict(force=150., velocity='max', stand_feet=0., crouch=0, floor=0., terrain='flat', payload=.1, orientation=.08, iterations=5000, num_envs=6144)
+PRESETS = {
+    'B0': dict(),                                    # reference
+    'A1': dict(force=40.),                           # VBC contact-force threshold
+    'A2': dict(velocity='sym'),                      # overspeed costs as much as underspeed
+    'A3': dict(stand_feet=-.5),                      # lifted-foot cost while standing
+    'A4': dict(crouch=1),                            # free crouch allowance for floor goals only
+    'C': dict(velocity='sym', crouch=1),             # A2 + A4, the main candidate after the CPU pilots
+    'R': dict(velocity='sym', crouch=1, floor=.3, terrain='mixed', iterations=20000),
+}
+
+def options(preset, overrides=None):
+    result = {**DEFAULTS, **PRESETS[preset]}
+    result.update({k: v for k, v in (overrides or {}).items() if v is not None})
+    return result
+
+def configs(opt, seed=1):
+    # Fresh subclasses, so building one config never changes another.
+    class Env(AS2RebotCfg):
+        class env(AS2RebotCfg.env): pass
+        class goal_ee(AS2RebotCfg.goal_ee):
+            class ranges(AS2RebotCfg.goal_ee.ranges): pass
+        class domain_rand(AS2RebotCfg.domain_rand): pass
+        class terrain(AS2RebotCfg.terrain): pass
+        class rewards(AS2RebotCfg.rewards):
+            class scales(AS2RebotCfg.rewards.scales): pass
+    class Train(AS2RebotCfgPPO):
+        class runner(AS2RebotCfgPPO.runner): pass
+    env, train = Env(), Train()
+    env.seed = train.seed = seed
+    env.env.num_envs = int(opt['num_envs']); train.runner.max_iterations = int(opt['iterations'])
+    env.rewards.max_contact_force = float(opt['force'])
+    if opt['velocity'] == 'sym':
+        env.rewards.scales.tracking_lin_vel_sym = env.rewards.scales.tracking_lin_vel_max
+        env.rewards.scales.tracking_lin_vel_max = 0.
+    elif opt['velocity'] != 'max': raise ValueError(opt['velocity'])
+    env.rewards.scales.stand_feet_height = float(opt['stand_feet'])
+    if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = 3., .04
+    env.goal_ee.floor_fraction = float(opt['floor'])
+    env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
+    for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])
+    if opt['terrain'] == 'mixed':        # 40% flat tiles, bumps up to 6 cm (VBC 10 cm scaled by standing height)
+        env.terrain.mesh_type = 'trimesh'; env.terrain.height = [0., .06]; env.terrain.flat_fraction = .4
+    elif opt['terrain'] == 'vbc':        # original VBC roughness, 0-10 cm
+        env.terrain.mesh_type = 'trimesh'; env.terrain.height = [0., .1]
+    elif opt['terrain'] != 'flat': raise ValueError(opt['terrain'])
+    return env, train
+
+def serial(value): return value.tolist() if hasattr(value, 'tolist') else str(value)
+def canonical(value): return json.dumps(value, sort_keys=True, default=serial)
+
+def difference(a, b, path=''):
+    """Flat list of settings that differ between two config dictionaries."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        out = []
+        for key in sorted(set(a) | set(b), key=str): out += difference(a.get(key), b.get(key), path + '/' + str(key))
+        return out
+    return [] if canonical(a) == canonical(b) else [(path, a, b)]
+
+def preset_differences(preset):
+    left, right = configs(options('B0')), configs(options(preset))
+    return sum((difference(json.loads(canonical(class_to_dict(x))), json.loads(canonical(class_to_dict(y)))) for x, y in zip(left, right)), [])
