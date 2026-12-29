@@ -16,5 +16,9 @@ env.root_states[:, 2] = h + .35; assert torch.allclose(r._reward_base_height()[0
 env.rigid_body_state[:, env.feet_indices, 2] = r_ground = (env._reward_foot_ground_heights() + env.cfg.rewards.foot_radius)
 env.rigid_body_state[:, env.feet_indices[3], 2] += .05
 assert torch.allclose(r._reward_stand_feet_height()[0], torch.full((16,), .05), atol=1e-4)
-env.commands[:, 0] = .5; assert (r._reward_stand_feet_height()[0] == 0).all()
+assert torch.allclose(r._reward_stand_feet_lift()[0], torch.ones(16), atol=1e-4)          # one foot fully lifted counts 1
+env.rigid_body_state[:, env.feet_indices[3], 2] -= .035; assert torch.allclose(r._reward_stand_feet_lift()[0], torch.full((16,), .5), atol=1e-3)
+env.rigid_body_state[:, env.feet_indices[3], 2] -= .011; assert (r._reward_stand_feet_lift()[0] == 0).all()
+env.rigid_body_state[:, env.feet_indices[3], 2] += .046
+env.commands[:, 0] = .5; assert (r._reward_stand_feet_height()[0] == 0).all() and (r._reward_stand_feet_lift()[0] == 0).all()
 print('OUT reward options OK')

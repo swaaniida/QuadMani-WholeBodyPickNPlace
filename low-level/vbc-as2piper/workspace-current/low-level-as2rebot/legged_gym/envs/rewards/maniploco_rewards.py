@@ -335,6 +335,13 @@ class ManipLoco_rewards:
         rew = torch.norm(clearance, dim=-1) * (~self.env._get_walking_cmd_mask())
         return rew, rew
 
+    def _reward_stand_feet_lift(self):
+        # Lifted feet while standing still: each foot counts 0 up to 5 mm clearance and 1 from 25 mm.
+        height = self.env.rigid_body_state[:, self.env.feet_indices, 2] - self.env._reward_foot_ground_heights()
+        clearance = height - self.env.cfg.rewards.foot_radius
+        rew = torch.clamp((clearance - .005) / .02, 0., 1.).sum(dim=1) * (~self.env._get_walking_cmd_mask())
+        return rew, rew
+
     def _reward_penalty_lin_vel_y(self):
         rew = torch.abs(self.env.base_lin_vel[:, 1])
         rot_indices = torch.abs(self.env.commands[:, 2]) > self.env.cfg.commands.ang_vel_yaw_clip

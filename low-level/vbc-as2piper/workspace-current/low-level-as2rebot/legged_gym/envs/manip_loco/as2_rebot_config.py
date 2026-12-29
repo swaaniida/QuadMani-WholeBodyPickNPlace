@@ -112,6 +112,7 @@ class AS2RebotCfg(B1Z1RoughCfg):
             foot_contacts_z = 0.                # legacy term, needs foot force sensors
             tracking_lin_vel_sym = 0.
             stand_feet_height = 0.
+            stand_feet_lift = 0.                # option L [per lifted foot]
 
 
 class AS2RebotCfgPPO(B1Z1RoughCfgPPO):

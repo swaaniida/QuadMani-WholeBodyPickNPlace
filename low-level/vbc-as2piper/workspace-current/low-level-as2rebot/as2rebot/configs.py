@@ -3,7 +3,7 @@ import json
 from legged_gym.envs.manip_loco.as2_rebot_config import AS2RebotCfg, AS2RebotCfgPPO
 from legged_gym.utils.helpers import class_to_dict
 
-DEFAULTS = dict(force=150., velocity='max', stand_feet=0., crouch=0, floor=0., terrain='flat', payload=.1, orientation=.08, iterations=5000, num_envs=6144)
+DEFAULTS = dict(force=150., velocity='max', stand_feet=0., lift=0., crouch=0, floor=0., terrain='flat', payload=.1, orientation=.08, iterations=5000, num_envs=6144)
 PRESETS = {
     'B0': dict(),                                    # reference
     'A1': dict(force=40.),                           # VBC contact-force threshold
@@ -11,6 +11,8 @@ PRESETS = {
     'A3': dict(stand_feet=-.5),                      # lifted-foot cost while standing
     'A4': dict(crouch=1),                            # free crouch allowance for floor goals only
     'C': dict(velocity='sym', crouch=1),             # A2 + A4, the main candidate after the CPU pilots
+    'L': dict(velocity='sym', crouch=1, lift=-.3),   # C + cost for each foot lifted while standing
+    'D': dict(velocity='sym', crouch=2, lift=-.3),   # L + larger crouch allowance (5 rad, 8 cm)
     'R': dict(velocity='sym', crouch=1, floor=.3, terrain='mixed', iterations=20000),
 }
 
@@ -40,7 +42,8 @@ def configs(opt, seed=1):
         env.rewards.scales.tracking_lin_vel_max = 0.
     elif opt['velocity'] != 'max': raise ValueError(opt['velocity'])
     env.rewards.scales.stand_feet_height = float(opt['stand_feet'])
-    if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = 3., .04
+    env.rewards.scales.stand_feet_lift = float(opt['lift'])
+    if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
     env.goal_ee.floor_fraction = float(opt['floor'])
     env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])

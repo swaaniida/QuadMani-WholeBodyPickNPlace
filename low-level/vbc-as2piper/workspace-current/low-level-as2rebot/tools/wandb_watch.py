@@ -1,10 +1,12 @@
 """Read the comparison runs from W&B (read-only) and print 20-iteration averages and warnings.
+Runs named mideval_* hold the noise-free evaluations made by tools/mid_eval.sh; they are printed as one table at the end.
 Usage: PYTHONPATH=<folder with wandb> python3 tools/wandb_watch.py [--at 45000,45100] [--rewards]"""
 import argparse, math, time, numpy as np, wandb
 p = argparse.ArgumentParser(); p.add_argument('--project', default='quadruped_capstone/as2rebot-low'); p.add_argument('--at'); p.add_argument('--rewards', action='store_true'); a = p.parse_args()
 KEYS = [('support', 'Force/support_ratio'), ('ep_len', 'Train/mean_episode_length'), ('fail/1k', 'Reset/failures_per_1000_env_steps'), ('vx_rmse', 'Tracking/vx_rmse_m_s'), ('vx_mean', 'Tracking/vx_mean_m_s'),
         ('yaw_rmse', 'Tracking/yaw_rmse_rad_s'), ('EE_mm', 'EE/position_mean_m'), ('EE95_mm', 'EE/position_p95_m'), ('leg', 'RewardTotal/leg_before_div100'), ('arm', 'RewardTotal/arm_before_div100')]
-for run in sorted(wandb.Api(timeout=60).runs(a.project), key=lambda r: r.created_at):
+RUNS = sorted(wandb.Api(timeout=60).runs(a.project), key=lambda r: r.created_at)
+for run in [r for r in RUNS if not r.name.startswith('mideval_')]:
     rows = list(run.scan_history(page_size=2000)); x = np.array([r.get('iteration', r['_step']) for r in rows], float)
     if len(x) < 2: print(run.name, run.state, 'no data yet'); continue
     get = lambda k: np.array([np.nan if r.get(k) is None else float(r[k]) for r in rows])
@@ -35,3 +37,14 @@ for run in sorted(wandb.Api(timeout=60).runs(a.project), key=lambda r: r.created
         items = [(k, mean(get(k), early), mean(get(k), late)) for k in sorted(rows[-1]) if k.startswith('RewardWeighted/')]
         for k, u, v in sorted(items, key=lambda t: -abs(t[2] - t[1])): 
             if max(abs(u), abs(v)) > 1e-3: print('   %-36s %8.4f -> %8.4f' % (k[15:], u, v))
+MID = [('fwd0.4', 'forward_0.4/air/vx'), ('back0.4', 'backward_0.4/air/vx'), ('turn0.6', 'turn_0.6/air/yaw'), ('EEair', 'forward_0.4/air/ee_mm'), ('EEfloor', 'forward_0.4/floor/ee_mm'), ('EEstand', 'stand/floor/ee_mm'),
+       ('pitch', 'forward_0.4/floor/pitch_deg'), ('h_floor', 'forward_0.4/floor/height_m'), ('stFL', 'stand/air/contact_FL'), ('stRR', 'stand/air/contact_RR'), ('flFL', 'stand/floor/contact_FL'), ('flRR', 'stand/floor/contact_RR')]
+mid = [r for r in RUNS if r.name.startswith('mideval_')]
+if mid:
+    print('\n== noise-free evaluation of saved checkpoints (speed for 0.4 m/s and 0.6 rad/s commands, EE error mm, standing foot contact %; fall = worst case %)')
+    print('%-24s %6s %5s' % ('run', 'iter', 'fall') + ''.join('%8s' % s for s, k in MID if k))
+    for run in mid:
+        for r in sorted(run.scan_history(), key=lambda r: r.get('iteration', 0)):
+            if r.get('iteration') is None: continue
+            fall = max([v for k, v in r.items() if k.endswith('/fall_pct') and v is not None] or [float('nan')])
+            print('%-24s %6d %5.0f' % (run.name[8:], r['iteration'], fall) + ''.join('%8.3g' % (float('nan') if r.get(k) is None else r[k]) for s, k in MID if k))
