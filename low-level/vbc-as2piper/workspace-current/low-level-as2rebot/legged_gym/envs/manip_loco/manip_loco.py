@@ -144,6 +144,8 @@ class ManipLoco(LeggedRobot):
         self.projected_gravity[:] = quat_rotate_inverse(self.base_quat, self.gravity_vec)
 
         contact = torch.norm(self.contact_forces[:, self.feet_indices], dim=-1) > 2.
+        if self.cfg.terrain.mesh_type != 'plane':   # rough ground: net contact force can be missing, the foot sensor still reacts
+            contact |= torch.norm(self.force_sensor_tensor[..., :3], dim=-1) > 1.
         self.contact_filt = torch.logical_or(contact, self.last_contacts) 
         self.last_contacts = contact
 
@@ -319,6 +321,8 @@ class ManipLoco(LeggedRobot):
         self.terrain = Terrain(self.cfg.terrain, )
         if self.cfg.terrain.mesh_type == "plane":
             self._create_ground_plane()
+        elif self.cfg.terrain.mesh_type == "heightfield":
+            self._create_heightfield()
         else:
             self._create_trimesh()
         # self._create_ground_plane()
@@ -470,6 +474,18 @@ class ManipLoco(LeggedRobot):
         print("Added ground plane with friction: {}, restitution: {}".format(plane_params.static_friction, plane_params.restitution))
         return
     
+    def _create_heightfield(self):
+        """Same height map as _create_trimesh. On the GPU, net contact force on triangle meshes is often missing."""
+        t, c, h = self.terrain, self.cfg.terrain, gymapi.HeightFieldParams()
+        h.column_scale = h.row_scale = c.horizontal_scale; h.vertical_scale = c.vertical_scale
+        h.nbRows = t.tot_cols; h.nbColumns = t.tot_rows
+        h.transform.p = gymapi.Vec3(-c.border_size, -c.border_size, 0.)
+        h.static_friction = c.static_friction; h.dynamic_friction = c.dynamic_friction; h.restitution = c.restitution
+        # Isaac Gym reads the samples column by column; without the transpose the ground does not match height_samples.
+        self.gym.add_heightfield(self.sim, np.ascontiguousarray(t.heightsamples.T), h)
+        self.height_samples = torch.tensor(t.heightsamples).view(t.tot_rows, t.tot_cols).to(self.device)
+        print('Terrain added as heightfield', t.heightsamples.shape)
+
     def _create_trimesh(self):
         """ Adds a triangle mesh terrain to the simulation, sets parameters based on the cfg.
             Very slow when horizontal_scale is small

@@ -4,4 +4,4 @@
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 t=$(mktemp ./.run_tool.XXXX); trap 'rm -f "$t"' EXIT
 sed 's/-m as2rebot.run "\$@"/-m tools.foot_sensor_check "$@"/' run.sh > "$t"
-for mesh in ${MESHES:-flat trimesh heightfield}; do bash "$t" --device "${1:-cuda:0}" --num-envs "${NUM_ENVS:-512}" --mesh $mesh 2>&1 | grep -aE 'RESULT|Error' ; done
+for mesh in ${MESHES:-flat trimesh heightfield}; do bash "$t" --device "${1:-cuda:0}" --num-envs "${NUM_ENVS:-512}" --mesh $mesh ${EXTRA:-} 2>&1 | grep -aE 'RESULT|Error' ; done

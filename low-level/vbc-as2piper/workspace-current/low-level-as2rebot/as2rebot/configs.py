@@ -44,8 +44,8 @@ def configs(opt, seed=1):
     env.goal_ee.floor_fraction = float(opt['floor'])
     env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])
-    if opt['terrain'] == 'mixed':        # 40% flat tiles, bumps up to 6 cm (VBC 10 cm scaled by standing height)
-        env.terrain.mesh_type = 'trimesh'; env.terrain.height = [0., .06]; env.terrain.flat_fraction = .4
+    if opt['terrain'] in ('mixed', 'mixed_trimesh'):        # 40% flat tiles, bumps up to 6 cm (VBC 10 cm scaled by standing height)
+        env.terrain.mesh_type = 'heightfield' if opt['terrain'] == 'mixed' else 'trimesh'; env.terrain.height = [0., .06]; env.terrain.flat_fraction = .4
     elif opt['terrain'] == 'vbc':        # original VBC roughness, 0-10 cm
         env.terrain.mesh_type = 'trimesh'; env.terrain.height = [0., .1]
     elif opt['terrain'] != 'flat': raise ValueError(opt['terrain'])
