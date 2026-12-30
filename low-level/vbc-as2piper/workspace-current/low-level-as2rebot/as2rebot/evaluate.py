@@ -89,7 +89,8 @@ def evaluate(args):
     pushes = []; push = env._push_robots; env._push_robots = lambda: (pushes.append(1), push())
     for path in models:
         pushes.clear()
-        d = torch.load(str(path), map_location=dev); model = build_model(train, dev); model.load_state_dict(d['model_state_dict'], strict=True); model.eval()
+        d = torch.load(str(path), map_location=dev); extra = d['model_state_dict'].get('critic.state_weight')      # the critic's own inputs, not used here
+        train.policy.num_critic_state = 0 if extra is None else extra.size(0); model = build_model(train, dev); model.load_state_dict(d['model_state_dict'], strict=True); model.eval()
         torch.manual_seed(0); np.random.seed(0); env.reset(); env.global_steps = 10 ** 9 if args.delay else 0
         start = env.init_end_ee_sphere.expand(env.num_envs, 3); fell = torch.zeros(env.num_envs, dtype=torch.bool, device=dev); log = []
         with torch.no_grad():
