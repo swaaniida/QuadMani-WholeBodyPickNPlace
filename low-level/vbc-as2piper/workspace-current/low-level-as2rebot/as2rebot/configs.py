@@ -3,7 +3,7 @@ import json
 from legged_gym.envs.manip_loco.as2_rebot_config import AS2RebotCfg, AS2RebotCfgPPO
 from legged_gym.utils.helpers import class_to_dict
 
-DEFAULTS = dict(force=150., velocity='max', stand_feet=0., lift=0., pitch=0., crouch=0, floor=0., terrain='flat', payload=.1, orientation=.08, iterations=5000, num_envs=6144)
+DEFAULTS = dict(force=150., velocity='max', stand_feet=0., lift=0., pitch=0., crouch=0, floor=0., terrain='flat', payload=.1, orientation=.08, arm_ik='vbc', iterations=5000, num_envs=6144)
 PRESETS = {
     'B0': dict(),                                    # reference
     'A1': dict(force=40.),                           # VBC contact-force threshold
@@ -18,6 +18,7 @@ PRESETS = {
     'G': dict(velocity='sym', crouch=2, lift=-.3, pitch=-2., floor=.3),  # E + 30% extra floor goals
     'R': dict(velocity='sym', crouch=1, floor=.3, terrain='mixed', iterations=20000),
 }
+DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
 
 def options(preset, overrides=None):
     result = {**DEFAULTS, **PRESETS[preset]}
@@ -31,6 +32,7 @@ def configs(opt, seed=1):
         class goal_ee(AS2RebotCfg.goal_ee):
             class ranges(AS2RebotCfg.goal_ee.ranges): pass
         class domain_rand(AS2RebotCfg.domain_rand): pass
+        class control(AS2RebotCfg.control): pass
         class terrain(AS2RebotCfg.terrain): pass
         class rewards(AS2RebotCfg.rewards):
             class scales(AS2RebotCfg.rewards.scales): pass
@@ -39,6 +41,7 @@ def configs(opt, seed=1):
     env, train = Env(), Train()
     env.seed = train.seed = seed
     env.env.num_envs = int(opt['num_envs']); train.runner.max_iterations = int(opt['iterations'])
+    env.rewards.scales.arm_limit = float(opt['arm_limit'])
     env.rewards.max_contact_force = float(opt['force'])
     if opt['velocity'] == 'sym':
         env.rewards.scales.tracking_lin_vel_sym = env.rewards.scales.tracking_lin_vel_max
@@ -47,6 +50,7 @@ def configs(opt, seed=1):
     env.rewards.scales.stand_feet_height = float(opt['stand_feet'])
     env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch'])
     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
+    env.control.arm_ik = str(opt['arm_ik'])
     env.goal_ee.floor_fraction = float(opt['floor'])
     env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])

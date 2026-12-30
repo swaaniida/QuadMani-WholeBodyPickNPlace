@@ -335,6 +335,15 @@ class ManipLoco_rewards:
         rew = torch.norm(clearance, dim=-1) * (~self.env._get_walking_cmd_mask())
         return rew, rew
 
+    def _reward_arm_limit(self):
+        # How far the arm IK asks a joint past (limit - margin) [rad]. The arm cannot fix this, only the body can,
+        # and it keeps growing with the missing distance instead of saturating at the limit. Zero when the arm has room.
+        request, limits = self.env.arm_request, self.env.dof_pos_limits[12:18]
+        margin = self.env.cfg.rewards.arm_limit_margin
+        short = torch.clamp(limits[:, 0] + margin - request, min=0.) + torch.clamp(request - limits[:, 1] + margin, min=0.)
+        rew = torch.clamp(short.max(dim=1)[0], max=.5)
+        return rew, rew
+
     def _reward_pitch_excess(self):
         # Forward or backward lean beyond pitch_free [rad]; a moderate lean toward floor goals stays free.
         q = self.env.base_quat

@@ -1,7 +1,7 @@
 """Record pre-reset physical state and actual reward calls without changing rewards."""
 import numpy as np
 import torch
-from legged_gym.envs.manip_loco.manip_loco import ManipLoco
+from legged_gym.envs.manip_loco.manip_loco import ManipLoco, orientation_error, rotation_vector
 
 class Meter:
     def __init__(self, env, verify=False):
@@ -25,9 +25,10 @@ class Meter:
         error = e.base_lin_vel[:, :2] - e.commands[:, :2]
         yaw_error = e.base_ang_vel[:, 2] - e.commands[:, 2]
         ee = (e.curr_ee_goal_cart_world - e.ee_pos).norm(dim=-1)
+        angle = rotation_vector(orientation_error(e.ee_goal_orn_quat, e.ee_orn)).norm(dim=-1)
         self.physics.append(torch.cat([error, yaw_error[:, None], e.base_lin_vel[:, :2], e.base_ang_vel[:, 2:3],
             ee[:, None], e.reset_buf[:, None].float(), e.time_out_buf[:, None].float(), force,
-            e.rew_buf[:, None] * 100, e.arm_rew_buf[:, None] * 100], dim=-1).detach().clone())
+            e.rew_buf[:, None] * 100, e.arm_rew_buf[:, None] * 100, angle[:, None]], dim=-1).detach().clone())
         if self.verify:
             for branch, target in [('leg', e.rew_buf), ('arm', e.arm_rew_buf)]:
                 expected = sum(v * w for k, (v, w) in self.current.items() if k.startswith(branch + '/')) / 100
@@ -45,6 +46,7 @@ class Meter:
             'Tracking/yaw_rmse_rad_s': float(np.sqrt(np.mean(x[:, :, 2] ** 2))),
             'Tracking/vx_mean_m_s': float(x[:, :, 3].mean()), 'Tracking/yaw_mean_rad_s': float(x[:, :, 5].mean()),
             'EE/position_mean_m': float(x[:, :, 6].mean()), 'EE/position_p95_m': float(np.quantile(x[:, :, 6], .95)),
+            'EE/orientation_mean_deg': float(np.degrees(x[:, :, -1].mean())),
             'Reset/failures': int((x[:, :, 7] * (1 - x[:, :, 8])).sum()), 'Reset/timeouts': int(x[:, :, 8].sum()),
             'Reset/failures_per_1000_env_steps': float((x[:, :, 7] * (1 - x[:, :, 8])).sum() * 1000 / n),
             'Samples/env_steps': int(n), 'Force/norm_mean_N': float(force.mean()),

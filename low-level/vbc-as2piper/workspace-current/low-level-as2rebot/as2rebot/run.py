@@ -117,11 +117,12 @@ def main():
     p.add_argument('--wandb', choices=['online', 'offline', 'disabled'], default='offline')
     p.add_argument('--resume', help='run folder to continue'); p.add_argument('--allow-source-change', action='store_true')
     p.add_argument('--init-checkpoint', help='start a new run from this checkpoint')
-    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('iterations', int), ('num-envs', int)):
+    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('iterations', int), ('num-envs', int)):
         p.add_argument('--' + name, type=kind)
     p.add_argument('--checkpoint', nargs='+', help='evaluate: model files or run folders'); p.add_argument('--eval-terrain', choices=['flat', 'mixed'], default='flat')
     p.add_argument('--eval-payload', type=float, default=0.); p.add_argument('--seconds', type=float, default=12.); p.add_argument('--push', action='store_true')
     p.add_argument('--delay', type=int, choices=[0, 1], default=1, help='evaluate: action delay in policy steps, the same for every checkpoint')
+    p.add_argument('--arm-limit', type=float, help='reward scale, e.g. -2')
     args = p.parse_args()
     if args.mode == 'evaluate':
         from .evaluate import evaluate

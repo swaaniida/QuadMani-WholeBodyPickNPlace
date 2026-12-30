@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 import torch
-from legged_gym.envs.manip_loco.manip_loco import euler_from_quat
+from legged_gym.envs.manip_loco.manip_loco import euler_from_quat, orientation_error, rotation_vector
 from .configs import configs, options
 
 COMMANDS = {'stand': (0., 0.), 'forward_0.4': (.4, 0.), 'forward_0.8': (.8, 0.), 'backward_0.4': (-.4, 0.), 'turn_0.6': (0., .6), 'forward_turn': (.4, .6)}
@@ -20,7 +20,7 @@ def evaluate(args):
         path = Path(item).resolve(); path = latest(path) if path.is_dir() else path
         models.append(path)
     repeat = 4; cases = [(c, g) for c in COMMANDS for g in range(8)]
-    cfg, train = configs(options('B0', dict(num_envs=len(cases) * repeat, terrain=args.eval_terrain)), args.seed)
+    cfg, train = configs(options('B0', dict(num_envs=len(cases) * repeat, terrain=args.eval_terrain, arm_ik=args.arm_ik or 'vbc')), args.seed)
     for flag in ('friction', 'base_mass', 'base_com', 'motor', 'gripper_mass'): setattr(cfg.domain_rand, 'randomize_' + flag, False)
     cfg.domain_rand.push_robots = args.push; cfg.domain_rand.push_interval_s = 2.5; cfg.env.episode_length_s = 10000; cfg.env.teleop_mode = True
     if args.eval_payload: cfg.domain_rand.randomize_gripper_mass = True; cfg.domain_rand.gripper_added_mass_range = [args.eval_payload] * 2
@@ -47,19 +47,20 @@ def evaluate(args):
                 if i * env.dt >= warm + ramp + 1.:
                     f = env.contact_forces[:, env.feet_indices].norm(dim=-1); roll, pitch, _ = euler_from_quat(env.base_quat)
                     log.append(torch.cat([env.base_lin_vel[:, :1], env.base_ang_vel[:, 2:3], (env.curr_ee_goal_cart_world - env.ee_pos).norm(dim=-1, keepdim=True),
-                                          (env.root_states[:, 2] - env._termination_ground_height())[:, None], pitch[:, None], f], 1).cpu())
+                                          (env.root_states[:, 2] - env._termination_ground_height())[:, None], pitch[:, None],
+                                          rotation_vector(orientation_error(env.ee_goal_orn_quat, env.ee_orn)).norm(dim=-1, keepdim=True), f], 1).cpu())
         x = torch.stack(log).numpy(); fell = fell.cpu().numpy(); out = {}
         for c in COMMANDS:
             for kind in ('air', 'floor'):
                 k = (names == c) & (is_floor == (kind == 'floor')); ok = k & ~fell; v = x[:, ok]; row = {'fall_pct': 100 * float(fell[k].mean())}
-                if ok.any(): row.update(vx=float(v[..., 0].mean()), yaw=float(v[..., 1].mean()), ee_mm=1e3 * float(v[..., 2].mean()), ee_p95_mm=1e3 * float(np.quantile(v[..., 2], .95)),
-                    height_m=float(v[..., 3].mean()), pitch_deg=57.3 * float(v[..., 4].mean()), contact_pct=[round(100 * float((v[..., 5 + j] > 2).mean())) for j in range(4)], force_p99_N=float(np.quantile(v[..., 5:], .99)))
+                if ok.any(): row.update(vx=float(v[..., 0].mean()), yaw=float(v[..., 1].mean()), ee_mm=1e3 * float(v[..., 2].mean()), ee_p95_mm=1e3 * float(np.quantile(v[..., 2], .95)), ee_deg=57.3 * float(v[..., 5].mean()),
+                    height_m=float(v[..., 3].mean()), pitch_deg=57.3 * float(v[..., 4].mean()), contact_pct=[round(100 * float((v[..., 6 + j] > 2).mean())) for j in range(4)], force_p99_N=float(np.quantile(v[..., 6:], .99)))
                 out[c + '/' + kind] = row
         assert bool(pushes) == bool(args.push), 'Push test did not push'
         env.commands[:] = 0
-        report = dict(checkpoint=str(path), iteration=d['iter'], terrain=args.eval_terrain, payload_kg=args.eval_payload, push=args.push, pushes=len(pushes), action_delay_steps=args.delay, seconds=args.seconds, envs=env.num_envs, results=out)
-        target = path.parent / ('eval_%s_%s_%gkg_delay%d%s.json' % (path.stem, args.eval_terrain, args.eval_payload, args.delay, '_push' if args.push else '')); target.write_text(json.dumps(report, indent=1) + '\n')
-        print('\nEVAL', path.parent.name, path.name, '->', target.name); print('%-20s %6s %7s %7s %7s %7s %6s %6s  %-20s %6s' % ('case', 'fall%', 'vx', 'yaw', 'EE mm', 'p95', 'h m', 'pitch', 'contact% FL FR RL RR', 'F p99'))
+        report = dict(checkpoint=str(path), iteration=d['iter'], terrain=args.eval_terrain, payload_kg=args.eval_payload, push=args.push, pushes=len(pushes), action_delay_steps=args.delay, arm_ik=args.arm_ik or 'vbc', seconds=args.seconds, envs=env.num_envs, results=out)
+        target = path.parent / ('eval_%s_%s_%gkg_delay%d%s.json' % (path.stem, args.eval_terrain, args.eval_payload, args.delay, ('_push' if args.push else '') + ('_' + args.arm_ik if args.arm_ik else ''))); target.write_text(json.dumps(report, indent=1) + '\n')
+        print('\nEVAL', path.parent.name, path.name, '->', target.name); print('%-20s %6s %7s %7s %7s %7s %6s %6s %6s  %-20s %6s' % ('case', 'fall%', 'vx', 'yaw', 'EE mm', 'p95', 'EE deg', 'h m', 'pitch', 'contact% FL FR RL RR', 'F p99'))
         for name, r in out.items():
-            if 'vx' in r: print('%-20s %6.0f %7.3f %7.3f %7.1f %7.1f %6.3f %6.1f  %-20s %6.0f' % (name, r['fall_pct'], r['vx'], r['yaw'], r['ee_mm'], r['ee_p95_mm'], r['height_m'], r['pitch_deg'], r['contact_pct'], r['force_p99_N']))
+            if 'vx' in r: print('%-20s %6.0f %7.3f %7.3f %7.1f %7.1f %6.1f %6.3f %6.1f  %-20s %6.0f' % (name, r['fall_pct'], r['vx'], r['yaw'], r['ee_mm'], r['ee_p95_mm'], r['ee_deg'], r['height_m'], r['pitch_deg'], r['contact_pct'], r['force_p99_N']))
             else: print('%-20s %6.0f  all fell' % (name, r['fall_pct']))

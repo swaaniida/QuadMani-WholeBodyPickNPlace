@@ -44,7 +44,7 @@ from legged_gym import LEGGED_GYM_ROOT_DIR
 from legged_gym.utils.helpers import class_to_dict
 from legged_gym.utils.terrain import Terrain, Terrain_Perlin
 from legged_gym.utils.terrain import heightfield_chunk_to_trimesh
-from legged_gym.utils.arm_control import ArmCommandFilter, arm_drive_properties
+from legged_gym.utils.arm_control import ArmCommandFilter, ArmIK, arm_drive_properties, rotation_vector, shift_jacobian
 from .b1z1_config import B1Z1RoughCfg
 
 import sys
@@ -69,6 +69,7 @@ class ManipLoco(LeggedRobot):
         """
         actions = actions.clone()
         actions[:, 12:] = 0.
+        self.arm_request = self._arm_request()
         actions = self._reindex_all(actions)
         actions = torch.clip(actions, -self.clip_actions, self.clip_actions).to(self.device)
         # step physics and render each frame
@@ -92,7 +93,10 @@ class ManipLoco(LeggedRobot):
         dpos = self.curr_ee_goal_cart_world - self.ee_pos
         drot = orientation_error(self.ee_goal_orn_quat, self.ee_orn / torch.norm(self.ee_orn, dim=-1).unsqueeze(-1))
         dpose = torch.cat([dpos, drot], -1).unsqueeze(-1)
-        arm_pos_targets = self._control_ik(dpose) + self.dof_pos[:, 12:18]
+        if self.arm_ik is None:
+            arm_pos_targets = self._control_ik(dpose) + self.dof_pos[:, 12:18]
+        else:
+            arm_pos_targets = self._corrected_ik(dpos, drot)
         arm_pos_targets = torch.clamp(arm_pos_targets, self.dof_pos_limits[12:18, 0], self.dof_pos_limits[12:18, 1])
         arm_pos_targets = self.arm_command_filter.step(arm_pos_targets)
         self.arm_position_targets = arm_pos_targets
@@ -339,6 +343,9 @@ class ManipLoco(LeggedRobot):
             env_ids (list[int]): List of environment ids which must be reset
         """
         if len(env_ids) == 0:
+            # Clear the previous step's flags; PPO would otherwise bootstrap robots that already restarted.
+            if self.cfg.env.send_timeouts:
+                self.extras["time_outs"] = self.time_out_buf
             return
         reason_rates = {}
         if hasattr(self, 'termination_reasons'):
@@ -979,6 +986,16 @@ class ManipLoco(LeggedRobot):
             self.cfg.control.arm_command_velocity_limit, self.dt,
             self.cfg.control.arm_command_delay_steps)
         
+        self.arm_ik = None
+        if self.cfg.control.arm_ik != 'vbc':
+            use_integral, self.arm_feedforward = {'geometry': (False, False), 'integral': (True, False), 'full': (True, True)}[self.cfg.control.arm_ik]
+            self.last_arm_goal = None
+            self.arm_ik = ArmIK(self.num_envs, self.dof_pos_limits[12:18, 0], self.dof_pos_limits[12:18, 1], self.torque_limits[12:18],
+                                self.cfg.control.arm_drive_stiffness, self.cfg.control.arm_drive_damping,
+                                self.cfg.control.arm_ik_integral_gain if use_integral else 0.)
+            com = [self.gym.get_actor_rigid_body_properties(env, actor)[self.gripper_idx].com for env, actor in zip(self.envs, self.actor_handles)]
+            self.ee_com_offset = torch.tensor([[c.x, c.y, c.z] for c in com], device=self.device)
+
         self.global_steps = 0
 
     def _reset_root_states(self, env_ids):
@@ -1034,6 +1051,8 @@ class ManipLoco(LeggedRobot):
         self.dof_vel[env_ids] = 0.
         if hasattr(self, 'arm_command_filter'):
             self.arm_command_filter.reset(env_ids, self.dof_pos[env_ids, 12:18])
+        if getattr(self, 'arm_ik', None) is not None:
+            self.arm_ik.reset(env_ids)
 
         self.gym.set_dof_state_tensor(self.sim, gymtorch.unwrap_tensor(self.dof_state))
         self.gym.refresh_rigid_body_state_tensor(self.sim)
@@ -1294,6 +1313,11 @@ class ManipLoco(LeggedRobot):
                 pose = gymapi.Transform(gymapi.Vec3(ee_target_all_cart_world[i, 0, j], ee_target_all_cart_world[i, 1, j], ee_target_all_cart_world[i, 2, j]), r=None)
                 gymutil.draw_lines(sphere_geom, self.gym, self.viewer, self.envs[i], pose)
 
+    def _arm_request(self):
+        # Joint angles the IK asks for before any joint limit is applied (reward arm_limit).
+        drot = orientation_error(self.ee_goal_orn_quat, self.ee_orn / torch.norm(self.ee_orn, dim=-1, keepdim=True))
+        return self.dof_pos[:, 12:18] + self._control_ik(torch.cat([self.curr_ee_goal_cart_world - self.ee_pos, drot], -1).unsqueeze(-1))
+
     def _control_ik(self, dpose):
         # solve damped least squares
         j_eef_T = torch.transpose(self.ee_j_eef, 1, 2)
@@ -1301,6 +1325,25 @@ class ManipLoco(LeggedRobot):
         A = torch.bmm(self.ee_j_eef, j_eef_T) + lmbda[None, ...]
         u = torch.bmm(j_eef_T, torch.linalg.solve(A, dpose))#.view(self.num_envs, 6)
         return u.squeeze(-1)
+
+    def _corrected_ik(self, dpos, drot):
+        jacobian = shift_jacobian(self.ee_j_eef, -quat_apply(self.ee_orn, self.ee_com_offset))
+        twist = None
+        if self.arm_feedforward:
+            yaw = quat_conjugate(self.base_yaw_quat)
+            position, orientation = self.curr_ee_goal_cart.clone(), quat_mul(yaw, self.ee_goal_orn_quat)
+            if self.last_arm_goal is None:
+                self.last_arm_goal = position, orientation
+            goal_rate = torch.cat([position - self.last_arm_goal[0], rotation_vector(orientation_error(orientation, self.last_arm_goal[1]))], dim=1) / self.dt
+            self.last_arm_goal = position, orientation
+            # No feedforward across a jump: a reset, a newly drawn orientation offset, or an outside command that skips.
+            jump = (self.goal_timer <= 1) | (self.episode_length_buf <= 1) | (goal_rate[:, :3].norm(dim=1) > 2.) | (goal_rate[:, 3:].norm(dim=1) > 4.)
+            goal_rate[jump] = 0.
+            # The goal follows body XY and yaw, so only the gyro's roll and pitch rates have to be cancelled.
+            rate = self.root_states[:, 10:13].clone(); rate[:, 2] = 0.
+            body = torch.cat([torch.cross(rate, self.ee_pos - self.base_pos, dim=1), rate], dim=1)
+            twist = torch.cat([quat_apply(self.base_yaw_quat, goal_rate[:, :3]), quat_apply(self.base_yaw_quat, goal_rate[:, 3:])], dim=1) - body
+        return self.arm_ik.step(self.dof_pos[:, 12:18], jacobian, torch.cat([dpos, rotation_vector(drot)], dim=1), twist)
 
     def _compute_torques(self, actions):
         """ Compute torques from actions.

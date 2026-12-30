@@ -50,6 +50,10 @@ class AS2RebotCfg(B1Z1RoughCfg):
         arm_command_velocity_limit = 3.
         arm_command_acceleration_limit = None
         arm_command_delay_steps = 0
+        # vbc: original IK. geometry: Jacobian at the fingertips, true rotation error, joint limits inside the IK.
+        # integral: geometry + slow integral on the joint target. full: also follows the goal velocity and cancels body roll/pitch rate.
+        arm_ik = 'vbc'
+        arm_ik_integral_gain = .05              # per 50 Hz step; critically damped for damping / stiffness = 0.1 s
 
     class goal_ee(B1Z1RoughCfg.goal_ee):
         arm_induced_pitch = .6
@@ -107,12 +111,14 @@ class AS2RebotCfg(B1Z1RoughCfg):
         foot_radius = .028
         floor_posture_slack = 0.                # option A4 [rad, sum of 12 leg joints]
         floor_height_slack = 0.                 # option A4 [m]
+        arm_limit_margin = .1                   # arm_limit: free distance kept to each arm joint limit [rad]
         pitch_free = .26                        # option P, lean without cost [rad]
 
         class scales(B1Z1RoughCfg.rewards.scales):
             foot_contacts_z = 0.                # legacy term, needs foot force sensors
             tracking_lin_vel_sym = 0.
             stand_feet_height = 0.
+            arm_limit = 0.                      # option arm-limit [per rad past the margin]
             pitch_excess = 0.                   # option P [per rad beyond pitch_free]
             stand_feet_lift = 0.                # option L [per lifted foot]
 
