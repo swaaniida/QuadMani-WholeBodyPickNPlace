@@ -33,6 +33,7 @@ DEFAULTS['lr'] = 2e-4       # fixed PPO learning rate (VBC); also replaces the s
 DEFAULTS['mixing'] = 1.      # share of the arm advantage added to the legs' once the ramp over the first 3000 iterations is complete (VBC: 1)
 DEFAULTS.update(lam=.95, gamma=.99, steps=24)       # GAE lambda, discount and policy steps per iteration (VBC: .95, .99, 24)
 DEFAULTS['adv_norm'] = 'joint'  # 'joint': one mean and std for the leg and arm advantages together (VBC); 'each': separately
+DEFAULTS['pitch_ref_far'] = 0. # wanted lean for ground goals at least .55 m ahead of the arm base [deg], growing from pitch_ref at .35 m; 0: pitch_ref at every distance. Needs pitch_ref
 DEFAULTS['pitch_ref'] = 0.     # wanted forward lean for goals on the ground [deg], falling to 0 for goals 0.6 m high; the pitch cost counts from it
 
 def options(preset, overrides=None):
@@ -69,6 +70,7 @@ def configs(opt, seed=1):
     elif opt['velocity'] != 'max': raise ValueError(opt['velocity'])
     env.rewards.scales.stand_feet_height = float(opt['stand_feet'])
     env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch']); env.rewards.pitch_free = float(opt['pitch_free']); env.rewards.pitch_ref = float(np.deg2rad(opt.get('pitch_ref', 0.)))
+    env.rewards.pitch_ref_far = float(np.deg2rad(opt.get('pitch_ref_far', 0.))); assert env.rewards.pitch_ref_far == 0 or env.rewards.pitch_ref > 0, 'pitch_ref_far needs pitch_ref'
     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
     env.control.arm_ik = str(opt['arm_ik'])
     env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror']); train.runner.arm_loss = bool(opt['arm_loss'])

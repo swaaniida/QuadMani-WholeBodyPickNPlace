@@ -12,6 +12,12 @@ def main():
         return math.degrees(float(env.reward_container._reward_pitch_excess()[0][0]))
     for degrees, height, want in ((10, .05, 0), (0, .05, 10), (-20, .05, 30), (0, .6, 0), (0, .9, 0), (-5, .9, 5), (5, .325, 0)): assert abs(cost(degrees, height) - want) < .05, (degrees, height, cost(degrees, height))
     env.cfg.rewards.pitch_ref = 0.; assert abs(cost(-20, .05) - 20) < .05 and abs(cost(20, .05) - 20) < .05
+    # With pitch_ref_far the wanted lean also grows with the horizontal goal distance.
+    env.cfg.rewards.pitch_ref = math.radians(10); env.cfg.rewards.pitch_ref_far = math.radians(14)
+    for distance, height, want in ((.25, .05, 10), (.35, .05, 10), (.45, .05, 12), (.55, .05, 14), (.65, .05, 14), (.55, .325, 7), (.55, .7, 0)):
+        up = height - .4494; env.curr_ee_goal_sphere[:, 0] = math.hypot(distance, up); env.curr_ee_goal_sphere[:, 1] = math.atan2(up, distance)
+        assert abs(cost(want, height)) < .05 and abs(cost(want - 5, height) - 5) < .05, (distance, height, cost(want, height))
+    assert configs(options('V', dict(pitch_ref=10., pitch_ref_far=14.)))[0].rewards.pitch_ref_far > .24 and configs(options('V'))[0].rewards.pitch_ref_far == 0.
     # Positive pitch must be the direction that lowers the front of the body.
     from isaacgym.torch_utils import quat_apply
     half = math.radians(10) / 2; front = quat_apply(torch.tensor([[0., math.sin(half), 0., math.cos(half)]]), torch.tensor([[1., 0., 0.]])); assert front[0, 2] < 0

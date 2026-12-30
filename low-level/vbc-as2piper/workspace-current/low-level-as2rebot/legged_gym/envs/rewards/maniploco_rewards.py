@@ -351,7 +351,11 @@ class ManipLoco_rewards:
         q = self.env.base_quat
         pitch = torch.asin(torch.clamp(2. * (q[:, 3] * q[:, 1] - q[:, 2] * q[:, 0]), -1., 1.))
         wanted = self.env.cfg.rewards.pitch_ref
-        if wanted > 0: pitch = pitch - wanted * self._low_goal_share()
+        far = self.env.cfg.rewards.pitch_ref_far
+        if far > 0:                             # the arm reaches a distant floor goal only with more lean
+            near_, far_ = self.env.cfg.rewards.pitch_ref_near_far; goal = self.env.curr_ee_goal_sphere
+            wanted = wanted + (far - wanted) * torch.clamp((goal[:, 0] * torch.cos(goal[:, 1]) - near_) / (far_ - near_), 0., 1.)
+        if self.env.cfg.rewards.pitch_ref > 0: pitch = pitch - wanted * self._low_goal_share()
         rew = torch.clamp(pitch.abs() - self.env.cfg.rewards.pitch_free, min=0.)
         return rew, rew
 
