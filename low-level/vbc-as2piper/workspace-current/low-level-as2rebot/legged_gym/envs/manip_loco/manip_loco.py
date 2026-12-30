@@ -105,8 +105,10 @@ class ManipLoco(LeggedRobot):
         all_pos_targets[:, -2:] = self.default_dof_pos[-2:]
         all_pos_targets[:, -(6 + self.cfg.env.num_gripper_joints):-self.cfg.env.num_gripper_joints] = arm_pos_targets
 
+        all_pos_targets = self.guard.write('arm_target', all_pos_targets, self.default_dof_pos.expand_as(all_pos_targets))
         for t in range(self.cfg.control.decimation):
-            self.torques = self._compute_torques(self.actions)
+            self.torques = self._compute_torques(self.actions)       # from joint readings the guard has not checked yet
+            self.torques = self.guard.write('torque', self.torques, torch.zeros_like(self.torques))
             self.gym.set_dof_position_target_tensor(self.sim, gymtorch.unwrap_tensor(all_pos_targets))
             self.gym.set_dof_actuation_force_tensor(self.sim, gymtorch.unwrap_tensor(self.torques))
             self.gym.simulate(self.sim)
@@ -1029,6 +1031,7 @@ class ManipLoco(LeggedRobot):
         # base velocities
         self.root_states[env_ids, 7:13] = torch_rand_float(-self.cfg.init_state.init_vel_perturb_range, self.cfg.init_state.init_vel_perturb_range, (len(env_ids), 6), device=self.device) # [7:10]: lin vel, [10:13]: ang vel
 
+        if hasattr(self, 'guard'): self.guard.write_state()
         self.gym.set_actor_root_state_tensor(self.sim, gymtorch.unwrap_tensor(self._root_states))
         self.gym.refresh_actor_root_state_tensor(self.sim)
 
@@ -1043,6 +1046,7 @@ class ManipLoco(LeggedRobot):
         self.last_push = {'velocity_before': before, 'velocity_after': applied.clone(),
                           'delta_velocity': applied - before, 'stationary': stationary,
                           'multiplier': multiplier, 'step': self.common_step_counter}
+        if hasattr(self, 'guard'): self.guard.write_state()
         self.gym.set_actor_root_state_tensor(self.sim, gymtorch.unwrap_tensor(self._root_states))
 
     def _reset_dofs(self, env_ids):
@@ -1063,6 +1067,7 @@ class ManipLoco(LeggedRobot):
         if getattr(self, 'arm_ik', None) is not None:
             self.arm_ik.reset(env_ids)
 
+        if hasattr(self, 'guard'): self.guard.write_state()
         self.gym.set_dof_state_tensor(self.sim, gymtorch.unwrap_tensor(self.dof_state))
         self.gym.refresh_rigid_body_state_tensor(self.sim)
         
