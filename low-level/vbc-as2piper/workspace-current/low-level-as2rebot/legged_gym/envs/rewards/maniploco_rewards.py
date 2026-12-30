@@ -358,6 +358,12 @@ class ManipLoco_rewards:
         rew = torch.clamp((clearance - .005) / .02, 0., 1.).sum(dim=1) * (~self.env._get_walking_cmd_mask())
         return rew, rew
 
+    def _reward_stand_no_contact(self):
+        # Share of feet without ground contact while standing. At scale -1 a lifted foot costs .25, the amount VBC's
+        # contact-force term paid for each loaded foot while standing (the gait clock then asks for .5 contact on all feet).
+        rew = (~self.env.contact_filt).float().mean(dim=1) * (~self.env._get_walking_cmd_mask())
+        return rew, rew
+
     def _reward_penalty_lin_vel_y(self):
         rew = torch.abs(self.env.base_lin_vel[:, 1])
         rot_indices = torch.abs(self.env.commands[:, 2]) > self.env.cfg.commands.ang_vel_yaw_clip

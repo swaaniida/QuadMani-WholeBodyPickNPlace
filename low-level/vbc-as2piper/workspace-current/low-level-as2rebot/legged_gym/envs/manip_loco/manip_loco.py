@@ -1437,7 +1437,9 @@ class ManipLoco(LeggedRobot):
         local = local.reshape(self.num_collision_check_samples, count, 3) - self.arm_base_offset[env_ids].unsqueeze(0)
         inside = torch.all((local > self.collision_lower_limits) & (local < self.collision_upper_limits), dim=-1)
         # Second box of the same kind: front-leg workspace and the floor under the body.
-        inside |= torch.all((local > self.leg_box_lower) & (local < self.leg_box_upper), dim=-1)
+        # The feet and the floor do not tilt with the body: in the yaw frame a lean cannot admit goals next to the feet.
+        leg = ee_target_cart if self.cfg.goal_ee.leg_box_frame == 'yaw' else local
+        inside |= torch.all((leg > self.leg_box_lower) & (leg < self.leg_box_upper), dim=-1)
         collision_mask = torch.any(inside, dim=0)
         # Use the same terrain-height measurements used by base-height rewards.
         heights = getattr(self, 'measured_heights', None)

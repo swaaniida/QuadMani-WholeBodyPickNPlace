@@ -16,10 +16,15 @@ PRESETS = {
     'P': dict(velocity='sym', crouch=1, pitch=-2.),  # C + cost for leaning more than 15 deg
     'E': dict(velocity='sym', crouch=2, lift=-.3, pitch=-2.),  # D + P
     'G': dict(velocity='sym', crouch=2, lift=-.3, pitch=-2., floor=.3),  # E + 30% extra floor goals
+    # Design review: VBC terms, a reason to lean (arm_limit) and a cost for every radian of lean, standing contact back at VBC's
+    # value, and the two force terms that were zero in VBC switched off. No floor allowances and no extra floor goals.
+    'V': dict(velocity='sym', arm_limit=-2., pitch=-1., pitch_free=0., stand_contact=-1., impact=0., jerk=0., arm_ik='geometry', iterations=20000),
     'R': dict(velocity='sym', crouch=1, floor=.3, terrain='mixed', iterations=20000),
 }
 DEFAULTS.update(phase=0, mirror=0., slip=0.)     # random first step of the trot; left-right symmetry loss in PPO; cost per m/s of sideways speed when not told to turn
+DEFAULTS['leg_box'] = 'body' # frame of the goal rejection box around the front feet: body or yaw
 DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
+DEFAULTS.update(stand_contact=0., pitch_free=.26, impact=-.001, jerk=-.0002)   # share of feet off the ground while standing; lean without cost [rad]; scales of feet_contact_forces and feet_jerk
 
 def options(preset, overrides=None):
     result = {**DEFAULTS, **PRESETS[preset]}
@@ -44,17 +49,20 @@ def configs(opt, seed=1):
     env.env.num_envs = int(opt['num_envs']); train.runner.max_iterations = int(opt['iterations'])
     env.rewards.scales.arm_limit = float(opt['arm_limit'])
     env.rewards.max_contact_force = float(opt['force'])
+    env.rewards.scales.stand_no_contact = float(opt['stand_contact'])
+    env.rewards.scales.feet_contact_forces = float(opt['impact']); env.rewards.scales.feet_jerk = float(opt['jerk'])
     if opt['velocity'] == 'sym':
         env.rewards.scales.tracking_lin_vel_sym = env.rewards.scales.tracking_lin_vel_max
         env.rewards.scales.tracking_lin_vel_max = 0.
     elif opt['velocity'] != 'max': raise ValueError(opt['velocity'])
     env.rewards.scales.stand_feet_height = float(opt['stand_feet'])
-    env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch'])
+    env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch']); env.rewards.pitch_free = float(opt['pitch_free'])
     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
     env.control.arm_ik = str(opt['arm_ik'])
     env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror'])
     env.rewards.scales.penalty_lin_vel_y = float(opt['slip'])
     env.goal_ee.floor_fraction = float(opt['floor'])
+    env.goal_ee.leg_box_frame = {'body': 'body', 'yaw': 'yaw'}[opt.get('leg_box', 'body')]     # runs started earlier have no such option
     env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])
     if opt['terrain'] in ('mixed', 'mixed_trimesh'):        # 40% flat tiles, bumps up to 6 cm (VBC 10 cm scaled by standing height)

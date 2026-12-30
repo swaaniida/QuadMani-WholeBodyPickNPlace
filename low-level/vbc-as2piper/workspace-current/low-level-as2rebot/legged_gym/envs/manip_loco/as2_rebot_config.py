@@ -65,6 +65,7 @@ class AS2RebotCfg(B1Z1RoughCfg):
         # Below the body: front legs (feet at x .21, |y| .165 m) and floor the folded arm cannot reach.
         leg_box_lower = [-.40, -.25, -CENTER_Z - .1]
         leg_box_upper = [.25, .25, -.20]
+        leg_box_frame = 'body'                  # body: tilts with the robot (runs up to 2026-12-30). yaw: fixed to the ground, as in VBC
         underground_limit = -CENTER_Z
         floor_fraction = 0.                     # extra draws near the ground inside the same sphere
         floor_height = [.02, .15]
@@ -122,6 +123,7 @@ class AS2RebotCfg(B1Z1RoughCfg):
             arm_limit = 0.                      # option arm-limit [per rad past the margin]
             pitch_excess = 0.                   # option P [per rad beyond pitch_free]
             stand_feet_lift = 0.                # option L [per lifted foot]
+            stand_no_contact = 0.               # option V [share of feet off the ground while standing]
 
 
 class AS2RebotCfgPPO(B1Z1RoughCfgPPO):

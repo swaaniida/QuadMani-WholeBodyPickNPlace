@@ -84,6 +84,8 @@ def check(args):
     assert {d[0] for d in preset_differences('L')} == base | lift and {d[0] for d in preset_differences('D')} == base | lift
     assert {d[0] for d in preset_differences('G')} - {d[0] for d in preset_differences('E')} == {'/goal_ee/floor_fraction'}
     assert {d[0] for d in preset_differences('P')} == base | {'/rewards/scales/pitch_excess'}
+    assert {d[0].split('/')[-1] for d in preset_differences('V')} == {'tracking_lin_vel_max', 'tracking_lin_vel_sym', 'arm_limit', 'pitch_excess', 'pitch_free', 'stand_no_contact',
+                                                                    'feet_contact_forces', 'feet_jerk', 'arm_ik', 'max_iterations'}
     opt = options(args.preset, vars(args)); opt['num_envs'] = args.num_envs or (400 if opt['terrain'] != 'flat' else 16)
     cfg, train_cfg = configs(opt, args.seed)
     env = make_env(cfg, args.seed, args.device); env.meter.verify = True
@@ -117,11 +119,12 @@ def main():
     p.add_argument('--wandb', choices=['online', 'offline', 'disabled'], default='offline')
     p.add_argument('--resume', help='run folder to continue'); p.add_argument('--allow-source-change', action='store_true')
     p.add_argument('--init-checkpoint', help='start a new run from this checkpoint')
-    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('iterations', int), ('num-envs', int)):
+    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('stand-contact', float), ('pitch-free', float), ('impact', float), ('jerk', float), ('iterations', int), ('num-envs', int)):
         p.add_argument('--' + name, type=kind)
     p.add_argument('--checkpoint', nargs='+', help='evaluate: model files or run folders'); p.add_argument('--eval-terrain', choices=['flat', 'mixed'], default='flat')
     p.add_argument('--eval-payload', type=float, default=0.); p.add_argument('--seconds', type=float, default=12.); p.add_argument('--push', action='store_true')
     p.add_argument('--delay', type=int, choices=[0, 1], default=1, help='evaluate: action delay in policy steps, the same for every checkpoint')
+    p.add_argument('--leg-box', choices=['body', 'yaw'], help='frame of the goal rejection box around the front feet')
     p.add_argument('--arm-limit', type=float, help='reward scale, e.g. -2')
     args = p.parse_args()
     if args.mode == 'evaluate':
