@@ -21,4 +21,8 @@ env.rigid_body_state[:, env.feet_indices[3], 2] -= .035; assert torch.allclose(r
 env.rigid_body_state[:, env.feet_indices[3], 2] -= .011; assert (r._reward_stand_feet_lift()[0] == 0).all()
 env.rigid_body_state[:, env.feet_indices[3], 2] += .046
 env.commands[:, 0] = .5; assert (r._reward_stand_feet_height()[0] == 0).all() and (r._reward_stand_feet_lift()[0] == 0).all()
+# Lean term: free up to 15 deg, then linear; yaw and roll do not matter.
+from isaacgym.torch_utils import quat_from_euler_xyz
+p = torch.linspace(-.8, .8, 16); env.base_quat[:] = quat_from_euler_xyz(torch.full((16,), .1), p, torch.linspace(-3, 3, 16))
+assert torch.allclose(r._reward_pitch_excess()[0], torch.clamp(p.abs() - .26, min=0.), atol=1e-4)
 print('OUT reward options OK')

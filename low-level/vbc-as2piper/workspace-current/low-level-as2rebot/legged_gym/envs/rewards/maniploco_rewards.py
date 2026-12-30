@@ -335,6 +335,13 @@ class ManipLoco_rewards:
         rew = torch.norm(clearance, dim=-1) * (~self.env._get_walking_cmd_mask())
         return rew, rew
 
+    def _reward_pitch_excess(self):
+        # Forward or backward lean beyond pitch_free [rad]; a moderate lean toward floor goals stays free.
+        q = self.env.base_quat
+        pitch = torch.asin(torch.clamp(2. * (q[:, 3] * q[:, 1] - q[:, 2] * q[:, 0]), -1., 1.))
+        rew = torch.clamp(pitch.abs() - self.env.cfg.rewards.pitch_free, min=0.)
+        return rew, rew
+
     def _reward_stand_feet_lift(self):
         # Lifted feet while standing still: each foot counts 0 up to 5 mm clearance and 1 from 25 mm.
         height = self.env.rigid_body_state[:, self.env.feet_indices, 2] - self.env._reward_foot_ground_heights()

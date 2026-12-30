@@ -107,11 +107,13 @@ class AS2RebotCfg(B1Z1RoughCfg):
         foot_radius = .028
         floor_posture_slack = 0.                # option A4 [rad, sum of 12 leg joints]
         floor_height_slack = 0.                 # option A4 [m]
+        pitch_free = .26                        # option P, lean without cost [rad]
 
         class scales(B1Z1RoughCfg.rewards.scales):
             foot_contacts_z = 0.                # legacy term, needs foot force sensors
             tracking_lin_vel_sym = 0.
             stand_feet_height = 0.
+            pitch_excess = 0.                   # option P [per rad beyond pitch_free]
             stand_feet_lift = 0.                # option L [per lifted foot]
 
 
