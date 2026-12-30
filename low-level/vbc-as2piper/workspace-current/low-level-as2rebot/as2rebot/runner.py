@@ -67,8 +67,19 @@ class Runner(OnPolicyRunner):
         # Write then rename, so a power loss cannot leave a truncated latest checkpoint.
         torch.save(state, path + '.tmp'); os.replace(path + '.tmp', path)
 
+    def add_critic_state(self, d):
+        """Lets a run with critic_state start from a checkpoint without it: the new weights start at zero, as in a new run."""
+        name = 'critic.state_weight'; names = [n for n, _ in self.alg.actor_critic.named_parameters()]
+        if name not in names or name in d['model_state_dict']: return
+        d['model_state_dict'][name] = torch.zeros_like(self.alg.actor_critic.critic.state_weight)
+        if 'optimizer_state_dict' in d:                # Adam numbers its parameters, so the ones after the new one move up by one
+            at, saved = names.index(name), d['optimizer_state_dict']; assert len(saved['param_groups']) == 1 and len(saved['param_groups'][0]['params']) == len(names) - 1
+            saved['state'] = {k + (k >= at): v for k, v in saved['state'].items()}; saved['param_groups'][0]['params'] = list(range(len(names)))
+        print('Critic state inputs added; their weights start at zero', flush=True)
+
     def load(self, path, load_optimizer=True):
         d = torch.load(path, map_location=self.device)
+        self.add_critic_state(d)
         self.alg.actor_critic.load_state_dict(d['model_state_dict'], strict=True)
         if 'algorithm_counter' not in d:            # model-only warm start from an earlier VBC-format checkpoint
             self.alg.counter = self.current_learning_iteration = d['iter']; self.env.global_steps = d['iter'] * self.num_steps_per_env

@@ -133,6 +133,7 @@ def main():
     p.add_argument('--lam', type=float, help='GAE lambda; higher relies less on the critic'); p.add_argument('--gamma', type=float, help='discount')
     p.add_argument('--steps', type=int, help='policy steps per iteration'); p.add_argument('--adv-norm', choices=['joint', 'each'])
     p.add_argument('--pitch-ref', type=float, help='wanted forward lean for floor goals [deg], e.g. 10')
+    p.add_argument('--critic-state', type=int, choices=(0, 1), help='1: also give the value function simulator state; the policy inputs do not change')
     p.add_argument('--pitch-stiff', type=float, help='make the pitch cost grow with the square of the error; same cost as before at this error [deg], e.g. 5; 0: off')
     p.add_argument('--pitch-ref-far', type=float, help='the same for floor goals at least .55 m ahead [deg], e.g. 14; 0: same at every distance')
     p.add_argument('--lr', type=float, help='PPO learning rate, e.g. 1e-4')

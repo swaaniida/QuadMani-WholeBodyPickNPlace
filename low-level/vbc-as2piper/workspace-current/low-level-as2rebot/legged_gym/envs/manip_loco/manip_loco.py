@@ -54,11 +54,14 @@ class ManipLoco(LeggedRobot):
     name = None
     cfg: B1Z1RoughCfg
 
+    CRITIC_STATE = 20       # width of _critic_state
+
     def __init__(self, cfg, *args, **kwargs):
         # Derive the contract rather than incrementing a mutable config on reuse.
         cfg.env.num_proprio = 62 + (4 if getattr(cfg.env, "observe_foot_contacts", True) else 0) + (5 if cfg.env.observe_gait_commands else 0)
         cfg.env.num_observations = cfg.env.num_proprio * (cfg.env.history_len + 1) + cfg.env.num_priv
         self.num_obs = cfg.env.num_observations
+        if getattr(cfg.env, 'critic_state', False): cfg.env.num_privileged_obs = cfg.env.num_observations + self.CRITIC_STATE
         self.stand_by = cfg.env.stand_by
         super().__init__(cfg, *args, **kwargs)
 
@@ -279,6 +282,24 @@ class ManipLoco(LeggedRobot):
 
         if self.add_noise:
             self.obs_buf += (2 * torch.rand_like(self.obs_buf) - 1) * self.noise_scale_vec
+        if getattr(self.cfg.env, 'critic_state', False):
+            self.privileged_obs_buf = torch.cat([self.obs_buf, self._critic_state()], dim=-1)
+
+    def _critic_state(self):
+        # Simulator state for the value function only, without noise; the robot never needs it. Each entry is of order 1.
+        ground = self._termination_ground_height()
+        arm_base = self.base_pos + quat_apply(self.base_quat, self.arm_base_offset)
+        final_goal = self._get_ee_goal_spherical_center() + quat_apply(self.base_yaw_quat, sphere2cart(self.ee_goal_sphere))
+        second = 1. / self.dt
+        return torch.cat([
+            2. * quat_rotate_inverse(self.base_quat, self.root_states[:, 7:10]),                                            # body velocity 3
+            10. * (self.root_states[:, 2] - ground - self.cfg.rewards.base_height_target)[:, None],                         # body height 1
+            self.contact_forces[:, self.feet_indices, 2].clamp(0., 300.) / 100.,                                            # foot load 4
+            10. * (self.rigid_body_state[:, self.feet_indices, 2] - ground[:, None]).clamp(-.3, .3),                        # foot height 4
+            (self.traj_timesteps - self.goal_timer).clamp(min=0.)[:, None] / second,                                        # time until the goal stops moving 1
+            (self.traj_total_timesteps - self.goal_timer).clamp(min=0.)[:, None] / second,                                  # time until the next goal 1
+            2. * quat_rotate_inverse(self.base_quat, final_goal - arm_base),                                                # where the goal stops 3
+            10. * quat_rotate_inverse(self.base_quat, self.curr_ee_goal_cart_world - self.ee_pos).clamp(-.3, .3)], dim=-1)  # EE error 3
 
     def _termination_ground_height(self):
         if self.cfg.terrain.mesh_type == 'plane':

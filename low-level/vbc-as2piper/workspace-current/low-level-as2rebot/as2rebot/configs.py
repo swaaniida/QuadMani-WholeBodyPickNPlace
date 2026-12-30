@@ -33,6 +33,7 @@ DEFAULTS['lr'] = 2e-4       # fixed PPO learning rate (VBC); also replaces the s
 DEFAULTS['mixing'] = 1.      # share of the arm advantage added to the legs' once the ramp over the first 3000 iterations is complete (VBC: 1)
 DEFAULTS.update(lam=.95, gamma=.99, steps=24)       # GAE lambda, discount and policy steps per iteration (VBC: .95, .99, 24)
 DEFAULTS['adv_norm'] = 'joint'  # 'joint': one mean and std for the leg and arm advantages together (VBC); 'each': separately
+DEFAULTS['critic_state'] = 0   # 1: the value function also sees simulator state (body velocity and height, feet, goal timing, EE error); the policy does not
 DEFAULTS['pitch_stiff'] = 0.   # >0: pitch cost grows with the square of the error, equal to the plain cost at this error [deg]; straight beyond twice this error. 0: plain
 DEFAULTS['pitch_ref_far'] = 0. # wanted lean for ground goals at least .55 m ahead of the arm base [deg], growing from pitch_ref at .35 m; 0: pitch_ref at every distance. Needs pitch_ref
 DEFAULTS['pitch_ref'] = 0.     # wanted forward lean for goals on the ground [deg], falling to 0 for goals 0.6 m high; the pitch cost counts from it
@@ -55,6 +56,7 @@ def configs(opt, seed=1):
             class scales(AS2RebotCfg.rewards.scales): pass
     class Train(AS2RebotCfgPPO):
         class runner(AS2RebotCfgPPO.runner): pass
+        class policy(AS2RebotCfgPPO.policy): pass
         class algorithm(AS2RebotCfgPPO.algorithm): pass
     env, train = Env(), Train()
     train.runner.num_steps_per_env = int(opt.get('steps', 24))
@@ -71,6 +73,7 @@ def configs(opt, seed=1):
     elif opt['velocity'] != 'max': raise ValueError(opt['velocity'])
     env.rewards.scales.stand_feet_height = float(opt['stand_feet'])
     env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch']); env.rewards.pitch_free = float(opt['pitch_free']); env.rewards.pitch_ref = float(np.deg2rad(opt.get('pitch_ref', 0.)))
+    if int(opt.get('critic_state', 0)): env.env.critic_state = True; train.policy.num_critic_state = 20
     env.rewards.pitch_stiff = float(np.deg2rad(opt.get('pitch_stiff', 0.))); assert env.rewards.pitch_stiff >= 0
     env.rewards.pitch_ref_far = float(np.deg2rad(opt.get('pitch_ref_far', 0.))); assert env.rewards.pitch_ref_far == 0 or env.rewards.pitch_ref > 0, 'pitch_ref_far needs pitch_ref'
     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]

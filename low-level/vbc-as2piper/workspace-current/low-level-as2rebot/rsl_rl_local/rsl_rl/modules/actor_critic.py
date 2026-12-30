@@ -243,7 +243,7 @@ class ActorCritic(nn.Module):
         # Value function
         class Critic(nn.Module):
             def __init__(self, mlp_input_dim_c, critic_hidden_dims, activation, leg_control_head_hidden_dims, arm_control_head_hidden_dims,
-                         num_priv, num_hist, num_prop):
+                         num_priv, num_hist, num_prop, num_state=0):
                 super().__init__()
 
                 self.num_priv = num_priv
@@ -288,18 +288,24 @@ class ActorCritic(nn.Module):
                         critic_arm_layers.append(nn.Linear(arm_control_head_hidden_dims[l], arm_control_head_hidden_dims[l + 1]))
                         critic_arm_layers.append(activation)
                 self.critic_arm_control_head = nn.Sequential(*critic_arm_layers)
+                self.state_weight = nn.Parameter(torch.zeros(num_state, critic_hidden_dims[0])) if num_state else None
             
             def forward(self, obs):
-                if obs.dim() != 2 or obs.size(1) != self.num_prop * (self.num_hist + 1) + self.num_priv:
+                extra = 0 if self.state_weight is None else self.state_weight.size(0)
+                if obs.dim() != 2 or obs.size(1) != self.num_prop * (self.num_hist + 1) + self.num_priv + extra:
                     raise ValueError("Critic observation width does not match configured inputs")
                 prop_and_priv = obs[:, :self.num_prop + self.num_priv]
-                backbone_output = self.critic_backbone(prop_and_priv)
+                if extra:           # simulator state enters the first layer through its own weights, which start at zero
+                    hidden = self.critic_backbone[0](prop_and_priv) + obs[:, -extra:] @ self.state_weight
+                    for layer in self.critic_backbone[1:]: hidden = layer(hidden)
+                    backbone_output = hidden
+                else: backbone_output = self.critic_backbone(prop_and_priv)
                 leg_output = self.critic_leg_control_head(backbone_output)
                 arm_output = self.critic_arm_control_head(backbone_output)
                 return torch.cat([leg_output, arm_output], dim=-1)
 
         self.critic = Critic(mlp_input_dim_c + num_priv, critic_hidden_dims, activation, leg_control_head_hidden_dims, arm_control_head_hidden_dims, 
-                             num_priv, num_hist, num_prop)
+                             num_priv, num_hist, num_prop, kwargs.get('num_critic_state', 0))
 
 
         print(f"Actor MLP: {self.actor}")
