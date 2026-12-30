@@ -129,6 +129,7 @@ def main():
     p.add_argument('--leg-box', choices=['body', 'yaw'], help='frame of the goal rejection box around the front feet')
     p.add_argument('--arm-limit', type=float, help='reward scale, e.g. -2')
     p.add_argument('--arm-loss', type=int, choices=[0, 1], help='0: no PPO loss on the arm outputs, which never reach the robot')
+    p.add_argument('--lr', type=float, help='PPO learning rate, e.g. 1e-4')
     args = p.parse_args()
     if args.mode == 'evaluate':
         from .evaluate import evaluate

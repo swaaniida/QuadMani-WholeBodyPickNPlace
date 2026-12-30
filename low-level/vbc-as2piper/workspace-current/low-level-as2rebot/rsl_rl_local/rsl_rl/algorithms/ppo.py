@@ -100,6 +100,8 @@ class PPO:
         self.mirror_loss_coef, self.mirror, self.mean_mirror_loss = 0., None, 0.     # left-right symmetry, set by the runner
         self.arm_loss = True                                     # False: leave out the loss of the arm outputs, set by the runner
 
+        self.update_stats = {}                                   # size of the last policy update, for the log only
+
         # adaptive arm gains
         if self.adaptive_arm_gains:
             self.arm_fk = self.arm_fk_adaptive_gains
@@ -158,6 +160,7 @@ class PPO:
 
     def update(self):
         skipped = 0
+        stats = self.new_update_stats()
         mean_mirror_loss = 0
         mean_value_loss = 0
         mean_surrogate_loss = 0
@@ -272,6 +275,7 @@ class PPO:
                     skipped += 1
                     continue
                 self.optimizer.step()
+                self.add_update_stats(stats, ratio, mu_batch, sigma_batch, old_mu_batch, old_sigma_batch, norm)
 
                 if self.mirror_loss_coef > 0: mean_mirror_loss += mirror_loss_value
                 if self.torque_supervision: mean_arm_torques_loss += arm_torques_loss_value
@@ -285,6 +289,7 @@ class PPO:
         mean_arm_torques_loss /= num_updates
         mean_priv_reg_loss /= num_updates
         self.mean_mirror_loss = mean_mirror_loss / num_updates
+        self.update_stats = {k: float(v) / num_updates if k.startswith('Update/') else float(v) for k, v in stats.items()}
         self.storage.clear()
 
         self.update_counter()
@@ -331,6 +336,23 @@ class PPO:
         """False when this minibatch would write NaN or inf into the weights. Called before the optimizer step."""
         ok = bool(torch.isfinite(loss) & torch.isfinite(norm)); self.minibatches += 1; self.skipped_minibatches += not ok
         return ok
+
+    def new_update_stats(self):
+        """Share of the return variance the critic explains, before the update; the Update/ entries are filled per minibatch."""
+        stats = {'Update/' + k: 0. for k in ('leg_kl', 'leg_clip_share', 'grad_norm', 'grad_clipped_share')}
+        with torch.no_grad():
+            for i, name in enumerate(('leg', 'arm')):
+                returns, values = self.storage.returns[..., i], self.storage.values[..., i]
+                stats['Critic/%s_explained' % name] = 1. - (returns - values).var() / (returns.var() + 1e-8)
+        return stats
+
+    @torch.no_grad()
+    def add_update_stats(self, stats, ratio, mu, sigma, old_mu, old_sigma, norm):
+        """KL and clipping of the 12 leg outputs against the policy that collected the data."""
+        n = self.actor_critic.num_leg_actions; mu, sigma, old_mu, old_sigma = (x[:, :n] for x in (mu, sigma, old_mu, old_sigma))
+        kl = torch.log(sigma / old_sigma) + (old_sigma.square() + (old_mu - mu).square()) / (2. * sigma.square()) - .5
+        stats['Update/leg_kl'] += kl.sum(-1).mean(); stats['Update/leg_clip_share'] += ((ratio[:, 0] - 1.).abs() > self.clip_param).float().mean()
+        stats['Update/grad_norm'] += norm; stats['Update/grad_clipped_share'] += (norm > self.max_grad_norm).float()
 
     def enforce_min_std(self):
         current_std = self.actor_critic.std.detach()

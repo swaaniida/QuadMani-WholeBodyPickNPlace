@@ -24,7 +24,7 @@ class Runner(OnPolicyRunner):
             values['Goal/floor_draw_share'] = float(floor.float().mean())
             # About 1 when every foot contact is reported; earlier PiPER runs on rough ground recorded 0.47.
             values['Force/support_ratio'] = sum(values['Force/%s_mean_N' % leg] for leg in ('FL', 'FR', 'RL', 'RR')) / (HW['mass_kg'] * 9.81)
-            values['Loss/mirror'] = self.alg.mean_mirror_loss
+            values['Loss/mirror'] = self.alg.mean_mirror_loss; values.update(self.alg.update_stats)
             guard, problem = self.guard_report(locs['it']); values.update(guard)
             wandb.log(values, step=locs['it'], commit=False)
             row = {'iteration': locs['it'], **values,
@@ -74,6 +74,7 @@ class Runner(OnPolicyRunner):
             return d.get('infos')
         self.alg.optimizer.load_state_dict(d['optimizer_state_dict'])
         self.alg.hist_encoder_optimizer.load_state_dict(d['history_optimizer_state_dict'])
+        for group in self.alg.optimizer.param_groups: group['lr'] = self.alg.learning_rate      # the saved state holds the earlier rate
         self.alg.counter = self.current_learning_iteration = d['algorithm_counter']
         self.env.global_steps = d['global_steps']; self.env.common_step_counter = d['common_step_counter']
         self.tot_timesteps, self.tot_time = d['tot_timesteps'], d['tot_time']

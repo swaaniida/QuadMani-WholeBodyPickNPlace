@@ -27,7 +27,8 @@ DEFAULTS['arm_ramp'] = 0      # iterations over which arm_limit grows from 0 to 
 DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
 DEFAULTS.update(stand_contact=0., pitch_free=.26, impact=-.001, jerk=-.0002)   # share of feet off the ground while standing; lean without cost [rad]; scales of feet_contact_forces and feet_jerk
 
-DEFAULTS['arm_loss'] = 1      # 0: no PPO loss on the 6 arm outputs. The environment sets them to zero (the arm follows the IK), so their loss is only noise for the shared network
+DEFAULTS['arm_loss'] = 1      # 0: no PPO loss on the 6 arm outputs. The environment sets them to zero (the arm follows the IK), so their loss is only noise for the shared networkDEFAULTS['lr'] = 2e-4       # fixed PPO learning rate (VBC); also replaces the saved rate when a run continues from a checkpoint
+
 def options(preset, overrides=None):
     result = {**DEFAULTS, **PRESETS[preset]}
     result.update({k: v for k, v in (overrides or {}).items() if v is not None})
@@ -46,6 +47,7 @@ def configs(opt, seed=1):
             class scales(AS2RebotCfg.rewards.scales): pass
     class Train(AS2RebotCfgPPO):
         class runner(AS2RebotCfgPPO.runner): pass
+        class algorithm(AS2RebotCfgPPO.algorithm): pass
     env, train = Env(), Train()
     env.seed = train.seed = seed
     env.env.num_envs = int(opt['num_envs']); train.runner.max_iterations = int(opt['iterations'])
@@ -63,6 +65,7 @@ def configs(opt, seed=1):
     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
     env.control.arm_ik = str(opt['arm_ik'])
     env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror']); train.runner.arm_loss = bool(opt['arm_loss'])
+    train.algorithm.learning_rate = float(opt.get('lr', 2e-4))
     env.rewards.scales.penalty_lin_vel_y = float(opt['slip'])
     env.goal_ee.floor_fraction = float(opt['floor'])
     env.goal_ee.leg_box_frame = {'body': 'body', 'yaw': 'yaw'}[opt.get('leg_box', 'body')]     # runs started earlier have no such option
