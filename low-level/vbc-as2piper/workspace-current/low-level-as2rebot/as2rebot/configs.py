@@ -27,7 +27,8 @@ DEFAULTS['arm_ramp'] = 0      # iterations over which arm_limit grows from 0 to 
 DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
 DEFAULTS.update(stand_contact=0., pitch_free=.26, impact=-.001, jerk=-.0002)   # share of feet off the ground while standing; lean without cost [rad]; scales of feet_contact_forces and feet_jerk
 
-DEFAULTS['arm_loss'] = 1      # 0: no PPO loss on the 6 arm outputs. The environment sets them to zero (the arm follows the IK), so their loss is only noise for the shared networkDEFAULTS['lr'] = 2e-4       # fixed PPO learning rate (VBC); also replaces the saved rate when a run continues from a checkpoint
+DEFAULTS['arm_loss'] = 1      # 0: no PPO loss on the 6 arm outputs. The environment sets them to zero (the arm follows the IK), so their loss is only noise for the shared network
+DEFAULTS['lr'] = 2e-4       # fixed PPO learning rate (VBC); also replaces the saved rate when a run continues from a checkpoint
 
 def options(preset, overrides=None):
     result = {**DEFAULTS, **PRESETS[preset]}
