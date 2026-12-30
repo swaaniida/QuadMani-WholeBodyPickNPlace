@@ -133,6 +133,7 @@ class AS2RebotCfg(B1Z1RoughCfg):
         arm_limit_ramp_steps = 0                # arm_limit grows linearly over this many policy steps; 0: full size from the start
         pitch_free = .26                        # option P, lean without cost [rad]
         pitch_ref = 0.                          # forward lean wanted for goals on the ground [rad]; pitch_excess then counts from it
+        pitch_stiff = 0.                        # >0: the pitch cost pulls back harder the larger the error; equal to the plain cost at this error [rad]
         pitch_ref_far = 0.                      # the same for goals at least .55 m ahead of the arm base [rad]; 0: pitch_ref at every distance
         pitch_ref_near_far = [.35, .55]         # horizontal goal distances between which the wanted lean grows [m]
         pitch_ref_height = .60                  # goal height above ground from which the wanted lean is zero [m]

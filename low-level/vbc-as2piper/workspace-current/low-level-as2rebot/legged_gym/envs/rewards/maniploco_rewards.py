@@ -357,6 +357,9 @@ class ManipLoco_rewards:
             wanted = wanted + (far - wanted) * torch.clamp((goal[:, 0] * torch.cos(goal[:, 1]) - near_) / (far_ - near_), 0., 1.)
         if self.env.cfg.rewards.pitch_ref > 0: pitch = pitch - wanted * self._low_goal_share()
         rew = torch.clamp(pitch.abs() - self.env.cfg.rewards.pitch_free, min=0.)
+        stiff = self.env.cfg.rewards.pitch_stiff
+        if stiff > 0:                           # e^2/stiff up to 2*stiff, then a straight line with the same slope (4), so falls do not dominate
+            rew = torch.where(rew < 2 * stiff, rew ** 2 / stiff, 4 * rew - 4 * stiff)
         return rew, rew
 
     def _low_goal_share(self):

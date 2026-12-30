@@ -12,6 +12,10 @@ def main():
         return math.degrees(float(env.reward_container._reward_pitch_excess()[0][0]))
     for degrees, height, want in ((10, .05, 0), (0, .05, 10), (-20, .05, 30), (0, .6, 0), (0, .9, 0), (-5, .9, 5), (5, .325, 0)): assert abs(cost(degrees, height) - want) < .05, (degrees, height, cost(degrees, height))
     env.cfg.rewards.pitch_ref = 0.; assert abs(cost(-20, .05) - 20) < .05 and abs(cost(20, .05) - 20) < .05
+    # With pitch_stiff the cost is smaller below the matching error, larger above, and its slope stops growing at twice that error.
+    env.cfg.rewards.pitch_stiff = math.radians(5)
+    for degrees, want in ((0, 0), (2.5, 1.25), (5, 5), (-5, 5), (10, 20), (-20, 60), (60, 220)): assert abs(cost(degrees, .9) - want) < .1, (degrees, cost(degrees, .9))
+    env.cfg.rewards.pitch_stiff = 0.; assert configs(options('V', dict(pitch_stiff=5.)))[0].rewards.pitch_stiff > .08 and configs(options('V'))[0].rewards.pitch_stiff == 0.
     # With pitch_ref_far the wanted lean also grows with the horizontal goal distance.
     env.cfg.rewards.pitch_ref = math.radians(10); env.cfg.rewards.pitch_ref_far = math.radians(14)
     for distance, height, want in ((.25, .05, 10), (.35, .05, 10), (.45, .05, 12), (.55, .05, 14), (.65, .05, 14), (.55, .325, 7), (.55, .7, 0)):
