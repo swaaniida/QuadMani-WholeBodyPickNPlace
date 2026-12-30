@@ -3,6 +3,9 @@ import numpy as np
 import torch
 from legged_gym.envs.manip_loco.manip_loco import ManipLoco, orientation_error, rotation_vector
 
+FLOOR_GOAL = .20    # EE goals below this height above the ground count as floor goals [m]
+LIMIT_BAND = .03    # an arm joint this close to its limit counts as on the limit [rad]
+
 class Meter:
     def __init__(self, env, verify=False):
         self.env = env
@@ -10,6 +13,7 @@ class Meter:
         self.clear()
     def clear(self):
         self.physics = []
+        self.posture = []
         self.rewards = []
         self.current = {}
     def record(self, key, raw, scale):
@@ -29,6 +33,12 @@ class Meter:
         self.physics.append(torch.cat([error, yaw_error[:, None], e.base_lin_vel[:, :2], e.base_ang_vel[:, 2:3],
             ee[:, None], e.reset_buf[:, None].float(), e.time_out_buf[:, None].float(), force,
             e.rew_buf[:, None] * 100, e.arm_rew_buf[:, None] * 100, angle[:, None]], dim=-1).detach().clone())
+        # Shoulder limit and body posture, split by goal height. Written to the log only, never used for training.
+        ground, arm, limits, q = e._termination_ground_height(), e.dof_pos[:, 12:18], e.dof_pos_limits[12:18], e.base_quat
+        at_limit = (arm < limits[:, 0] + LIMIT_BAND) | (arm > limits[:, 1] - LIMIT_BAND)
+        pitch = torch.asin(torch.clamp(2. * (q[:, 3] * q[:, 1] - q[:, 2] * q[:, 0]), -1., 1.))
+        self.posture.append(torch.stack([(e.curr_ee_goal_cart_world[:, 2] - ground < FLOOR_GOAL).float(), at_limit[:, 1].float(),
+            at_limit.any(1).float(), e.root_states[:, 2] - ground, pitch], dim=-1).detach().clone())
         if self.verify:
             for branch, target in [('leg', e.rew_buf), ('arm', e.arm_rew_buf)]:
                 expected = sum(v * w for k, (v, w) in self.current.items() if k.startswith(branch + '/')) / 100
@@ -51,6 +61,11 @@ class Meter:
             'Reset/failures_per_1000_env_steps': float((x[:, :, 7] * (1 - x[:, :, 8])).sum() * 1000 / n),
             'Samples/env_steps': int(n), 'Force/norm_mean_N': float(force.mean()),
             'Force/norm_p95_N': float(np.quantile(force, .95)), 'Force/norm_p99_N': float(np.quantile(force, .99))}
+        floor, shoulder, any_joint, height, pitch = np.moveaxis(torch.stack(self.posture)[:, selection].cpu().numpy(), -1, 0)
+        for tag, mask in [('floor', floor > 0), ('air', floor == 0)]:
+            if mask.any():          # a group without samples is left out instead of logged as zero
+                metrics.update({'Arm/J2_limit_share_' + tag: float(shoulder[mask].mean()), 'Arm/any_limit_share_' + tag: float(any_joint[mask].mean()),
+                    'Posture/height_%s_m' % tag: float(height[mask].mean()), 'Posture/pitch_%s_deg' % tag: float(np.degrees(pitch[mask].mean()))})
         for j, name in enumerate(self.env.feet_names if hasattr(self.env, 'feet_names') else ['FL', 'FR', 'RL', 'RR']):
             for tag, value in [('mean', force[:, :, j].mean()), ('p95', np.quantile(force[:, :, j], .95)), ('p99', np.quantile(force[:, :, j], .99))]:
                 metrics['Force/' + name + '_' + tag + '_N'] = float(value)

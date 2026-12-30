@@ -18,6 +18,7 @@ PRESETS = {
     'G': dict(velocity='sym', crouch=2, lift=-.3, pitch=-2., floor=.3),  # E + 30% extra floor goals
     'R': dict(velocity='sym', crouch=1, floor=.3, terrain='mixed', iterations=20000),
 }
+DEFAULTS.update(phase=0, mirror=0., slip=0.)     # random first step of the trot; left-right symmetry loss in PPO; cost per m/s of sideways speed when not told to turn
 DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
 
 def options(preset, overrides=None):
@@ -51,6 +52,8 @@ def configs(opt, seed=1):
     env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch'])
     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
     env.control.arm_ik = str(opt['arm_ik'])
+    env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror'])
+    env.rewards.scales.penalty_lin_vel_y = float(opt['slip'])
     env.goal_ee.floor_fraction = float(opt['floor'])
     env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])

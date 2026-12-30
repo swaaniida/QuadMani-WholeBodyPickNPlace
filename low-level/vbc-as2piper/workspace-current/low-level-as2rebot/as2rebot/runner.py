@@ -5,10 +5,15 @@ import numpy as np
 import torch
 import wandb
 from legged_gym.envs.manip_loco.as2_rebot_config import HW
+from . import mirror
 from rsl_rl.runners.on_policy_runner import OnPolicyRunner
 
 
 class Runner(OnPolicyRunner):
+    def __init__(self, env, train_cfg, *args, **kwargs):
+        super().__init__(env, train_cfg, *args, **kwargs)
+        mirror.check(env.cfg); self.alg.mirror = mirror; self.alg.mirror_loss_coef = train_cfg['runner'].get('mirror_loss_coef', 0.)
+
     def log(self, locs, *args, **kwargs):
         values = self.env.meter.summary()
         if values:
@@ -16,6 +21,7 @@ class Runner(OnPolicyRunner):
             values['Goal/floor_draw_share'] = float(floor.float().mean())
             # About 1 when every foot contact is reported; earlier PiPER runs on rough ground recorded 0.47.
             values['Force/support_ratio'] = sum(values['Force/%s_mean_N' % leg] for leg in ('FL', 'FR', 'RL', 'RR')) / (HW['mass_kg'] * 9.81)
+            values['Loss/mirror'] = self.alg.mean_mirror_loss
             wandb.log(values, step=locs['it'], commit=False)
             row = {'iteration': locs['it'], **values,
                    'Train/mean_reward': float(np.mean(locs['rewbuffer'])) if locs['rewbuffer'] else None,

@@ -21,6 +21,7 @@ class AS2RebotCfg(B1Z1RoughCfg):
         env_spacing = 3.
         stop_update_goal = False
         pitch_control = False
+        random_start_phase = False              # option phase: first trot step with FL+RR or FR+RL at random
         action_delay = 1                        # VBC effective schedule: 0 -> 1 policy step
         action_delay_warmup_steps = 10000 * 24
 

@@ -96,6 +96,7 @@ class PPO:
         self.torque_supervision_schedule = torque_supervision_schedule
         self.adaptive_arm_gains = adaptive_arm_gains
         self.counter = 0
+        self.mirror_loss_coef, self.mirror, self.mean_mirror_loss = 0., None, 0.     # left-right symmetry, set by the runner
 
         # adaptive arm gains
         if self.adaptive_arm_gains:
@@ -150,6 +151,7 @@ class PPO:
         self.storage.compute_returns(last_values, self.gamma, self.lam)
 
     def update(self):
+        mean_mirror_loss = 0
         mean_value_loss = 0
         mean_surrogate_loss = 0
         mean_arm_torques_loss = 0
@@ -228,6 +230,12 @@ class PPO:
                        - self.entropy_coef * entropy_batch.mean() \
                        + priv_reg_coef * priv_reg_loss
 
+                if self.mirror_loss_coef > 0:
+                    mirrored = self.actor_critic.act_inference(self.mirror.observation(obs_batch))[:, :12]
+                    mirror_loss = (mirrored - self.mirror.legs(mu_batch[:, :12])).pow(2).mean()
+                    loss = loss + self.mirror_loss_coef * mirror_loss
+                    mean_mirror_loss += mirror_loss.item()
+
 
                 # adaptive arm gains
                 if self.adaptive_arm_gains:
@@ -262,6 +270,7 @@ class PPO:
         mean_surrogate_loss /= num_updates
         mean_arm_torques_loss /= num_updates
         mean_priv_reg_loss /= num_updates
+        self.mean_mirror_loss = mean_mirror_loss / num_updates
         self.storage.clear()
 
         self.update_counter()
@@ -278,6 +287,8 @@ class PPO:
             generator = self.storage.mini_batch_generator(self.num_mini_batches, self.num_learning_epochs)
         for obs_batch, critic_obs_batch, actions_batch, target_values_batch, advantages_batch, returns_batch, old_actions_log_prob_batch, \
             old_mu_batch, old_sigma_batch, target_arm_torques, current_arm_dof_pos, current_arm_dof_vel, hid_states_batch, masks_batch in generator:
+                if self.mirror_loss_coef > 0:            # the history encoder must also see mirrored motion
+                    obs_batch = torch.cat([obs_batch, self.mirror.observation(obs_batch)])
                 with torch.inference_mode():
                     self.actor_critic.act(obs_batch, hist_encoding=True, masks=masks_batch, hidden_states=hid_states_batch[0])
 

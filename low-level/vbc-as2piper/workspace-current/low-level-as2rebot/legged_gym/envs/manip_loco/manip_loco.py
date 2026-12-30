@@ -940,6 +940,7 @@ class ManipLoco(LeggedRobot):
         # Refer to <walk these ways>, only useful when `self.cfg.env.observe_gait_commands` is True
         self.desired_contact_states = torch.zeros(self.num_envs, 4, dtype=torch.float, device=self.device,
                                                   requires_grad=False, )
+        self.was_walking = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
         self.gait_indices = torch.zeros(self.num_envs, dtype=torch.float, device=self.device,
                                         requires_grad=False)
         self.clock_inputs = torch.zeros(self.num_envs, 4, dtype=torch.float, device=self.device,
@@ -1084,8 +1085,13 @@ class ManipLoco(LeggedRobot):
             offsets = 0
             bounds = 0
             durations = 0.5
+            walking = self._get_walking_cmd_mask()
+            if self.cfg.env.random_start_phase:          # otherwise FL and RR always take the first step
+                start = walking & ~self.was_walking
+                self.gait_indices[start] = .5 * torch.randint(0, 2, (int(start.sum()),), device=self.device).float()
+            self.was_walking = walking
             self.gait_indices = torch.remainder(self.gait_indices + self.dt * frequencies, 1.0)
-            self.gait_indices[~self._get_walking_cmd_mask()] = 0
+            self.gait_indices[~walking] = 0
 
             foot_indices = [self.gait_indices + phases + offsets + bounds,
                             self.gait_indices + offsets,
