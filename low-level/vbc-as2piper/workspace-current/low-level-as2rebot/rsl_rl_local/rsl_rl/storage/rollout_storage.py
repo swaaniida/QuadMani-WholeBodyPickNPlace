@@ -75,6 +75,7 @@ class RolloutStorage:
         self.actions_log_prob = torch.zeros(num_transitions_per_env, num_envs, 2, device=self.device)
         self.values = torch.zeros(num_transitions_per_env, num_envs, 2, device=self.device)
         self.returns = torch.zeros(num_transitions_per_env, num_envs, 2, device=self.device)
+        self.norm_each = False
         self.advantages = torch.zeros(num_transitions_per_env, num_envs, 2, device=self.device)
         self.mu = torch.zeros(num_transitions_per_env, num_envs, *actions_shape, device=self.device)
         self.sigma = torch.zeros(num_transitions_per_env, num_envs, *actions_shape, device=self.device)
@@ -147,7 +148,10 @@ class RolloutStorage:
 
         # Compute and normalize the advantages
         self.advantages = self.returns - self.values
-        self.advantages = (self.advantages - self.advantages.mean()) / (self.advantages.std() + 1e-8)
+        if self.norm_each:       # leg and arm separately
+            self.advantages = (self.advantages - self.advantages.mean((0, 1))) / (self.advantages.std((0, 1)) + 1e-8)
+        else:
+            self.advantages = (self.advantages - self.advantages.mean()) / (self.advantages.std() + 1e-8)
 
     def get_statistics(self):
         done = self.dones

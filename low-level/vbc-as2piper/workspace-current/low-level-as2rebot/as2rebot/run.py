@@ -130,6 +130,8 @@ def main():
     p.add_argument('--arm-limit', type=float, help='reward scale, e.g. -2')
     p.add_argument('--arm-loss', type=int, choices=[0, 1], help='0: no PPO loss on the arm outputs, which never reach the robot')
     p.add_argument('--mixing', type=float, help='final share of the arm advantage in the leg update; 0: legs learn from the leg reward only')
+    p.add_argument('--lam', type=float, help='GAE lambda; higher relies less on the critic'); p.add_argument('--gamma', type=float, help='discount')
+    p.add_argument('--steps', type=int, help='policy steps per iteration'); p.add_argument('--adv-norm', choices=['joint', 'each'])
     p.add_argument('--lr', type=float, help='PPO learning rate, e.g. 1e-4')
     args = p.parse_args()
     if args.mode == 'evaluate':

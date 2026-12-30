@@ -30,6 +30,8 @@ DEFAULTS.update(stand_contact=0., pitch_free=.26, impact=-.001, jerk=-.0002)   #
 DEFAULTS['arm_loss'] = 1      # 0: no PPO loss on the 6 arm outputs. The environment sets them to zero (the arm follows the IK), so their loss is only noise for the shared network
 DEFAULTS['lr'] = 2e-4       # fixed PPO learning rate (VBC); also replaces the saved rate when a run continues from a checkpoint
 DEFAULTS['mixing'] = 1.      # share of the arm advantage added to the legs' once the ramp over the first 3000 iterations is complete (VBC: 1)
+DEFAULTS.update(lam=.95, gamma=.99, steps=24)       # GAE lambda, discount and policy steps per iteration (VBC: .95, .99, 24)
+DEFAULTS['adv_norm'] = 'joint'  # 'joint': one mean and std for the leg and arm advantages together (VBC); 'each': separately
 
 def options(preset, overrides=None):
     result = {**DEFAULTS, **PRESETS[preset]}
@@ -51,6 +53,7 @@ def configs(opt, seed=1):
         class runner(AS2RebotCfgPPO.runner): pass
         class algorithm(AS2RebotCfgPPO.algorithm): pass
     env, train = Env(), Train()
+    train.runner.num_steps_per_env = int(opt.get('steps', 24))
     env.seed = train.seed = seed
     env.env.num_envs = int(opt['num_envs']); train.runner.max_iterations = int(opt['iterations'])
     env.rewards.scales.arm_limit = float(opt['arm_limit'])
@@ -68,6 +71,7 @@ def configs(opt, seed=1):
     env.control.arm_ik = str(opt['arm_ik'])
     env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror']); train.runner.arm_loss = bool(opt['arm_loss'])
     train.algorithm.learning_rate = float(opt.get('lr', 2e-4)); train.algorithm.mixing_schedule = [float(opt.get('mixing', 1.)), 0, 3000]
+    train.algorithm.lam, train.algorithm.gamma = float(opt.get('lam', .95)), float(opt.get('gamma', .99)); train.runner.adv_norm = str(opt.get('adv_norm', 'joint'))
     env.rewards.scales.penalty_lin_vel_y = float(opt['slip'])
     env.goal_ee.floor_fraction = float(opt['floor'])
     env.goal_ee.leg_box_frame = {'body': 'body', 'yaw': 'yaw'}[opt.get('leg_box', 'body')]     # runs started earlier have no such option

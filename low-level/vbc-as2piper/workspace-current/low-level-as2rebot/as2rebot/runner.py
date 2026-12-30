@@ -15,6 +15,7 @@ class Runner(OnPolicyRunner):
         self.over_share = self.over_skipped = 0      # iterations in a row, see guard_report
         self.options = None                          # set by train(), stored in every checkpoint for the evaluation
         mirror.check(env.cfg); self.alg.mirror = mirror; self.alg.mirror_loss_coef = train_cfg['runner'].get('mirror_loss_coef', 0.)
+        assert train_cfg['runner'].get('adv_norm', 'joint') in ('joint', 'each'); self.alg.storage.norm_each = train_cfg['runner'].get('adv_norm') == 'each'
         self.alg.arm_loss = bool(train_cfg['runner'].get('arm_loss', True))     # runs started earlier have no such option
 
     def log(self, locs, *args, **kwargs):
