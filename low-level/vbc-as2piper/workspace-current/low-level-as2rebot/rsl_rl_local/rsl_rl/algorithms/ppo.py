@@ -96,6 +96,7 @@ class PPO:
         self.torque_supervision_schedule = torque_supervision_schedule
         self.adaptive_arm_gains = adaptive_arm_gains
         self.counter = 0
+        self.skipped_minibatches, self.minibatches = 0, 0        # updates left out because the loss or gradient was not finite
         self.mirror_loss_coef, self.mirror, self.mean_mirror_loss = 0., None, 0.     # left-right symmetry, set by the runner
 
         # adaptive arm gains
@@ -134,6 +135,10 @@ class PPO:
         if 'time_outs' in infos:
             self.transition.rewards += self.gamma * torch.squeeze(self.transition.values * infos['time_outs'].unsqueeze(1).to(self.device), 1)
         
+        # Robots with a broken simulation state: reward = value and done, so the advantage is 0 and the value target is the value itself.
+        if 'invalid' in infos:
+            self.transition.rewards = torch.where(infos['invalid'].to(self.device)[:, None], self.transition.values, self.transition.rewards)
+
         if 'target_arm_torques' in infos:
             self.transition.target_arm_torques = infos['target_arm_torques'].detach()
             self.transition.current_arm_dof_pos = infos['current_arm_dof_pos'].detach()
@@ -151,6 +156,7 @@ class PPO:
         self.storage.compute_returns(last_values, self.gamma, self.lam)
 
     def update(self):
+        skipped = 0
         mean_mirror_loss = 0
         mean_value_loss = 0
         mean_surrogate_loss = 0
@@ -234,7 +240,7 @@ class PPO:
                     mirrored = self.actor_critic.act_inference(self.mirror.observation(obs_batch))[:, :12]
                     mirror_loss = (mirrored - self.mirror.legs(mu_batch[:, :12])).pow(2).mean()
                     loss = loss + self.mirror_loss_coef * mirror_loss
-                    mean_mirror_loss += mirror_loss.item()
+                    mirror_loss_value = mirror_loss.item()
 
 
                 # adaptive arm gains
@@ -252,20 +258,25 @@ class PPO:
                     arm_torques_loss = (arm_torques - target_arm_torques).pow(2).mean()
                     torque_supervision_weight = self.get_torque_supervision_weight()
                     loss += arm_torques_loss * torque_supervision_weight
-                    mean_arm_torques_loss += arm_torques_loss.item()
+                    arm_torques_loss_value = arm_torques_loss.item()
                 
 
                 # Gradient step
                 self.optimizer.zero_grad()
                 loss.backward()
-                nn.utils.clip_grad_norm_(self.actor_critic.parameters(), self.max_grad_norm)
+                norm = nn.utils.clip_grad_norm_(self.actor_critic.parameters(), self.max_grad_norm)
+                if not self.usable(loss, norm):
+                    skipped += 1
+                    continue
                 self.optimizer.step()
 
+                if self.mirror_loss_coef > 0: mean_mirror_loss += mirror_loss_value
+                if self.torque_supervision: mean_arm_torques_loss += arm_torques_loss_value
                 mean_value_loss += value_loss.item()
                 mean_surrogate_loss += surrogate_loss.item()
                 mean_priv_reg_loss += priv_reg_loss.item()
                 
-        num_updates = self.num_learning_epochs * self.num_mini_batches
+        num_updates = max(self.num_learning_epochs * self.num_mini_batches - skipped, 1)
         mean_value_loss /= num_updates
         mean_surrogate_loss /= num_updates
         mean_arm_torques_loss /= num_updates
@@ -280,6 +291,7 @@ class PPO:
         return mean_value_loss, mean_surrogate_loss, mean_arm_torques_loss, value_mixing_ratio, torque_supervision_weight, mean_priv_reg_loss, priv_reg_coef
     
     def update_dagger(self):
+        skipped = 0
         mean_hist_latent_loss = 0
         if self.actor_critic.is_recurrent:
             generator = self.storage.reccurent_mini_batch_generator(self.num_mini_batches, self.num_learning_epochs)
@@ -299,15 +311,23 @@ class PPO:
                 hist_latent_loss = (priv_latent_batch.detach() - hist_latent_batch).norm(p=2, dim=1).mean()
                 self.hist_encoder_optimizer.zero_grad()
                 hist_latent_loss.backward()
-                nn.utils.clip_grad_norm_(self.actor_critic.actor.history_encoder.parameters(), self.max_grad_norm)
+                norm = nn.utils.clip_grad_norm_(self.actor_critic.actor.history_encoder.parameters(), self.max_grad_norm)
+                if not self.usable(hist_latent_loss, norm):
+                    skipped += 1
+                    continue
                 self.hist_encoder_optimizer.step()
                 
                 mean_hist_latent_loss += hist_latent_loss.item()
-        num_updates = self.num_learning_epochs * self.num_mini_batches
+        num_updates = max(self.num_learning_epochs * self.num_mini_batches - skipped, 1)
         mean_hist_latent_loss /= num_updates
         self.storage.clear()
         self.update_counter()
         return mean_hist_latent_loss
+
+    def usable(self, loss, norm):
+        """False when this minibatch would write NaN or inf into the weights. Called before the optimizer step."""
+        ok = bool(torch.isfinite(loss) & torch.isfinite(norm)); self.minibatches += 1; self.skipped_minibatches += not ok
+        return ok
 
     def enforce_min_std(self):
         current_std = self.actor_critic.std.detach()

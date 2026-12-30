@@ -44,6 +44,7 @@ from legged_gym import LEGGED_GYM_ROOT_DIR
 from legged_gym.utils.helpers import class_to_dict
 from legged_gym.utils.terrain import Terrain, Terrain_Perlin
 from legged_gym.utils.terrain import heightfield_chunk_to_trimesh
+from legged_gym.envs.manip_loco.state_guard import StateGuard
 from legged_gym.utils.arm_control import ArmCommandFilter, ArmIK, arm_drive_properties, rotation_vector, shift_jacobian
 from .b1z1_config import B1Z1RoughCfg
 
@@ -137,6 +138,7 @@ class ManipLoco(LeggedRobot):
         self.gym.refresh_jacobian_tensors(self.sim)
         self.episode_length_buf += 1
         self.common_step_counter += 1
+        self.guard.check()
 
         # prepare quantities
         self.base_quat[:] = self.root_states[:, 3:7]
@@ -163,9 +165,14 @@ class ManipLoco(LeggedRobot):
 
         # compute observations, rewards, resets, ...
         self.check_termination()
+        self.reset_buf |= self.guard.invalid
         self.compute_reward()
+        self.guard.check_reward()
+        self.reset_buf |= self.guard.invalid
         env_ids = self.reset_buf.nonzero(as_tuple=False).flatten()
         self.reset_idx(env_ids, start=False)
+        self.guard.after_reset()
+        self.extras['invalid'] = self.guard.invalid
         self.compute_observations() # in some cases a simulation step might be required to refresh some obs (for example body positions)
 
         self.last_actions[:] = self.actions[:]
@@ -905,6 +912,7 @@ class ManipLoco(LeggedRobot):
                                                    device=self.device).repeat(self.num_envs, 1)
         
         self.curr_ee_goal_cart_world = self._get_ee_goal_spherical_center() + quat_apply(self.base_yaw_quat, self.curr_ee_goal_cart)
+        self.guard = StateGuard(self)
 
         print('------------------------------------------------------')
         print(f'root_states shape: {self.root_states.shape}')

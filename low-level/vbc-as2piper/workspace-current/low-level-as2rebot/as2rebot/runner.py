@@ -12,6 +12,7 @@ from rsl_rl.runners.on_policy_runner import OnPolicyRunner
 class Runner(OnPolicyRunner):
     def __init__(self, env, train_cfg, *args, **kwargs):
         super().__init__(env, train_cfg, *args, **kwargs)
+        self.over_share = self.over_skipped = 0      # iterations in a row, see guard_report
         self.options = None                          # set by train(), stored in every checkpoint for the evaluation
         mirror.check(env.cfg); self.alg.mirror = mirror; self.alg.mirror_loss_coef = train_cfg['runner'].get('mirror_loss_coef', 0.)
 
@@ -23,6 +24,7 @@ class Runner(OnPolicyRunner):
             # About 1 when every foot contact is reported; earlier PiPER runs on rough ground recorded 0.47.
             values['Force/support_ratio'] = sum(values['Force/%s_mean_N' % leg] for leg in ('FL', 'FR', 'RL', 'RR')) / (HW['mass_kg'] * 9.81)
             values['Loss/mirror'] = self.alg.mean_mirror_loss
+            guard, problem = self.guard_report(locs['it']); values.update(guard)
             wandb.log(values, step=locs['it'], commit=False)
             row = {'iteration': locs['it'], **values,
                    'Train/mean_reward': float(np.mean(locs['rewbuffer'])) if locs['rewbuffer'] else None,
@@ -31,7 +33,27 @@ class Runner(OnPolicyRunner):
                    'Perf/gpu_reserved_GB': torch.cuda.max_memory_reserved() / 1e9 if torch.cuda.is_available() else 0.}
             with (Path(self.log_dir) / 'metrics.jsonl').open('a') as f: f.write(json.dumps(row) + '\n')
         self.env.meter.clear()
-        return super().log(locs, *args, **kwargs)
+        super().log(locs, *args, **kwargs)
+        if values and problem: raise RuntimeError(problem)      # after logging, so the last numbers are visible
+
+    def guard_report(self, it):
+        """Metrics of state_guard.py and of skipped PPO minibatches since the last iteration, and the reason to stop, if any."""
+        guard, alg, limit = self.env.guard, self.alg, self.env.cfg.guard
+        share = guard.count / max(guard.steps * self.env.num_envs, 1); skipped = alg.skipped_minibatches / max(alg.minibatches, 1)
+        values = {'Guard/invalid_robot_steps': guard.count, 'Guard/invalid_share': share, 'Guard/stuck_robots': guard.stuck,
+                  'Guard/skipped_minibatches': alg.skipped_minibatches}
+        values.update({'Guard/reason_' + k: v for k, v in guard.reasons.items()})
+        if guard.events and self.log_dir:
+            with (Path(self.log_dir) / 'guard.jsonl').open('a') as f: f.writelines(json.dumps(dict(iteration=it, **e)) + '\n' for e in guard.events)
+            print('GUARD iteration %d: %d robot steps with a broken state %s, %d stuck robots' % (it, guard.count, guard.reasons, guard.stuck), flush=True)
+        if alg.skipped_minibatches: print('GUARD iteration %d: %d of %d minibatches skipped, loss or gradient not finite' % (it, alg.skipped_minibatches, alg.minibatches), flush=True)
+        self.over_share = self.over_share + 1 if share > limit.max_share else 0; self.over_skipped = self.over_skipped + 1 if skipped >= .5 else 0
+        problem = None
+        if share > limit.max_share_once or self.over_share >= limit.max_iterations:
+            problem = 'Too many robots with a broken simulation state: %.3f%% of robot steps in iteration %d, above %.3f%% for %d iterations. See guard.jsonl.' % (100 * share, it, 100 * limit.max_share, self.over_share)
+        elif self.over_skipped >= 3: problem = 'At least half of the PPO minibatches had a loss or gradient that is not finite, 3 iterations in a row (last: %d)' % it
+        guard.clear(); alg.skipped_minibatches = alg.minibatches = 0
+        return values, problem
 
     def save(self, path, it, infos=None):
         alg, env = self.alg, self.env

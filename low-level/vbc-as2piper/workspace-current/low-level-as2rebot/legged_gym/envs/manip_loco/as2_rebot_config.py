@@ -106,6 +106,22 @@ class AS2RebotCfg(B1Z1RoughCfg):
         hf2mesh_method = 'none'                 # meshes are built per chunk in _create_trimesh
         flat_fraction = 0.
 
+    class guard:                                # a robot beyond these limits has a broken simulation state (state_guard.py)
+        # Second number: largest value in 750,000 robot steps on the CPU, untrained and 200-400 iteration policies, flat and rough.
+        # The events that spoiled a rough-ground run needed at least 615 rad/s, 224 m/s or 1,800 rad/s per joint (finite_guard.md).
+        base_lin_vel = 20.                      # m/s, also its change in one policy step; 2.1
+        base_ang_vel = 100.                     # rad/s, also its change in one policy step; 10
+        joint_vel_ratio = 20.                   # times the URDF joint speed, also its change in one policy step; 4.7
+        joint_pos_excess = 1.                   # rad past a joint limit; 0
+        body_lin_vel = 100.                     # m/s per axis, any link; 13
+        body_ang_vel = 500.                     # rad/s per axis, any link; 46
+        contact_force = 2e5                     # N per axis, any link; 7.4e3
+        height = 5.                             # m above or below the ground under the body; .52
+        reward = 10.                            # leg or arm reward of one step; .45. Catches what the limits above let through together
+        max_share = 1e-3                        # stop when more robot steps than this are broken ...
+        max_iterations = 10                     # ... in this many iterations in a row
+        max_share_once = .05                    # or in a single iteration
+
     class rewards(B1Z1RoughCfg.rewards):
         base_height_target = STAND
         feet_height_target = .18                # 0.30 m on B1, scaled by standing height

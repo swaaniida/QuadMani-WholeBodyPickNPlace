@@ -89,6 +89,8 @@ conda activate as2rebot && ./train_compare.sh online
 | `Train/mean_episode_length` | 처음 30–100회에 18 근처까지 줄었다가 100–200회부터 늘어 500에 가까워진다 |
 | `Reset/failures_per_1000_env_steps` | 이전 GPU 학습은 400–600회에 0.05–0.07. 계속 1을 넘으면 문제다 |
 
+시뮬레이션 상태가 깨진 로봇(NaN, 불가능한 속도)은 그 step에 리셋하고 학습에서 뺀다. `Guard/invalid_share`는 0에 가까워야 하고, 0.1%를 10회 연속 넘거나 한 번에 5%를 넘으면 학습이 멈춘다. 자세한 기록은 run 폴더의 `guard.jsonl`에 있다.
+
 평가표의 `pitch`도 본다. CPU 소규모 학습은 800회 무렵 바닥 목표에서 18–41° 숙였다. 5,000회 정책이 바닥 목표에서 여전히 30° 넘게 숙이면 R로 넘어가지 말고 원인을 먼저 본다.
 
 ## 실험 설정
