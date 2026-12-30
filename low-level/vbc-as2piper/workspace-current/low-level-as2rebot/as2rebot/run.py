@@ -132,6 +132,7 @@ def main():
     p.add_argument('--mixing', type=float, help='final share of the arm advantage in the leg update; 0: legs learn from the leg reward only')
     p.add_argument('--lam', type=float, help='GAE lambda; higher relies less on the critic'); p.add_argument('--gamma', type=float, help='discount')
     p.add_argument('--steps', type=int, help='policy steps per iteration'); p.add_argument('--adv-norm', choices=['joint', 'each'])
+    p.add_argument('--pitch-ref', type=float, help='wanted forward lean for floor goals [deg], e.g. 10')
     p.add_argument('--lr', type=float, help='PPO learning rate, e.g. 1e-4')
     args = p.parse_args()
     if args.mode == 'evaluate':

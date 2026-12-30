@@ -350,8 +350,15 @@ class ManipLoco_rewards:
         # Forward or backward lean beyond pitch_free [rad]; a moderate lean toward floor goals stays free.
         q = self.env.base_quat
         pitch = torch.asin(torch.clamp(2. * (q[:, 3] * q[:, 1] - q[:, 2] * q[:, 0]), -1., 1.))
+        wanted = self.env.cfg.rewards.pitch_ref
+        if wanted > 0: pitch = pitch - wanted * self._low_goal_share()
         rew = torch.clamp(pitch.abs() - self.env.cfg.rewards.pitch_free, min=0.)
         return rew, rew
+
+    def _low_goal_share(self):
+        # 1 for EE goals on the ground (up to 5 cm), falling linearly to 0 at pitch_ref_height: the lower the goal, the more forward lean.
+        height, top = self.env.curr_ee_goal_cart_world[:, 2] - self.env._termination_ground_height(), self.env.cfg.rewards.pitch_ref_height
+        return torch.clamp((top - height) / (top - .05), 0., 1.)
 
     def _reward_stand_feet_lift(self):
         # Lifted feet while standing still: each foot counts 0 up to 5 mm clearance and 1 from 25 mm.

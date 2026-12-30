@@ -132,6 +132,8 @@ class AS2RebotCfg(B1Z1RoughCfg):
         arm_limit_margin = .1                   # arm_limit: free distance kept to each arm joint limit [rad]
         arm_limit_ramp_steps = 0                # arm_limit grows linearly over this many policy steps; 0: full size from the start
         pitch_free = .26                        # option P, lean without cost [rad]
+        pitch_ref = 0.                          # forward lean wanted for goals on the ground [rad]; pitch_excess then counts from it
+        pitch_ref_height = .60                  # goal height above ground from which the wanted lean is zero [m]
 
         class scales(B1Z1RoughCfg.rewards.scales):
             foot_contacts_z = 0.                # legacy term, needs foot force sensors
