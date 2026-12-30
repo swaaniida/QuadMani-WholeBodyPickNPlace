@@ -114,6 +114,10 @@ A2는 `--velocity sym`, A3는 `--stand-feet -0.5`, A4는 `--crouch 1`과 같다.
 ./run.sh --mode evaluate --checkpoint runs/stage_R --eval-terrain mixed --eval-payload 1
 ```
 
+팔 모드(`arm_ik`)는 학습 때의 값을 자동으로 쓴다. 체크포인트에 저장된 설정, 같은 폴더의 `manifest.json` 순서로 읽고, 둘 다 없으면 경고를 내고 `vbc`로 평가한다. `--arm-ik`를 주면 그 값이 우선이고 파일 이름에 붙는다. 지형과 지연은 학습과 달라도 그대로 평가하고 `EVAL NOTE`로 알린다.
+
+학습 중 평가는 `./tools/mid_eval.sh`가 한다. 이름이 `cmp_`로 시작하지 않는 run은 `RUN_NAMES="geo_*" ./tools/mid_eval.sh`처럼 지정한다.
+
 정지·전진·후진·회전 여섯 명령을 공중 목표와 바닥 목표로 나눠 잰다. 넘어짐, 속도, EE 오차, 몸통 높이, 발별 접촉 비율, 접촉력이 나온다.
 
 ## 폴더

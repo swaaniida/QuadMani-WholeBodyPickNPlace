@@ -23,6 +23,7 @@ PRESETS = {
 }
 DEFAULTS.update(phase=0, mirror=0., slip=0.)     # random first step of the trot; left-right symmetry loss in PPO; cost per m/s of sideways speed when not told to turn
 DEFAULTS['leg_box'] = 'body' # frame of the goal rejection box around the front feet: body or yaw
+DEFAULTS['arm_ramp'] = 0      # iterations over which arm_limit grows from 0 to full size; 3000 follows the PPO mixing ratio of the arm reward
 DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
 DEFAULTS.update(stand_contact=0., pitch_free=.26, impact=-.001, jerk=-.0002)   # share of feet off the ground while standing; lean without cost [rad]; scales of feet_contact_forces and feet_jerk
 
@@ -48,6 +49,7 @@ def configs(opt, seed=1):
     env.seed = train.seed = seed
     env.env.num_envs = int(opt['num_envs']); train.runner.max_iterations = int(opt['iterations'])
     env.rewards.scales.arm_limit = float(opt['arm_limit'])
+    env.rewards.arm_limit_ramp_steps = int(opt.get('arm_ramp', 0)) * train.runner.num_steps_per_env     # runs started earlier have no such option
     env.rewards.max_contact_force = float(opt['force'])
     env.rewards.scales.stand_no_contact = float(opt['stand_contact'])
     env.rewards.scales.feet_contact_forces = float(opt['impact']); env.rewards.scales.feet_jerk = float(opt['jerk'])
@@ -67,6 +69,8 @@ def configs(opt, seed=1):
     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])
     if opt['terrain'] in ('mixed', 'mixed_trimesh'):        # 40% flat tiles, bumps up to 6 cm (VBC 10 cm scaled by standing height)
         env.terrain.mesh_type = 'heightfield' if opt['terrain'] == 'mixed' else 'trimesh'; env.terrain.height = [0., .06]; env.terrain.flat_fraction = .4
+    elif opt['terrain'] == 'rough':      # original VBC roughness as a heightfield: contact forces are complete on the GPU
+        env.terrain.mesh_type = 'heightfield'; env.terrain.height = [0., .1]
     elif opt['terrain'] == 'vbc':        # original VBC roughness, 0-10 cm
         env.terrain.mesh_type = 'trimesh'; env.terrain.height = [0., .1]
     elif opt['terrain'] != 'flat': raise ValueError(opt['terrain'])

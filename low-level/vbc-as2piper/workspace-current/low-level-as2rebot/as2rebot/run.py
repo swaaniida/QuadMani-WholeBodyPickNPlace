@@ -65,7 +65,7 @@ def train(args):
     env_cfg, train_cfg = configs(opt, seed)
     env = make_env(env_cfg, seed, args.device)
     set_seed(seed)                                   # identical initial weights in every preset
-    runner = Runner(env, class_to_dict(train_cfg), log_dir=str(path), device=args.device); env.meter.clear()
+    runner = Runner(env, class_to_dict(train_cfg), log_dir=str(path), device=args.device); runner.options = dict(opt); env.meter.clear()
     if start: runner.load(str(start))
     remaining = manifest['first_iteration'] + int(opt['iterations']) - runner.current_learning_iteration
     assert remaining > 0, 'Run is already complete'
@@ -102,7 +102,9 @@ def check(args):
     # On rough ground the GPU still misses a few forces (heightfield, 512 robots: 0.87, 6% below half); contact flags also use the foot sensor.
     low, share = (.9, .01) if opt['terrain'] == 'flat' else (.8, .1)
     assert support.mean() > low and (support < .5).float().mean() < share, 'Robots without ground contact'
-    assert failures <= .01 * env.num_envs, 'Robots fall while standing'
+    # Stiff legs without a policy: on bumps of 7-10 cm about 2% roll over, on the VBC trimesh as well (CPU, 400 robots).
+    allowed = .04 if opt['terrain'] in ('rough', 'vbc') else .01
+    assert failures <= allowed * env.num_envs, 'Robots fall while standing'
     # Reward definitions at prescribed speeds and foot heights.
     r = env.reward_container; env.commands[:] = 0; env.commands[:, 0] = .4
     speeds = torch.linspace(-.2, .8, env.num_envs, device=env.device); env.base_lin_vel[:, 0] = speeds
@@ -119,7 +121,7 @@ def main():
     p.add_argument('--wandb', choices=['online', 'offline', 'disabled'], default='offline')
     p.add_argument('--resume', help='run folder to continue'); p.add_argument('--allow-source-change', action='store_true')
     p.add_argument('--init-checkpoint', help='start a new run from this checkpoint')
-    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('stand-contact', float), ('pitch-free', float), ('impact', float), ('jerk', float), ('iterations', int), ('num-envs', int)):
+    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('stand-contact', float), ('pitch-free', float), ('impact', float), ('jerk', float), ('arm-ramp', int), ('iterations', int), ('num-envs', int)):
         p.add_argument('--' + name, type=kind)
     p.add_argument('--checkpoint', nargs='+', help='evaluate: model files or run folders'); p.add_argument('--eval-terrain', choices=['flat', 'mixed'], default='flat')
     p.add_argument('--eval-payload', type=float, default=0.); p.add_argument('--seconds', type=float, default=12.); p.add_argument('--push', action='store_true')

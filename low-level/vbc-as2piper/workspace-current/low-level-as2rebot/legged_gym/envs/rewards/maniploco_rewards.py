@@ -342,6 +342,8 @@ class ManipLoco_rewards:
         margin = self.env.cfg.rewards.arm_limit_margin
         short = torch.clamp(limits[:, 0] + margin - request, min=0.) + torch.clamp(request - limits[:, 1] + margin, min=0.)
         rew = torch.clamp(short.max(dim=1)[0], max=.5)
+        ramp = self.env.cfg.rewards.arm_limit_ramp_steps
+        if ramp > 0: rew = rew * min(self.env.global_steps / ramp, 1.)
         return rew, rew
 
     def _reward_pitch_excess(self):

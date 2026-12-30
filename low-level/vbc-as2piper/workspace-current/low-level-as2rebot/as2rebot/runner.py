@@ -12,6 +12,7 @@ from rsl_rl.runners.on_policy_runner import OnPolicyRunner
 class Runner(OnPolicyRunner):
     def __init__(self, env, train_cfg, *args, **kwargs):
         super().__init__(env, train_cfg, *args, **kwargs)
+        self.options = None                          # set by train(), stored in every checkpoint for the evaluation
         mirror.check(env.cfg); self.alg.mirror = mirror; self.alg.mirror_loss_coef = train_cfg['runner'].get('mirror_loss_coef', 0.)
 
     def log(self, locs, *args, **kwargs):
@@ -38,7 +39,7 @@ class Runner(OnPolicyRunner):
                      history_optimizer_state_dict=alg.hist_encoder_optimizer.state_dict(), iter=it, algorithm_counter=alg.counter,
                      global_steps=env.global_steps, common_step_counter=env.common_step_counter, tot_timesteps=self.tot_timesteps,
                      tot_time=self.tot_time, python_rng=random.getstate(), numpy_rng=np.random.get_state(), torch_rng=torch.get_rng_state(),
-                     cuda_rng=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [], infos=infos)
+                     cuda_rng=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [], infos=infos, options=self.options)
         # Write then rename, so a power loss cannot leave a truncated latest checkpoint.
         torch.save(state, path + '.tmp'); os.replace(path + '.tmp', path)
 

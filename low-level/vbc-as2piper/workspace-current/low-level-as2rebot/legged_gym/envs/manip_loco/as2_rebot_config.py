@@ -114,6 +114,7 @@ class AS2RebotCfg(B1Z1RoughCfg):
         floor_posture_slack = 0.                # option A4 [rad, sum of 12 leg joints]
         floor_height_slack = 0.                 # option A4 [m]
         arm_limit_margin = .1                   # arm_limit: free distance kept to each arm joint limit [rad]
+        arm_limit_ramp_steps = 0                # arm_limit grows linearly over this many policy steps; 0: full size from the start
         pitch_free = .26                        # option P, lean without cost [rad]
 
         class scales(B1Z1RoughCfg.rewards.scales):
