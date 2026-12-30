@@ -27,6 +27,7 @@ DEFAULTS['arm_ramp'] = 0      # iterations over which arm_limit grows from 0 to 
 DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
 DEFAULTS.update(stand_contact=0., pitch_free=.26, impact=-.001, jerk=-.0002)   # share of feet off the ground while standing; lean without cost [rad]; scales of feet_contact_forces and feet_jerk
 
+DEFAULTS['arm_loss'] = 1      # 0: no PPO loss on the 6 arm outputs. The environment sets them to zero (the arm follows the IK), so their loss is only noise for the shared network
 def options(preset, overrides=None):
     result = {**DEFAULTS, **PRESETS[preset]}
     result.update({k: v for k, v in (overrides or {}).items() if v is not None})
@@ -61,7 +62,7 @@ def configs(opt, seed=1):
     env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch']); env.rewards.pitch_free = float(opt['pitch_free'])
     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
     env.control.arm_ik = str(opt['arm_ik'])
-    env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror'])
+    env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror']); train.runner.arm_loss = bool(opt['arm_loss'])
     env.rewards.scales.penalty_lin_vel_y = float(opt['slip'])
     env.goal_ee.floor_fraction = float(opt['floor'])
     env.goal_ee.leg_box_frame = {'body': 'body', 'yaw': 'yaw'}[opt.get('leg_box', 'body')]     # runs started earlier have no such option

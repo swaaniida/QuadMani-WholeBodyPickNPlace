@@ -98,6 +98,7 @@ class PPO:
         self.counter = 0
         self.skipped_minibatches, self.minibatches = 0, 0        # updates left out because the loss or gradient was not finite
         self.mirror_loss_coef, self.mirror, self.mean_mirror_loss = 0., None, 0.     # left-right symmetry, set by the runner
+        self.arm_loss = True                                     # False: leave out the loss of the arm outputs, set by the runner
 
         # adaptive arm gains
         if self.adaptive_arm_gains:
@@ -217,7 +218,9 @@ class PPO:
                 surrogate = - mixing_advantages_batch * ratio
                 surrogate_clipped = - mixing_advantages_batch * torch.clamp(ratio, 1.0 - self.clip_param,
                                                                                 1.0 + self.clip_param)
-                if only_train_leg == True:
+                if not self.arm_loss:        # half, so the leg part keeps the size it has in the mean over both channels
+                    surrogate_loss = .5 * torch.max(surrogate, surrogate_clipped)[:, 0].mean()
+                elif only_train_leg == True:
                     surrogate_loss = torch.max(surrogate, surrogate_clipped)[:, 0].mean()
                 else:
                     surrogate_loss = torch.max(surrogate, surrogate_clipped).mean()
