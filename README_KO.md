@@ -38,10 +38,10 @@ git clone --single-branch --branch backup/as2rebot https://github.com/swaaniida/
 | V4 seed 1 | `ay154yz9` | `cfc5736c` |
 | V4 seed 2 | `6nu87jl8` | `558e2d70` |
 | `diag_V4_delay6k` (V4 seed 1의 6,000회에서 지연 학습 시험) | `4bl57f6z` | `b5f2dbb6` |
-| `cmp_V4d6k_seed1` (**본학습**, 위 시험의 6,800회에서 같은 설정으로 20,000회까지) | `4lkl4isv` | `b5f2dbb6` |
+| `cmp_V4d6k_seed1` (이전 본학습, 위 시험의 6,800회에서 같은 설정으로 이어 가다 8,400회에서 멈추고 보존(예전 팔 gain, 비교용)) | `4lkl4isv` | `b5f2dbb6` |
 | `cmp_V4d6k_seed2` (seed 2 반복, cmp_V4_seed2의 2,600회에서 8,000회까지) | `fi7y1y53` | `b5f2dbb6` |
 | `cmp_HW1_seed1` (팔 gain 범위를 고치려고 초반에 중단) | `ii3s51mb` | `65d6a05b` |
-| `cmp_HW2_seed1` (**새 본학습**, 실물 값을 넣어 처음부터 20,000회. 옵션은 lean_experiment_plan.md 40~41절) | 시작 뒤 기록 | 작업 브랜치 최신 |
+| `cmp_HW2_seed1` (**새 본학습**, 실물 값을 넣어 처음부터 20,000회. 옵션은 lean_experiment_plan.md 40~41절) | `u7u5qmcs` | `e3f47021` |
 | `diag_V4_far14` (V4 seed 1의 2,600회에서 거리별 숙임 시험) | `bo5bjlba` | `558e2d70` |
 
 **멈춘 학습을 이어 가려면** (`policy_files`의 저장본과 manifest를 쓴다. seed 2의 이름은 `V4s2_...`이다)
