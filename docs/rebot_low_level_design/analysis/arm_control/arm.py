@@ -11,11 +11,12 @@ CHAIN = ['rebot_joint%d' % i for i in range(1, 7)] + ['rebot_end_joint']
 EFFORT = np.array([27.] * 3 + [7.] * 3)
 DRIVES = {'train': (np.full(6, 400.), np.full(6, 40.)), 'real': (np.array([120.] * 3 + [18.] * 3), np.array([5.] * 3 + [2.] * 3)),
           'yam': (np.array([80.] * 3 + [10.] * 3), np.array([5.] * 3 + [1.5] * 3)), 'plugin': (np.array([120.] * 3 + [30.] * 3), np.array([5.] * 3 + [2.] * 3)), 'openarm': (np.array([240.] * 3 + [25.] * 3), np.array([5.] * 3 + [.3] * 3)),      # gains used on arms with the same motors
+          'low': (np.array([42.] * 3 + [10.5] * 3), np.array([5.] * 3 + [2.] * 3)), 'top': (np.array([240.] * 3 + [60.] * 3), np.array([5.] * 3 + [2.] * 3)),      # ends of the range used in training
           'mid': (np.array([250.] * 3 + [60.] * 3), np.array([5.] * 3 + [2.] * 3)), 'high': (np.array([400.] * 3 + [100.] * 3), np.array([5.] * 3 + [2.] * 3))}
-CONTROL = {'P': (0, None), 'G': (1, None), 'I': (0, EFFORT), 'GI': (1, EFFORT), 'GIc': (1, np.array([3.] * 3 + [1.] * 3)), 'GIcr': (1, np.array([3.] * 3 + [1.] * 3)), 'GIcr2': (1, np.array([3.] * 3 + [1.] * 3))}
+CONTROL = {'P': (0, None), 'G': (1, None), 'I': (0, EFFORT), 'GI': (1, EFFORT), 'GIc': (1, np.array([3.] * 3 + [1.] * 3)), 'GIcr': (1, np.array([3.] * 3 + [1.] * 3)), 'GIcr2': (1, np.array([3.] * 3 + [1.] * 3)), 'GIcd': (1, np.array([3.] * 3 + [1.] * 3))}     # GIcd: the integral stands still while the tip is within DEAD mm of the goal
 RESET = {'GIcr': 5.5, 'GIcr2': 5.7}      # the integral is emptied when the gripper opens (or 0.2 s after the object is gone)
-PLANT = dict(nominal={}, camera=dict(camera=.1), load05=dict(load=.5), load1=dict(load=1.), weak=dict(scale=.9), strong=dict(scale=1.1), friction=dict(friction=1), imu=dict(imu=1.))
-import os; ROTOR = float(os.environ.get('ROTOR', 1)); DELAY = int(os.environ.get('DELAY', 1)); CASES = os.environ.get('CASES', '').split() or list(PLANT) + ['contact', 'release']     # rotor inertia factor, command delay [20 ms steps]
+PLANT = dict(nominal={}, camera=dict(camera=.1), load05=dict(load=.5), load1=dict(load=1.), weak=dict(scale=.9), strong=dict(scale=1.1), friction=dict(friction=1), imu=dict(imu=1.), kick=dict(kick=1), kickfriction=dict(kick=1, friction=1))
+import os; ROTOR = float(os.environ.get('ROTOR', 1)); DELAY = int(os.environ.get('DELAY', 1)); LONG = float(os.environ.get('LONG', 9.5)); DEAD = float(os.environ.get('DEAD', 2.)); CASES = os.environ.get('CASES', '').split() or list(PLANT) + ['contact', 'release']     # rotor inertia factor, command delay [20 ms steps]
 f = lambda s: ' '.join('%.9g' % v for v in np.atleast_1d(s))
 
 def xml(camera=0., friction=0, table=None, drive=None, scale=1.):
@@ -75,7 +76,7 @@ def run(job):
         if np.linalg.norm(p0 - p) > .002: return None
     if use_g or cap is not None: nom.set(d.qpos)
     a = np.deg2rad(plant.get('imu', 0.)); tilt = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
-    dR = rotvec(R1 @ R0.T); T_END = 9.5 if case in ('contact', 'release') else 5.5; queue = [(d.qpos.copy(), nom.d.qfrc_bias.copy() * use_g)] * (DELAY + 1); log = []
+    dR = rotvec(R1 @ R0.T); T_END = LONG if plant.get('kick') else 9.5 if case in ('contact', 'release') else 5.5; queue = [(d.qpos.copy(), nom.d.qfrc_bias.copy() * use_g)] * (DELAY + 1); log = []
     for step in range(int(T_END * 50)):
         t = step * .02; s = min(t / 1.5, 1.); goal_p = p0 + s * (p1 - p0); Rs = np.zeros(9); qs = np.zeros(4); ang = np.linalg.norm(dR)
         mujoco.mju_axisAngle2Quat(qs, dR / max(ang, 1e-9), ang * s); mujoco.mju_quat2Mat(Rs, qs); goal_R = Rs.reshape(3, 3) @ R0
@@ -83,9 +84,10 @@ def run(job):
         nom.set(d.qpos); p, R = nom.pose(); err = np.r_[goal_p - p, rotvec(goal_R @ R.T)]
         if a: nom.m.opt.gravity[:] = tilt @ [0, 0, -9.81]; mujoco.mj_forward(nom.m, nom.d)
         if case == 'release' and control in RESET and abs(t - RESET[control]) < .01: ik.integral[:] = 0.
+        if control == 'GIcd': ik.integral_gain = 0. if np.linalg.norm(err[:3]) < DEAD / 1000 else .05
         ten = lambda x: torch.tensor(np.asarray(x)[None], dtype=torch.float)
         queue.append((ik.step(ten(d.qpos), ten(nom.jac()), ten(err))[0].numpy().astype(float), nom.d.qfrc_bias.copy() * use_g)); target, ff = queue[-1 - DELAY]
-        w = load * 9.81 if not (case == 'release' and t >= 5.5) else 0.; force = 0.; weight = nom.jac()[:3].T @ [0, 0, -w]
+        w = load * 9.81 if not (case == 'release' and t >= 5.5) else 0.; w += 20. * bool(plant.get('kick') and 5.5 <= t < 5.6); force = 0.; weight = nom.jac()[:3].T @ [0, 0, -w]
         for _ in range(20):
             d.ctrl[:] = target; d.qfrc_applied[:] = plant.get('scale', 1.) * ff + weight
             mujoco.mj_step(m, d)
@@ -94,6 +96,9 @@ def run(job):
         log.append((t, *(goal_p - x), np.linalg.norm(v[3:]), force, *np.abs(d.qfrc_actuator + d.qfrc_applied - weight), np.linalg.norm(rotvec(goal_R @ d.site('tip').xmat.reshape(3, 3).T))))
     L = np.array(log); t = L[:, 0]; e = np.linalg.norm(L[:, 1:4], axis=1) * 1000; late = (t > 4.5) & (t < 5.5)
     out = dict(drive=drive, control=control, case=case, err=e[late].mean(), down=-L[late, 3].mean() * -1000, deg=np.rad2deg(L[late, -1].mean()), shake=np.sqrt((L[late, 4] ** 2).mean()) * 1000, j2=L[late, 7].mean(), peak=L[:, 6:12].max(0).tolist())
+    if plant.get('kick'):          # 20 N push for 0.1 s: movement of the tip about its resting place, before the push and after it
+        z = L[:, 1:4] * 1000; end = t > LONG - 3.; rest = z[end].mean(0); off = np.linalg.norm(z - rest, axis=1); swing = lambda k: float(np.linalg.norm(np.ptp(z[k], axis=0)))
+        far = np.where((t >= 5.6) & (off > 2.))[0]; out.update(before=swing(late), after=swing(end), speed=float(L[end, 4].mean() * 1000), turns=int((np.diff(np.sign(np.diff(z[end, 2]))) != 0).sum()), rest_err=float(e[end].mean()), kick=float(off[t >= 5.5].max()), settle=float(t[far[-1]] - 5.6) if len(far) else 0.)
     if case in ('contact', 'release'):
         after = t >= 5.5
         out.update(f1=L[(t > 2.4) & (t < 2.6), 5].mean(), f4=L[(t > 5.3) & (t < 5.5), 5].mean(), over=max(0., (-L[t >= (6.5 if case == 'contact' else 5.5), 3]).max() * 1000), end=e[-25:].mean())

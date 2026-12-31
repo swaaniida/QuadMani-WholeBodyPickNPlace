@@ -9,5 +9,5 @@ ks=[k for k in h[-1] if any(s in k for s in ('Guard/','support_ratio','episode_l
 it=np.array([x['_step'] for x in h])
 for k in ks:
     v=lambda c:np.mean([x[k] for x,i in zip(h,it) if abs(i-c)<=5 and x.get(k) is not None] or [np.nan])
-    try: print(k,[round(float(v(c)),4) for c in (400,600,800,1000,1200)])
+    try: print(k,[round(float(v(c)),4) for c in (1000,1200,1400,1600,1800)])
     except TypeError: pass
