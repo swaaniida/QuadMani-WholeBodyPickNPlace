@@ -102,3 +102,27 @@
 - 접촉 시험은 단단한 평면을 수직으로 30 mm 누른 한 가지다. 걷는 로봇 결과는 평가 seed 1개다.
 
 다시 실행: `analysis/arm_control/arm.py`(고정 팔), `walk.py`(걷는 로봇).
+
+## 7. 실제 팔들이 쓰는 gain (12/31 18:30 추가)
+
+MIT 모드 Kp/Kd. J1–3은 DM4340 계열, 손목은 DM4310이다. 모두 문서나 코드에서 읽은 값이고 우리 팔에서 확인한 것은 아니다.
+
+| 출처 | 로봇 | J1–3 | 손목 | 비고 |
+|---|---|---|---|---|
+| [Seeed 위키](https://wiki.seeedstudio.com/rebot_arm_b601_dm_pinocchio_meshcat/) | B601-DM | 120/8 | 18/2 | Kd 8은 모터 범위(5)를 넘음 |
+| [physicalai 플러그인](https://pypi.org/project/physicalai-rebot-b601-plugin/0.9.0/) | B601-DM | **120/5** | **Kp 30** | Seeed 값에서 Kd를 5로 제한, 손목은 18 → 30. 페이지가 열리지 않아 검색 결과의 발췌로 확인. 손목 Kd는 확인 못 함(Seeed의 2를 씀) |
+| [LeRobot](https://raw.githubusercontent.com/huggingface/lerobot/main/src/lerobot/robots/rebot_b601_follower/motor_family.py) | B601-DM | 45/12 | 8~9/1 | 중력 보상 없음. Kd 12도 범위를 넘음 |
+| [YAM](https://raw.githubusercontent.com/i2rt-robotics/i2rt/main/i2rt/robots/config/yam_v1.yml) | YAM (팔 4.3 kg) | 80/5 | 10/1.5 | 중력 보상 배율 1.0~1.2, 관절 마찰 0.3 / 0.06 Nm |
+| [OpenArm](https://raw.githubusercontent.com/huggingface/lerobot/main/src/lerobot/robots/openarm_follower/config_openarm_follower.py) | OpenArm (DM4340은 J3, J4) | 240/3, 240/5 | 24~31/0.3 | |
+
+**결정:** 기준값은 같은 로봇용인 **120/5, 30/2**. 학습은 Kp를 0.35~2배(J1–3 42~240, 손목 10.5~60)에서 뽑는다. 위 값들이 LeRobot 손목(8~9)만 빼고 모두 들어간다. 5절 4번의 "400/5에서 시작"은 근거가 없는 값이므로 취소하고 120/5, 30/2에서 시작한다.
+
+**중력 보상 + 작은 적분 + 놓을 때 비움**으로 다시 쟀다.
+
+| gain | 고정 팔: 0 / 0.5 / 1 kg [mm] | 놓을 때 튐 | 걷기 0.1 kg 공중/바닥 [mm] | 걷기 0.5 kg |
+|---|---|---|---|---|
+| YAM 80/5, 10/1.5 | 0.0 / 3.2 / 43 | 16 | 3.6 / 6.1 | 3.9 / 7.4 |
+| 플러그인 120/5, 30/2 | 0.0 / 1.1 / 21 | 11 | 4.2 / 7.4 | 4.3 / 8.7 |
+| OpenArm 240/5, 25/0.3 | 0.1 / 1.3 / 17 | 13 | 8.2 / 12.8 | |
+
+걷기에서 넘어짐은 모두 0이고 속도도 같다. 2절의 기준은 세 gain에서 모두 채운다.

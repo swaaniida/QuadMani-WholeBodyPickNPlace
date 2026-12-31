@@ -37,7 +37,7 @@ DEFAULTS['critic_state'] = 0   # 1: the value function also sees simulator state
 DEFAULTS['pitch_stiff'] = 0.   # >0: pitch cost grows with the square of the error, equal to the plain cost at this error [deg]; straight beyond twice this error. 0: plain
 DEFAULTS['pitch_ref_far'] = 0. # wanted lean for ground goals at least .55 m ahead of the arm base [deg], growing from pitch_ref at .35 m; 0: pitch_ref at every distance. Needs pitch_ref
 DEFAULTS['delay_from'] = 10000 # iteration from which actions reach the robot one policy step late (VBC: 10000)
-DEFAULTS['arm_drive'] = 'vbc'   # 'mit': gains the DM motors accept in MIT mode (kd at most 5), stiffness drawn between 1/4 and 1 of 400 / 100 because the final gains need the real arm
+DEFAULTS['arm_drive'] = 'vbc'   # 'mit': gains the DM motors accept in MIT mode (kd at most 5), 120/5 and 30/2 as on the B601-DM (physicalai plugin), stiffness drawn between .35 and 2 of that, which spans the gains of other arms with these motors
 DEFAULTS['wrist_camera'] = 0   # 1: model with the wrist camera and its mount, .102 kg
 DEFAULTS['leg_friction'] = 0.  # largest Coulomb friction of a leg joint [Nm]
 DEFAULTS['pitch_ref'] = 0.     # wanted forward lean for goals on the ground [deg], falling to 0 for goals 0.6 m high; the pitch cost counts from it
@@ -85,8 +85,8 @@ def configs(opt, seed=1):
     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
     env.control.arm_ik = str(opt['arm_ik'])
     if opt.get('arm_drive', 'vbc') == 'mit':
-        env.control.arm_drive_stiffness = [400.] * 3 + [100.] * 3; env.control.arm_drive_damping = [5.] * 3 + [2.] * 3
-        env.control.arm_drive_scale_damping = False; env.domain_rand.arm_motor_strength_range = [.25, 1.]
+        env.control.arm_drive_stiffness = [120.] * 3 + [30.] * 3; env.control.arm_drive_damping = [5.] * 3 + [2.] * 3
+        env.control.arm_drive_scale_damping = False; env.domain_rand.arm_motor_strength_range = [.35, 2.]
     elif opt.get('arm_drive', 'vbc') != 'vbc': raise ValueError(opt['arm_drive'])
     if int(opt.get('wrist_camera', 0)): env.asset.file = AS2RebotCfg.asset.file.replace('training.urdf', 'training_camera.urdf')
     env.domain_rand.leg_friction_range = [0., float(opt.get('leg_friction', 0.))]

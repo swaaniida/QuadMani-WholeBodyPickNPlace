@@ -15,7 +15,7 @@ def new():
         p = env.gym.get_actor_dof_properties(env.envs[i], env.actor_handles[i])
         assert torch.allclose(torch.tensor(p['stiffness'][12:18]), kp[i], rtol=1e-4) and p['damping'][12:18].tolist() == [5.] * 3 + [2.] * 3
         assert (p['effort'][12:18] == [27.] * 3 + [7.] * 3).all()
-    assert (kp[:, :3] >= 100).all() and (kp[:, :3] <= 400).all() and (kp[:, 3:] >= 25).all() and (kp[:, 3:] <= 100).all() and kp[:, 0].std() > 30
+    assert (kp[:, :3] >= 42).all() and (kp[:, :3] <= 240).all() and (kp[:, 3:] >= 10.5).all() and (kp[:, 3:] <= 60).all() and kp[:, 0].std() > 20
     assert torch.allclose(env.arm_ik.integral_limit * kp, torch.tensor([3.] * 3 + [1.] * 3).expand(env.num_envs, 6))
     links = {l.get('name'): float(l.find('inertial/mass').get('value')) for l in XML.parse(env.cfg.asset.file.format(LEGGED_GYM_ROOT_DIR=LEGGED_GYM_ROOT_DIR)).getroot().findall('link') if l.find('inertial') is not None}
     arm = sum(m for name, m in links.items() if name.startswith('rebot_') and name != 'rebot_base_link'); assert links['rebot_wrist_camera'] == .102 and abs(float(env.arm_masses.sum()) - arm) < 1e-3, (env.arm_masses.sum(), arm)

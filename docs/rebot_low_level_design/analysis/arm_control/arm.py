@@ -10,6 +10,7 @@ URDF = CODE / 'resources/robots/as2rebot/urdf/as2rebot_training.urdf'
 CHAIN = ['rebot_joint%d' % i for i in range(1, 7)] + ['rebot_end_joint']
 EFFORT = np.array([27.] * 3 + [7.] * 3)
 DRIVES = {'train': (np.full(6, 400.), np.full(6, 40.)), 'real': (np.array([120.] * 3 + [18.] * 3), np.array([5.] * 3 + [2.] * 3)),
+          'yam': (np.array([80.] * 3 + [10.] * 3), np.array([5.] * 3 + [1.5] * 3)), 'plugin': (np.array([120.] * 3 + [30.] * 3), np.array([5.] * 3 + [2.] * 3)), 'openarm': (np.array([240.] * 3 + [25.] * 3), np.array([5.] * 3 + [.3] * 3)),      # gains used on arms with the same motors
           'mid': (np.array([250.] * 3 + [60.] * 3), np.array([5.] * 3 + [2.] * 3)), 'high': (np.array([400.] * 3 + [100.] * 3), np.array([5.] * 3 + [2.] * 3))}
 CONTROL = {'P': (0, None), 'G': (1, None), 'I': (0, EFFORT), 'GI': (1, EFFORT), 'GIc': (1, np.array([3.] * 3 + [1.] * 3)), 'GIcr': (1, np.array([3.] * 3 + [1.] * 3)), 'GIcr2': (1, np.array([3.] * 3 + [1.] * 3))}
 RESET = {'GIcr': 5.5, 'GIcr2': 5.7}      # the integral is emptied when the gripper opens (or 0.2 s after the object is gone)
@@ -99,6 +100,6 @@ def run(job):
     return out
 
 if __name__ == '__main__':
-    n = int(sys.argv[2]) if len(sys.argv) > 2 else 24; Q = goals(n + 1); jobs = [(dr, c, k, Q[i], Q[i + 1]) for dr in DRIVES for c in (os.environ.get('CONTROLS', '').split() or CONTROL) for k in CASES for i in range(n)]
+    n = int(sys.argv[2]) if len(sys.argv) > 2 else 24; Q = goals(n + 1); jobs = [(dr, c, k, Q[i], Q[i + 1]) for dr in (os.environ.get('DRIVE_SET', '').split() or DRIVES) for c in (os.environ.get('CONTROLS', '').split() or CONTROL) for k in CASES for i in range(n)]
     with mp.Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 14) as pool: R = [r for r in pool.imap_unordered(run, jobs, 8) if r]
     json.dump(R, open(sys.argv[1], 'w'))

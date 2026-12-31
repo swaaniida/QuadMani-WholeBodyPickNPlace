@@ -3,7 +3,7 @@ Usage: DRIVE=high CONTROL=GIc python3 walk.py --mode evaluate --device cpu --del
 Gravity torque is added as an offset of the joint target, which equals a feedforward torque of an MIT drive. The payload is unknown to the model."""
 import isaacgym, os, sys, torch
 from as2rebot import evaluate as E, run
-kp, kd = {'train': ([400.] * 6, [40.] * 6), 'real': ([120.] * 3 + [18.] * 3, [5.] * 3 + [2.] * 3), 'mid': ([250.] * 3 + [60.] * 3, [5.] * 3 + [2.] * 3), 'high': ([400.] * 3 + [100.] * 3, [5.] * 3 + [2.] * 3)}[os.environ['DRIVE']]
+kp, kd = {'train': ([400.] * 6, [40.] * 6), 'real': ([120.] * 3 + [18.] * 3, [5.] * 3 + [2.] * 3), 'yam': ([80.] * 3 + [10.] * 3, [5.] * 3 + [1.5] * 3), 'plugin': ([120.] * 3 + [30.] * 3, [5.] * 3 + [2.] * 3), 'openarm': ([240.] * 3 + [25.] * 3, [5.] * 3 + [.3] * 3), 'mid': ([250.] * 3 + [60.] * 3, [5.] * 3 + [2.] * 3), 'high': ([400.] * 3 + [100.] * 3, [5.] * 3 + [2.] * 3)}[os.environ['DRIVE']]
 control = os.environ['CONTROL']; use_g = control in ('G', 'GIc'); cap = {'I': None, 'GIc': [3.] * 3 + [1.] * 3}.get(control, 0)
 make = E.make_env if hasattr(E, 'make_env') else run.make_env
 
