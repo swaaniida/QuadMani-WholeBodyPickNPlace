@@ -1,4 +1,11 @@
-import wandb,numpy as np
-api=wandb.Api(timeout=40); r=[x for x in api.runs('quadruped_capstone/as2rebot-low') if x.name=='cmp_V3_seed1'][0]; h=r.history(samples=8000,pandas=False)
-K=['Posture/pitch_floor_deg','Posture/pitch_air_deg','RewardRaw/leg/pitch_excess','RewardWeighted/leg/pitch_excess','RewardWeighted/leg/roll','RewardTotal/leg_before_div100','Train/mean_episode_length']
-for k in K: print('%-36s'%k,*['%8.3f'%np.mean([a[k] for a in h if c<=a['_step']<c+10 and isinstance(a.get(k),(int,float))] or [np.nan]) for c in (0,20,50,100,150,200,300,400,500)])
+import wandb,numpy as np,sys
+from concurrent.futures import ThreadPoolExecutor
+api=wandb.Api(timeout=40); K=['_step','Posture/pitch_floor_deg','Posture/pitch_air_deg','RewardTotal/leg_before_div100','Reset/failures_per_1000_env_steps','Tracking/yaw_rmse_rad_s']
+end=int(sys.argv[1]); N=['final_seed1','cmp_HW2_seed1','cmp_V4_seed1','cmp_V4_seed2']
+def g(n):
+    r=list(api.runs('quadruped_capstone/as2rebot-low',filters={'display_name':n}))
+    return n,(list(r[0].scan_history(keys=K,max_step=end)) if r else [])
+for n,H in ThreadPoolExecutor(4).map(g,N):
+    print(n,'last',H[-1]['_step'] if H else None)
+    for lab,k in (('floor',K[1]),('air',K[2]),('leg',K[3]),('yaw',K[5])):
+        print('  %-5s'%lab,' '.join('%d:%.2f'%(a,np.mean(v)) for a in range(100,end,int(sys.argv[2])) if len(v:=[h[k] for h in H if a<=h['_step']<a+int(sys.argv[2])])>5))
