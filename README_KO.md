@@ -41,10 +41,11 @@ git clone --single-branch --branch backup/as2rebot https://github.com/swaaniida/
 | `cmp_V4d6k_seed1` (이전 본학습, 위 시험의 6,800회에서 같은 설정으로 이어 가다 8,400회에서 멈추고 보존(예전 팔 gain, 비교용)) | `4lkl4isv` | `b5f2dbb6` |
 | `cmp_V4d6k_seed2` (seed 2 반복, cmp_V4_seed2의 2,600회에서 8,000회까지) | `fi7y1y53` | `b5f2dbb6` |
 | `cmp_HW1_seed1` (팔 gain 범위를 고치려고 초반에 중단) | `ii3s51mb` | `65d6a05b` |
-| `cmp_HW2_seed1` (**새 본학습**, 실물 값을 넣어 처음부터 20,000회. 옵션은 lean_experiment_plan.md 40~41절) | `u7u5qmcs` | `e3f47021` |
+| `cmp_HW2_seed1` (4,000회 판정 실패로 멈추고 보존(55절). 실물 값을 넣어 처음부터 20,000회. 옵션은 lean_experiment_plan.md 40~41절) | `u7u5qmcs` | `e3f47021` |
 | `diag_HW2k_critic` (HW2의 1,600회에서 갈라 `--critic-state 1`만 바꾼 시험, 2,430회까지. 45~46절) | `3k7r2m78` | `e3f47021` |
 | `diag_HW2k_nofric` (HW2의 1,600회에서 갈라 `--leg-friction 0`만 바꾼 시험. GPU 자리 때문에 약 1,650회에서 멈춤, 판정 없음) | `raif97rf` | `e3f47021` |
 | `cmp_HW2c_seed1` (위 critic 시험의 2,431회에서 같은 설정으로 20,000회까지 이어 감. 53절) | `rlmgh3ze` | `e3f47021` |
+| `diag_HW2k_delay` (HW2의 2,600회에서 갈라 `--delay-from 2600`만 바꾼 시험, 3,630회까지. 54~55절) | `v874xo18` | `e3f47021` |
 | `diag_V4_far14` (V4 seed 1의 2,600회에서 거리별 숙임 시험) | `bo5bjlba` | `558e2d70` |
 
 **멈춘 학습을 이어 가려면** (`policy_files`의 저장본과 manifest를 쓴다. seed 2의 이름은 `V4s2_...`이다)
