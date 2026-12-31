@@ -1,0 +1,89 @@
+body .324 m, best fore-aft shift with CoM within 40 mm; per pitch: arm effort | J2 Nm (1 kg) | leg effort | peak leg torque | joint margin deg | manip | EE mm
+goal 0.35 ahead, 0.50 high, side 0
+    -20  arm 0.154 | J2  7.1 (11.3) | leg 0.072 | peak 11% | margin  31.8 | sv 0.187 | EE   0 | shift +0.00, CoM without shift +22 mm
+    -15  arm 0.140 | J2  6.5 (10.4) | leg 0.076 | peak 11% | margin  25.8 | sv 0.185 | EE   0 | shift +0.00, CoM without shift +26 mm
+    -10  arm 0.127 | J2  5.8 ( 9.5) | leg 0.080 | peak 11% | margin  20.0 | sv 0.182 | EE   0 | shift +0.00, CoM without shift +30 mm
+     -5  arm 0.116 | J2  5.0 ( 8.5) | leg 0.083 | peak 12% | margin  14.6 | sv 0.175 | EE   0 | shift +0.00, CoM without shift +33 mm
+      0  arm 0.108 | J2  4.2 ( 7.4) | leg 0.085 | peak 13% | margin   9.8 | sv 0.163 | EE   0 | shift +0.00, CoM without shift +36 mm
+      5  arm 0.105 | J2  3.1 ( 6.2) | leg 0.088 | peak 14% | margin   5.9 | sv 0.142 | EE   0 | shift +0.00, CoM without shift +38 mm
+     10  arm 0.110 | J2  1.9 ( 4.7) | leg 0.089 | peak 14% | margin   3.7 | sv 0.108 | EE   0 | shift +0.00, CoM without shift +39 mm
+goal 0.55 ahead, 0.50 high, side 0
+    -20  arm 0.316 | J2 12.2 (18.4) | leg 0.082 | peak 12% | margin  19.4 | sv 0.167 | EE   0 | shift -0.02, CoM without shift +42 mm
+    -15  arm 0.291 | J2 11.5 (17.5) | leg 0.086 | peak 11% | margin  29.1 | sv 0.174 | EE   0 | shift -0.02, CoM without shift +46 mm
+    -10  arm 0.268 | J2 10.9 (16.6) | leg 0.089 | peak 12% | margin  38.7 | sv 0.180 | EE   0 | shift -0.02, CoM without shift +49 mm
+     -5  arm 0.247 | J2 10.2 (15.7) | leg 0.093 | peak 13% | margin  48.6 | sv 0.184 | EE   0 | shift -0.02, CoM without shift +53 mm
+      0  arm 0.227 | J2  9.5 (14.7) | leg 0.095 | peak 14% | margin  58.6 | sv 0.187 | EE   0 | shift -0.02, CoM without shift +57 mm
+      5  arm 0.210 | J2  8.9 (13.8) | leg 0.106 | peak 14% | margin  54.8 | sv 0.188 | EE   0 | shift -0.04, CoM without shift +60 mm
+     10  arm 0.194 | J2  8.2 (12.9) | leg 0.107 | peak 15% | margin  50.0 | sv 0.188 | EE   0 | shift -0.04, CoM without shift +63 mm
+goal 0.65 ahead, 0.50 high, side 0
+    -20  arm 0.420 | J2 14.5 (21.6) | leg 0.081 | peak 11% | margin   0.0 | sv 0.111 | EE  47 | shift -0.02, CoM without shift +51 mm
+    -15  arm 0.395 | J2 14.1 (21.0) | leg 0.086 | peak 11% | margin   8.2 | sv 0.135 | EE   0 | shift -0.02, CoM without shift +55 mm
+    -10  arm 0.368 | J2 13.5 (20.1) | leg 0.101 | peak 12% | margin  20.3 | sv 0.150 | EE   0 | shift -0.04, CoM without shift +59 mm
+     -5  arm 0.342 | J2 12.8 (19.2) | leg 0.104 | peak 13% | margin  31.5 | sv 0.162 | EE   0 | shift -0.04, CoM without shift +63 mm
+      0  arm 0.318 | J2 12.2 (18.4) | leg 0.106 | peak 14% | margin  42.2 | sv 0.172 | EE   0 | shift -0.04, CoM without shift +67 mm
+      5  arm 0.296 | J2 11.5 (17.5) | leg 0.108 | peak 15% | margin  52.8 | sv 0.179 | EE   0 | shift -0.04, CoM without shift +70 mm
+     10  arm 0.275 | J2 10.9 (16.6) | leg 0.110 | peak 16% | margin  63.3 | sv 0.185 | EE   0 | shift -0.04, CoM without shift +74 mm
+goal 0.35 ahead, 0.70 high, side 0
+    -20  arm 0.155 | J2  5.5 ( 9.6) | leg 0.066 | peak 11% | margin  29.8 | sv 0.188 | EE   0 | shift +0.02, CoM without shift +16 mm
+    -15  arm 0.146 | J2  4.6 ( 8.6) | leg 0.070 | peak 11% | margin  24.9 | sv 0.184 | EE   0 | shift +0.02, CoM without shift +19 mm
+    -10  arm 0.139 | J2  3.7 ( 7.4) | leg 0.080 | peak 11% | margin  20.8 | sv 0.177 | EE   0 | shift +0.00, CoM without shift +22 mm
+     -5  arm 0.136 | J2  2.8 ( 6.3) | leg 0.082 | peak 11% | margin  17.7 | sv 0.165 | EE   0 | shift +0.00, CoM without shift +25 mm
+      0  arm 0.137 | J2  1.8 ( 5.1) | leg 0.084 | peak 12% | margin  16.1 | sv 0.149 | EE   0 | shift +0.00, CoM without shift +27 mm
+      5  arm 0.139 | J2  0.9 ( 4.0) | leg 0.086 | peak 13% | margin  16.0 | sv 0.133 | EE   0 | shift +0.00, CoM without shift +30 mm
+     10  arm 0.140 | J2  0.2 ( 3.0) | leg 0.087 | peak 14% | margin  17.7 | sv 0.122 | EE   0 | shift +0.00, CoM without shift +32 mm
+goal 0.55 ahead, 0.70 high, side 0
+    -20  arm 0.303 | J2 11.0 (17.2) | leg 0.072 | peak 11% | margin  38.1 | sv 0.167 | EE   0 | shift +0.00, CoM without shift +37 mm
+    -15  arm 0.281 | J2 10.3 (16.2) | leg 0.086 | peak 12% | margin  48.5 | sv 0.175 | EE   0 | shift -0.02, CoM without shift +41 mm
+    -10  arm 0.260 | J2  9.6 (15.2) | leg 0.089 | peak 11% | margin  58.8 | sv 0.181 | EE   0 | shift -0.02, CoM without shift +44 mm
+     -5  arm 0.241 | J2  8.8 (14.3) | leg 0.092 | peak 12% | margin  68.0 | sv 0.185 | EE   0 | shift -0.02, CoM without shift +48 mm
+      0  arm 0.224 | J2  8.1 (13.3) | leg 0.094 | peak 13% | margin  63.3 | sv 0.189 | EE   0 | shift -0.02, CoM without shift +51 mm
+      5  arm 0.210 | J2  7.4 (12.3) | leg 0.097 | peak 14% | margin  59.6 | sv 0.191 | EE   0 | shift -0.02, CoM without shift +54 mm
+     10  arm 0.198 | J2  6.6 (11.4) | leg 0.099 | peak 15% | margin  57.0 | sv 0.192 | EE   0 | shift -0.02, CoM without shift +57 mm
+goal 0.25 ahead, 0.90 high, side 0
+    -20  arm 0.118 | J2  2.1 ( 5.3) | leg 0.066 | peak 10% | margin  32.0 | sv 0.183 | EE   0 | shift +0.02, CoM without shift +3 mm
+    -15  arm 0.115 | J2  1.2 ( 4.2) | leg 0.070 | peak 10% | margin  30.1 | sv 0.178 | EE   0 | shift +0.02, CoM without shift +6 mm
+    -10  arm 0.113 | J2  0.4 ( 3.2) | leg 0.074 | peak 11% | margin  29.5 | sv 0.172 | EE   0 | shift +0.02, CoM without shift +9 mm
+     -5  arm 0.111 | J2  0.3 ( 2.2) | leg 0.076 | peak 11% | margin  30.2 | sv 0.167 | EE   0 | shift +0.02, CoM without shift +13 mm
+      0  arm 0.108 | J2  0.9 ( 1.3) | leg 0.079 | peak 12% | margin  25.1 | sv 0.165 | EE   0 | shift +0.02, CoM without shift +16 mm
+      5  arm 0.105 | J2  1.5 ( 0.5) | leg 0.081 | peak 13% | margin  15.2 | sv 0.167 | EE   0 | shift +0.02, CoM without shift +20 mm
+     10  arm 0.101 | J2  2.0 ( 0.2) | leg 0.085 | peak 13% | margin   7.0 | sv 0.172 | EE   0 | shift +0.00, CoM without shift +24 mm
+goal 0.35 ahead, 0.90 high, side 0
+    -20  arm 0.156 | J2  4.8 ( 9.0) | leg 0.066 | peak 10% | margin  52.1 | sv 0.186 | EE   0 | shift +0.02, CoM without shift +14 mm
+    -15  arm 0.147 | J2  4.0 ( 8.0) | leg 0.070 | peak 11% | margin  48.6 | sv 0.187 | EE   0 | shift +0.02, CoM without shift +17 mm
+    -10  arm 0.140 | J2  3.2 ( 6.9) | leg 0.074 | peak 11% | margin  46.2 | sv 0.187 | EE   0 | shift +0.02, CoM without shift +20 mm
+     -5  arm 0.134 | J2  2.5 ( 5.9) | leg 0.082 | peak 11% | margin  44.9 | sv 0.186 | EE   0 | shift +0.00, CoM without shift +23 mm
+      0  arm 0.129 | J2  1.7 ( 5.0) | leg 0.084 | peak 12% | margin  44.9 | sv 0.185 | EE   0 | shift +0.00, CoM without shift +27 mm
+      5  arm 0.124 | J2  1.1 ( 4.1) | leg 0.086 | peak 13% | margin  40.6 | sv 0.186 | EE   0 | shift +0.00, CoM without shift +30 mm
+     10  arm 0.119 | J2  0.5 ( 3.3) | leg 0.087 | peak 14% | margin  31.3 | sv 0.189 | EE   0 | shift +0.00, CoM without shift +33 mm
+goal 0.45 ahead, 0.90 high, side 0
+    -20  arm 0.214 | J2  7.7 (12.8) | leg 0.072 | peak 11% | margin  65.0 | sv 0.176 | EE   0 | shift +0.00, CoM without shift +25 mm
+    -15  arm 0.199 | J2  6.9 (11.8) | leg 0.076 | peak 11% | margin  72.1 | sv 0.182 | EE   0 | shift +0.00, CoM without shift +28 mm
+    -10  arm 0.185 | J2  6.1 (10.8) | leg 0.080 | peak 11% | margin  68.1 | sv 0.186 | EE   0 | shift +0.00, CoM without shift +31 mm
+     -5  arm 0.173 | J2  5.4 ( 9.8) | leg 0.083 | peak 12% | margin  65.2 | sv 0.190 | EE   0 | shift +0.00, CoM without shift +34 mm
+      0  arm 0.163 | J2  4.6 ( 8.9) | leg 0.086 | peak 13% | margin  63.5 | sv 0.193 | EE   0 | shift +0.00, CoM without shift +38 mm
+      5  arm 0.153 | J2  3.9 ( 7.9) | leg 0.094 | peak 13% | margin  63.0 | sv 0.195 | EE   0 | shift -0.02, CoM without shift +41 mm
+     10  arm 0.145 | J2  3.3 ( 7.1) | leg 0.095 | peak 14% | margin  54.2 | sv 0.198 | EE   0 | shift -0.02, CoM without shift +44 mm
+goal 0.25 ahead, 1.00 high, side 0
+    -20  arm 0.111 | J2  2.2 ( 5.4) | leg 0.066 | peak 10% | margin  51.7 | sv 0.187 | EE   0 | shift +0.02, CoM without shift +3 mm
+    -15  arm 0.106 | J2  1.4 ( 4.4) | leg 0.070 | peak 10% | margin  50.2 | sv 0.188 | EE   0 | shift +0.02, CoM without shift +7 mm
+    -10  arm 0.102 | J2  0.7 ( 3.4) | leg 0.074 | peak 11% | margin  49.9 | sv 0.189 | EE   0 | shift +0.02, CoM without shift +10 mm
+     -5  arm 0.098 | J2  0.0 ( 2.5) | leg 0.077 | peak 11% | margin  45.5 | sv 0.190 | EE   0 | shift +0.02, CoM without shift +14 mm
+      0  arm 0.094 | J2  0.6 ( 1.7) | leg 0.079 | peak 12% | margin  36.4 | sv 0.193 | EE   0 | shift +0.02, CoM without shift +18 mm
+      5  arm 0.090 | J2  1.2 ( 0.9) | leg 0.084 | peak 13% | margin  28.3 | sv 0.197 | EE   0 | shift +0.00, CoM without shift +21 mm
+     10  arm 0.087 | J2  1.7 ( 0.1) | leg 0.085 | peak 14% | margin  21.3 | sv 0.202 | EE   0 | shift +0.00, CoM without shift +25 mm
+goal 0.35 ahead, 1.00 high, side 0
+    -20  arm 0.150 | J2  4.9 ( 9.1) | leg 0.066 | peak 11% | margin  70.8 | sv 0.182 | EE   0 | shift +0.02, CoM without shift +14 mm
+    -15  arm 0.140 | J2  4.1 ( 8.1) | leg 0.070 | peak 11% | margin  67.7 | sv 0.186 | EE   0 | shift +0.02, CoM without shift +17 mm
+    -10  arm 0.131 | J2  3.4 ( 7.1) | leg 0.074 | peak 11% | margin  65.7 | sv 0.190 | EE   0 | shift +0.02, CoM without shift +21 mm
+     -5  arm 0.123 | J2  2.7 ( 6.1) | leg 0.082 | peak 11% | margin  64.9 | sv 0.193 | EE   0 | shift +0.00, CoM without shift +24 mm
+      0  arm 0.116 | J2  2.0 ( 5.2) | leg 0.084 | peak 12% | margin  57.0 | sv 0.196 | EE   0 | shift +0.00, CoM without shift +28 mm
+      5  arm 0.110 | J2  1.4 ( 4.4) | leg 0.086 | peak 13% | margin  48.4 | sv 0.200 | EE   0 | shift +0.00, CoM without shift +31 mm
+     10  arm 0.104 | J2  0.8 ( 3.6) | leg 0.088 | peak 14% | margin  40.7 | sv 0.204 | EE   0 | shift +0.00, CoM without shift +35 mm
+goal 0.35 ahead, 0.90 high, side 46
+    -20  arm 0.138 | J2  4.1 ( 7.9) | leg 0.066 | peak 11% | margin  48.2 | sv 0.188 | EE   0 | shift +0.02, CoM without shift +7 mm
+    -15  arm 0.134 | J2  3.4 ( 7.0) | leg 0.070 | peak 11% | margin  45.8 | sv 0.187 | EE   0 | shift +0.02, CoM without shift +11 mm
+    -10  arm 0.132 | J2  2.8 ( 6.3) | leg 0.074 | peak 12% | margin  44.5 | sv 0.186 | EE   0 | shift +0.02, CoM without shift +15 mm
+     -5  arm 0.131 | J2  2.2 ( 5.6) | leg 0.077 | peak 12% | margin  44.2 | sv 0.185 | EE   0 | shift +0.02, CoM without shift +19 mm
+      0  arm 0.129 | J2  1.7 ( 5.0) | leg 0.084 | peak 13% | margin  44.9 | sv 0.185 | EE   0 | shift +0.00, CoM without shift +24 mm
+      5  arm 0.122 | J2  1.2 ( 4.3) | leg 0.086 | peak 13% | margin  44.6 | sv 0.185 | EE   0 | shift +0.00, CoM without shift +29 mm
+     10  arm 0.104 | J2  0.6 ( 3.2) | leg 0.088 | peak 14% | margin  41.4 | sv 0.179 | EE   0 | shift +0.00, CoM without shift +36 mm

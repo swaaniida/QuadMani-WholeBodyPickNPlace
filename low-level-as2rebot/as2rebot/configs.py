@@ -36,6 +36,7 @@ DEFAULTS['adv_norm'] = 'joint'  # 'joint': one mean and std for the leg and arm 
 DEFAULTS['critic_state'] = 0   # 1: the value function also sees simulator state (body velocity and height, feet, goal timing, EE error); the policy does not
 DEFAULTS['pitch_stiff'] = 0.   # >0: pitch cost grows with the square of the error, equal to the plain cost at this error [deg]; straight beyond twice this error. 0: plain
 DEFAULTS['pitch_ref_far'] = 0. # wanted lean for ground goals at least .55 m ahead of the arm base [deg], growing from pitch_ref at .35 m; 0: pitch_ref at every distance. Needs pitch_ref
+DEFAULTS['delay_from'] = 10000 # iteration from which actions reach the robot one policy step late (VBC: 10000)
 DEFAULTS['pitch_ref'] = 0.     # wanted forward lean for goals on the ground [deg], falling to 0 for goals 0.6 m high; the pitch cost counts from it
 
 def options(preset, overrides=None):
@@ -61,6 +62,7 @@ def configs(opt, seed=1):
     env, train = Env(), Train()
     train.runner.num_steps_per_env = int(opt.get('steps', 24))
     env.seed = train.seed = seed
+    env.env.action_delay_warmup_steps = int(opt.get('delay_from', 10000)) * train.runner.num_steps_per_env   # runs started earlier have no such option
     env.env.num_envs = int(opt['num_envs']); train.runner.max_iterations = int(opt['iterations'])
     env.rewards.scales.arm_limit = float(opt['arm_limit'])
     env.rewards.arm_limit_ramp_steps = int(opt.get('arm_ramp', 0)) * train.runner.num_steps_per_env     # runs started earlier have no such option

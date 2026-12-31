@@ -1,0 +1,30 @@
+training goals above .30 m: 1500
+pitch  -10 z 0.3-0.5 reached  95.6% n 453
+pitch  -10 z 0.5-0.7 reached  99.0% n 492
+pitch  -10 z 0.7-0.9 reached  97.3% n 439
+pitch  -10 z 0.9-1.1 reached 100.0% n 116
+pitch   -5 z 0.3-0.5 reached  99.3% n 453
+pitch   -5 z 0.5-0.7 reached  99.0% n 492
+pitch   -5 z 0.7-0.9 reached  98.2% n 439
+pitch   -5 z 0.9-1.1 reached 100.0% n 116
+pitch    0 z 0.3-0.5 reached 100.0% n 453
+pitch    0 z 0.5-0.7 reached  99.6% n 492
+pitch    0 z 0.7-0.9 reached  94.1% n 439
+pitch    0 z 0.9-1.1 reached 100.0% n 116
+pitch    5 z 0.3-0.5 reached 100.0% n 453
+pitch    5 z 0.5-0.7 reached  99.0% n 492
+pitch    5 z 0.7-0.9 reached  91.8% n 439
+pitch    5 z 0.9-1.1 reached 100.0% n 116
+missed at 0: 28 x mean 0.21 z mean 0.76 radius mean 0.38, |yaw| mean 37 deg
+radius 0.35-0.45 elev -20-20 n 237 reached at 0: 100% at -10: 100%
+radius 0.35-0.45 elev 20-40 n 122 reached at 0: 100% at -10:  99%
+radius 0.35-0.45 elev 40-60 n  95 reached at 0:  71% at -10:  83%
+radius 0.45-0.55 elev -20-20 n 210 reached at 0: 100% at -10: 100%
+radius 0.45-0.55 elev 20-40 n  99 reached at 0: 100% at -10: 100%
+radius 0.45-0.55 elev 40-60 n 126 reached at 0: 100% at -10: 100%
+radius 0.55-0.65 elev -20-20 n 198 reached at 0: 100% at -10:  99%
+radius 0.55-0.65 elev 20-40 n 105 reached at 0: 100% at -10: 100%
+radius 0.55-0.65 elev 40-60 n 106 reached at 0: 100% at -10: 100%
+radius 0.65-0.70 elev -20-20 n  90 reached at 0: 100% at -10:  80%
+radius 0.65-0.70 elev 20-40 n  49 reached at 0: 100% at -10: 100%
+radius 0.65-0.70 elev 40-60 n  55 reached at 0: 100% at -10: 100%
