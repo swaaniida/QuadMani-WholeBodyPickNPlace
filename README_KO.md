@@ -22,7 +22,7 @@ git clone --single-branch --branch backup/as2rebot https://github.com/swaaniida/
 
 1. `low-level-as2rebot/`과 `docs/`를 새 작업 폴더로 옮긴다.
 2. `low-level-as2rebot/README_KO.md`대로 Isaac Gym Preview 4와 환경을 준비한다.
-3. W&B `policy_files`에서 필요한 저장본(예: `V4_4000.pt`)을 받는다.
+3. W&B `policy_files`에서 필요한 저장본(예: `V4_4000.pt`)을 받는다. V4는 1,000회마다 올라간다.
 4. 평가는 `./run.sh --mode evaluate --checkpoint <파일>`로 한다.
 
 ## 선택한 설정 V4
@@ -37,5 +37,15 @@ git clone --single-branch --branch backup/as2rebot https://github.com/swaaniida/
 |---|---|---|
 | V4 seed 1 | `ay154yz9` | `cfc5736c` |
 | V4 seed 2 | `6nu87jl8` | `558e2d70` |
+
+**멈춘 학습을 이어 가려면** (`policy_files`의 저장본과 manifest를 쓴다. seed 2의 이름은 `V4s2_...`이다)
+
+1. `feat/as2rebot-heightfield`에서 표의 커밋을 받는다. 코드가 다르면 이어 가기가 거부된다.
+2. `runs/cmp_V4_seed1/`을 만들고 `V4_manifest.json`은 `manifest.json`으로, `V4_4000.pt`는 `model_4000.pt`로 이름을 바꿔 넣는다.
+3. 원래 학습이 멈춘 것을 확인한 뒤 실행한다. 같은 W&B run에 이어서 기록된다.
+
+```bash
+./run.sh --mode train --resume runs/cmp_V4_seed1 --wandb online
+```
 
 진행 상황과 판정은 `research/lean_experiment_plan.md`의 마지막 절을 본다.
