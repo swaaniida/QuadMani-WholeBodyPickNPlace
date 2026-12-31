@@ -44,7 +44,7 @@ git clone --single-branch --branch backup/as2rebot https://github.com/swaaniida/
 | `cmp_HW2_seed1` (4,000회 판정 실패로 멈추고 보존(55절). 실물 값을 넣어 처음부터 20,000회. 옵션은 lean_experiment_plan.md 40~41절) | `u7u5qmcs` | `e3f47021` |
 | `diag_HW2k_critic` (HW2의 1,600회에서 갈라 `--critic-state 1`만 바꾼 시험, 2,430회까지. 45~46절) | `3k7r2m78` | `e3f47021` |
 | `diag_HW2k_nofric` (HW2의 1,600회에서 갈라 `--leg-friction 0`만 바꾼 시험. GPU 자리 때문에 약 1,650회에서 멈춤, 판정 없음) | `raif97rf` | `e3f47021` |
-| `cmp_HW2c_seed1` (**본학습 후보, 62절.** 위 critic 시험의 2,431회에서 같은 설정으로 20,000회까지 이어 감. 53절) | `rlmgh3ze` | `e3f47021` |
+| `cmp_HW2c_seed1` (**구조 확인 학습, 62, 68절. 최종 본학습은 final_seed1로 처음부터 최대 45,000회 돌린다(72~74절, 시작 전).** 위 critic 시험의 2,431회에서 같은 설정으로 20,000회까지 이어 감. 53절) | `rlmgh3ze` | `e3f47021` |
 | `diag_HW2k_delay` (HW2의 2,600회에서 갈라 `--delay-from 2600`만 바꾼 시험, 3,630회까지. 54~55절) | `v874xo18` | `e3f47021` |
 | `diag_HW2c_delay` (HW2c의 3,600회에서 갈라 `--delay-from 3600`만 바꾼 시험, 4,630회까지. 62절) | `pisf8w9t` | `e3f47021` |
 | `diag_V4_far14` (V4 seed 1의 2,600회에서 거리별 숙임 시험) | `bo5bjlba` | `558e2d70` |
