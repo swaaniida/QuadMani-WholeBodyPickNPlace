@@ -1,9 +1,12 @@
 import torch
 from isaacgym.torch_utils import *
 
+YAW_WINDOW = 25     # policy steps in the mean yaw rate error of yaw_average: .5 s, one period of the 2 Hz trot
+
 class ManipLoco_rewards:
     def __init__(self, env):
         self.env = env
+        self.yaw_errors = None      # created by _reward_yaw_average, which only runs when its scale is not 0
 
     def load_env(self, env):
         self.env = env
@@ -143,6 +146,22 @@ class ManipLoco_rewards:
         ang_vel_error = torch.square(self.env.commands[:, 2] - self.env.base_ang_vel[:, 2])
         return torch.exp(-ang_vel_error/self.env.cfg.rewards.tracking_sigma), ang_vel_error
     
+    def _reward_yaw_average(self):
+        # Size of the mean yaw rate error over the last .5 s [rad/s]: a slow bias costs, the sway of every step averages out.
+        # Zero until the window holds 25 steps with the same command since the last reset. Updates the window, so call it once per step.
+        env = self.env; error = env.commands[:, 2] - env.base_ang_vel[:, 2]
+        if self.yaw_errors is None:
+            self.yaw_errors = error.new_zeros(env.num_envs, YAW_WINDOW); self.yaw_command = env.commands[:, :3].clone()
+            self.yaw_count = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)     # valid steps in the window, the newest ones
+        changed = (env.commands[:, :3] != self.yaw_command).any(dim=1); self.yaw_command[:] = env.commands[:, :3]
+        self.yaw_errors = torch.cat([self.yaw_errors[:, 1:], error[:, None]], dim=1)
+        self.yaw_count = torch.where(changed, torch.zeros_like(self.yaw_count), self.yaw_count) + 1
+        rew = torch.where(self.yaw_count >= YAW_WINDOW, self.yaw_errors.mean(dim=1).abs(), torch.zeros_like(error))
+        return rew, rew
+
+    def reset_yaw_average(self, env_ids):
+        if self.yaw_errors is not None: self.yaw_count[env_ids] = 0
+
     def _reward_work(self):
         work = self.env.torques * self.env.dof_vel
         abs_sum_work = torch.abs(torch.sum(work[:, :12], dim = 1))

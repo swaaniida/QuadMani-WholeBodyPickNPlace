@@ -150,6 +150,7 @@ class AS2RebotCfg(B1Z1RoughCfg):
             pitch_excess = 0.                   # option P [per rad beyond pitch_free]
             stand_feet_lift = 0.                # option L [per lifted foot]
             stand_no_contact = 0.               # option V [share of feet off the ground while standing]
+            yaw_average = 0.                    # option yaw_avg [per rad/s of the mean yaw rate error over .5 s]
 
 
 class AS2RebotCfgPPO(B1Z1RoughCfgPPO):

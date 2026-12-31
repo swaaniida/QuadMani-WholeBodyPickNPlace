@@ -410,6 +410,7 @@ class ManipLoco(LeggedRobot):
         self.obs_history_buf[env_ids, :, :] = 0.
         self.action_history_buf[env_ids, :, :] = 0.
         self.goal_timer[env_ids] = 0.
+        self.reward_container.reset_yaw_average(env_ids)
 
         # fill extras
         self.extras["episode"] = dict(reason_rates)

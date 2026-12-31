@@ -42,6 +42,8 @@ DEFAULTS['wrist_camera'] = 0   # 1: model with the wrist camera and its mount, .
 DEFAULTS['leg_friction'] = 0.  # largest Coulomb friction of a leg joint [Nm]
 DEFAULTS['pitch_ref'] = 0.     # wanted forward lean for goals on the ground [deg], falling to 0 for goals 0.6 m high; the pitch cost counts from it
 
+DEFAULTS['yaw_avg'] = 0.       # scale on the size of the mean yaw rate error over the last .5 s, e.g. -.5; 0: off
+
 def options(preset, overrides=None):
     result = {**DEFAULTS, **PRESETS[preset]}
     result.update({k: v for k, v in (overrides or {}).items() if v is not None})
@@ -94,6 +96,7 @@ def configs(opt, seed=1):
     train.algorithm.learning_rate = float(opt.get('lr', 2e-4)); train.algorithm.mixing_schedule = [float(opt.get('mixing', 1.)), 0, 3000]
     train.algorithm.lam, train.algorithm.gamma = float(opt.get('lam', .95)), float(opt.get('gamma', .99)); train.runner.adv_norm = str(opt.get('adv_norm', 'joint'))
     env.rewards.scales.penalty_lin_vel_y = float(opt['slip'])
+    env.rewards.scales.yaw_average = float(opt.get('yaw_avg', 0.)); assert env.rewards.scales.yaw_average <= 0, 'yaw_avg is a cost, so 0 or negative'
     env.goal_ee.floor_fraction = float(opt['floor'])
     env.goal_ee.leg_box_frame = {'body': 'body', 'yaw': 'yaw'}[opt.get('leg_box', 'body')]     # runs started earlier have no such option
     env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
