@@ -1,0 +1,105 @@
+--- a/as2rebot/configs.py
++++ b/as2rebot/configs.py
+@@ -28,6 +28,7 @@
+ DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
+ DEFAULTS.update(stand_contact=0., pitch_free=.26, impact=-.001, jerk=-.0002)   # share of feet off the ground while standing; lean without cost [rad]; scales of feet_contact_forces and feet_jerk
+ 
++DEFAULTS['stance'] = 0.       # scale per m that the feet stand narrower than .33 m while told to stand, e.g. -2; 0: off
+ DEFAULTS['arm_loss'] = 1      # 0: no PPO loss on the 6 arm outputs. The environment sets them to zero (the arm follows the IK), so their loss is only noise for the shared network
+ DEFAULTS['lr'] = 2e-4       # fixed PPO learning rate (VBC); also replaces the saved rate when a run continues from a checkpoint
+ DEFAULTS['mixing'] = 1.      # share of the arm advantage added to the legs' once the ramp over the first 3000 iterations is complete (VBC: 1)
+@@ -78,6 +79,7 @@
+         env.rewards.scales.tracking_lin_vel_max = 0.
+     elif opt['velocity'] != 'max': raise ValueError(opt['velocity'])
+     env.rewards.scales.stand_feet_height = float(opt['stand_feet'])
++    env.rewards.scales.stand_narrow = float(opt.get('stance', 0.)); assert env.rewards.scales.stand_narrow <= 0, 'stance is a cost, so 0 or negative'
+     env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch']); env.rewards.pitch_free = float(opt['pitch_free']); env.rewards.pitch_ref = float(np.deg2rad(opt.get('pitch_ref', 0.)))
+     if int(opt.get('critic_state', 0)): env.env.critic_state = True; train.policy.num_critic_state = 20
+     env.rewards.pitch_stiff = float(np.deg2rad(opt.get('pitch_stiff', 0.))); assert env.rewards.pitch_stiff >= 0
+--- a/as2rebot/run.py
++++ b/as2rebot/run.py
+@@ -127,6 +127,7 @@
+     p.add_argument('--eval-payload', type=float, default=0.); p.add_argument('--seconds', type=float, default=12.); p.add_argument('--push', action='store_true')
+     p.add_argument('--delay', type=int, choices=[0, 1], default=1, help='evaluate: action delay in policy steps, the same for every checkpoint')
+     p.add_argument('--leg-box', choices=['body', 'yaw'], help='frame of the goal rejection box around the front feet')
++    p.add_argument('--stance', type=float, help='reward scale per m of stance width below .33 m while standing, e.g. -2; 0: off')
+     p.add_argument('--arm-limit', type=float, help='reward scale, e.g. -2')
+     p.add_argument('--arm-loss', type=int, choices=[0, 1], help='0: no PPO loss on the arm outputs, which never reach the robot')
+     p.add_argument('--mixing', type=float, help='final share of the arm advantage in the leg update; 0: legs learn from the leg reward only')
+--- a/legged_gym/envs/manip_loco/as2_rebot_config.py
++++ b/legged_gym/envs/manip_loco/as2_rebot_config.py
+@@ -131,6 +131,7 @@
+         feet_height_target = .18                # 0.30 m on B1, scaled by standing height
+         max_contact_force = 150.                # net contact force norm [N]
+         foot_radius = .028
++        stance_width = .33                      # option stance: narrower than this costs while standing [m]
+         floor_posture_slack = 0.                # option A4 [rad, sum of 12 leg joints]
+         floor_height_slack = 0.                 # option A4 [m]
+         arm_limit_margin = .1                   # arm_limit: free distance kept to each arm joint limit [rad]
+@@ -146,6 +147,7 @@
+             foot_contacts_z = 0.                # legacy term, needs foot force sensors
+             tracking_lin_vel_sym = 0.
+             stand_feet_height = 0.
++            stand_narrow = 0.                   # option stance [per m of missing stance width while standing]
+             arm_limit = 0.                      # option arm-limit [per rad past the margin]
+             pitch_excess = 0.                   # option P [per rad beyond pitch_free]
+             stand_feet_lift = 0.                # option L [per lifted foot]
+--- a/legged_gym/envs/rewards/maniploco_rewards.py
++++ b/legged_gym/envs/rewards/maniploco_rewards.py
+@@ -380,6 +380,16 @@
+         rew = (~self.env.contact_filt).float().mean(dim=1) * (~self.env._get_walking_cmd_mask())
+         return rew, rew
+ 
++    def _reward_stand_narrow(self):
++        # How much narrower than stance_width the feet stand [m], left to right in the yaw frame: mean of the two outer minus the two inner
++        # positions, as in the push test (stand.py). Only for the standing command and only with all four feet on the ground, so steps that
++        # catch a push cost nothing here. Lifting a foot to avoid the cost must stay the worse choice: stand_no_contact takes .25 per foot.
++        env = self.env; feet = env.rigid_body_state[:, env.feet_indices, :3] - env.root_states[:, None, :3]
++        y = quat_rotate_inverse(env.base_yaw_quat.repeat_interleave(4, dim=0), feet.reshape(-1, 3))[:, 1].view(-1, 4).sort(dim=1)[0]
++        width = y[:, 2:].mean(dim=1) - y[:, :2].mean(dim=1)
++        rew = torch.clamp(env.cfg.rewards.stance_width - width, min=0.) * (env.contact_filt.all(dim=1) & ~env._get_walking_cmd_mask())
++        return rew, rew
++
+     def _reward_penalty_lin_vel_y(self):
+         rew = torch.abs(self.env.base_lin_vel[:, 1])
+         rot_indices = torch.abs(self.env.commands[:, 2]) > self.env.cfg.commands.ang_vel_yaw_clip
+--- /dev/null
++++ b/tests/test_stance.py
+@@ -0,0 +1,37 @@
++"""Option stance: off by default; on equals a hand calculation, only while told to stand and with all feet down. Usage: python3 -m tests.test_stance"""
++from as2rebot.run import make_env
++import math, torch
++from as2rebot.configs import configs, options
++
++def width(env, i):
++    """Left-right stance width of robot i in its yaw frame, from plain numbers."""
++    x, y, z, w = env.base_quat[i].tolist(); yaw = math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
++    side = sorted(-math.sin(yaw) * (fx - bx) + math.cos(yaw) * (fy - by) for (fx, fy), (bx, by) in ((env.rigid_body_state[i, k, :2].tolist(), env.root_states[i, :2].tolist()) for k in env.feet_indices.tolist()))
++    return (side[2] + side[3] - side[0] - side[1]) / 2
++
++def main():
++    n, w = 32, -2.; assert configs(options('V'))[0].rewards.scales.stand_narrow == 0.
++    old = {k: v for k, v in options('V').items() if k != 'stance'}; assert configs(old)[0].rewards.scales.stand_narrow == 0.     # checkpoints from earlier runs
++    try: configs(options('V', dict(stance=2.)))
++    except AssertionError: pass
++    else: raise SystemExit('a positive scale would reward a narrow stance')
++    env = make_env(configs(options('V', dict(num_envs=n, stance=w)), 1)[0], 1, 'cpu'); env.reset(); torch.manual_seed(5)
++    assert env.reward_scales['stand_narrow'] == w and env.cfg.rewards.stance_width == .33
++    env._resample_commands = lambda ids: None; stand = torch.arange(n) % 4 != 0; hip = torch.zeros(n, 18); lean = torch.linspace(-.6, .6, n)
++    hip[:, [0, 6]] = -lean[:, None]; hip[:, [3, 9]] = lean[:, None]           # from narrow to wide
++    want = []; clear = env.reset_idx
++    def reset_idx(ids, start=False):       # called after the reward and before the reset moves the robots
++        want[:] = [max(.33 - width(env, i), 0.) if stand[i] and env.contact_filt[i].all() else 0. for i in range(n)]; clear(ids, start)
++    env.reset_idx = reset_idx; seen = dict(narrow=0, wide=0, lifted=0, walking=0)
++    for step in range(250):
++        env.commands[:] = 0.; env.commands[~stand, 0] = .4
++        *_, leg, _, _, _ = env.step(hip + .3 * torch.randn(n, 18)); rows = env.meter.rewards[-1]
++        cost = rows['leg/stand_narrow'][0]; others = sum(raw * scale for k, (raw, scale) in rows.items() if k.startswith('leg/') and k != 'leg/stand_narrow')
++        assert torch.allclose(cost, torch.tensor(want), atol=2e-6), (step, cost, want)
++        assert torch.allclose(leg, (others + w * torch.tensor(want)) / 100, atol=1e-6)
++        down = env.contact_filt.all(1); seen['narrow'] += int((cost > .01).sum()); seen['wide'] += int((stand & down & (cost == 0)).sum())
++        seen['lifted'] += int((stand & ~down).sum()); seen['walking'] += int((~stand & down).sum())
++    assert min(seen.values()) > 100, seen
++    print('STANCE OK', seen)
++
++if __name__ == '__main__': main()
