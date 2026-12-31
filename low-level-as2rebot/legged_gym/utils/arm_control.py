@@ -98,7 +98,7 @@ class ArmIK:
         return torch.maximum(torch.minimum(target, self.upper), self.lower)
 
 
-def arm_drive_properties(properties, strength, stiffness, damping, velocity):
+def arm_drive_properties(properties, strength, stiffness, damping, velocity, scale_damping=True):
     """Scale effective position-drive response, leaving leg/finger properties alone.
 
     Gain scaling approximates response variation. Effort saturation is retained;
@@ -106,6 +106,6 @@ def arm_drive_properties(properties, strength, stiffness, damping, velocity):
     """
     result = properties.copy()
     result['stiffness'][12:18] = stiffness * strength
-    result['damping'][12:18] = damping * strength
+    result['damping'][12:18] = damping * strength if scale_damping else damping
     result['velocity'][12:18] = velocity
     return result

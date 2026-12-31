@@ -104,6 +104,7 @@ class ManipLoco(LeggedRobot):
         arm_pos_targets = torch.clamp(arm_pos_targets, self.dof_pos_limits[12:18, 0], self.dof_pos_limits[12:18, 1])
         arm_pos_targets = self.arm_command_filter.step(arm_pos_targets)
         self.arm_position_targets = arm_pos_targets
+        if self.arm_gravity: arm_pos_targets = arm_pos_targets + self._arm_gravity_torque() / self.arm_stiffness     # same as a feedforward torque of the drive
         all_pos_targets = torch.zeros_like(self.dof_pos)
         all_pos_targets[:, -2:] = self.default_dof_pos[-2:]
         all_pos_targets[:, -(6 + self.cfg.env.num_gripper_joints):-self.cfg.env.num_gripper_joints] = arm_pos_targets
@@ -583,8 +584,8 @@ class ManipLoco(LeggedRobot):
         self.num_bodies = self.gym.get_asset_rigid_body_count(robot_asset)
         dof_props_asset = self.gym.get_asset_dof_properties(robot_asset)
         dof_props_asset['driveMode'][12:].fill(gymapi.DOF_MODE_POS)  # set arm to pos control
-        dof_props_asset['stiffness'][12:18].fill(self.cfg.control.arm_drive_stiffness)
-        dof_props_asset['damping'][12:18].fill(self.cfg.control.arm_drive_damping)
+        dof_props_asset['stiffness'][12:18] = self.cfg.control.arm_drive_stiffness
+        dof_props_asset['damping'][12:18] = self.cfg.control.arm_drive_damping
         dof_props_asset['velocity'][12:18].fill(self.cfg.control.arm_command_velocity_limit)
         dof_props_asset['stiffness'][18:].fill(self.cfg.control.gripper_drive_stiffness)
         dof_props_asset['damping'][18:].fill(self.cfg.control.gripper_drive_damping)
@@ -715,6 +716,9 @@ class ManipLoco(LeggedRobot):
         else:
             self.motor_strength = torch.ones(self.num_envs, self.num_torques, device=self.device)
 
+        high = self.cfg.domain_rand.leg_friction_range[1]     # drawn once per joint and robot [Nm]
+        self.leg_friction = torch_rand_float(self.cfg.domain_rand.leg_friction_range[0], high, (self.num_envs, 12), device=self.device) if high > 0 else None
+
         # Arm policy actions/force commands are masked. Apply its sampled response
         # variation to the actual PhysX position drives once during creation.
         arm_strength = self.motor_strength[:, 12:18].cpu().numpy()
@@ -723,7 +727,7 @@ class ManipLoco(LeggedRobot):
             props = arm_drive_properties(props, arm_strength[i],
                                          self.cfg.control.arm_drive_stiffness,
                                          self.cfg.control.arm_drive_damping,
-                                         self.cfg.control.arm_command_velocity_limit)
+                                         self.cfg.control.arm_command_velocity_limit, self.cfg.control.arm_drive_scale_damping)
             self.gym.set_actor_dof_properties(env_handle, actor_handle, props)
 
         hip_names = ["FR_hip_joint", "FL_hip_joint", "RR_hip_joint", "RL_hip_joint"]
@@ -1018,12 +1022,17 @@ class ManipLoco(LeggedRobot):
             self.cfg.control.arm_command_velocity_limit, self.dt,
             self.cfg.control.arm_command_delay_steps)
         
-        self.arm_ik = None
+        self.arm_ik = None; self.arm_gravity = self.cfg.control.arm_ik == 'gravity'
         if self.cfg.control.arm_ik != 'vbc':
-            use_integral, self.arm_feedforward = {'geometry': (False, False), 'integral': (True, False), 'full': (True, True)}[self.cfg.control.arm_ik]
+            use_integral, self.arm_feedforward = {'geometry': (False, False), 'integral': (True, False), 'full': (True, True), 'gravity': (True, False)}[self.cfg.control.arm_ik]
             self.last_arm_goal = None
-            self.arm_ik = ArmIK(self.num_envs, self.dof_pos_limits[12:18, 0], self.dof_pos_limits[12:18, 1], self.torque_limits[12:18],
-                                self.cfg.control.arm_drive_stiffness, self.cfg.control.arm_drive_damping,
+            # The controller knows the gains it sends to the drives, also when they are randomised.
+            nominal = torch.tensor(self.cfg.control.arm_drive_stiffness, dtype=torch.float, device=self.device).expand(6); damping = torch.tensor(self.cfg.control.arm_drive_damping, dtype=torch.float, device=self.device).expand(6)
+            self.arm_stiffness = nominal * self.motor_strength[:, 12:18]; damping = damping * self.motor_strength[:, 12:18] if self.cfg.control.arm_drive_scale_damping else damping
+            limit = self.torque_limits[12:18]
+            if self.arm_gravity: limit = torch.minimum(limit, torch.tensor(self.cfg.control.arm_integral_torque, dtype=torch.float, device=self.device)); self._setup_arm_gravity()
+            self.arm_ik = ArmIK(self.num_envs, self.dof_pos_limits[12:18, 0], self.dof_pos_limits[12:18, 1], limit,
+                                self.arm_stiffness, damping,
                                 self.cfg.control.arm_ik_integral_gain if use_integral else 0.)
             com = [self.gym.get_actor_rigid_body_properties(env, actor)[self.gripper_idx].com for env, actor in zip(self.envs, self.actor_handles)]
             self.ee_com_offset = torch.tensor([[c.x, c.y, c.z] for c in com], device=self.device)
@@ -1366,6 +1375,17 @@ class ManipLoco(LeggedRobot):
         u = torch.bmm(j_eef_T, torch.linalg.solve(A, dpose))#.view(self.num_envs, 6)
         return u.squeeze(-1)
 
+    def _setup_arm_gravity(self):
+        # Nominal masses, as in the robot's own model: the random load added to the gripper is not known to the controller.
+        names = self.gym.get_actor_rigid_body_names(self.envs[0], self.actor_handles[0]); props = self.gym.get_actor_rigid_body_properties(self.envs[0], self.actor_handles[0])
+        self.arm_bodies = [i for i, name in enumerate(names) if name.startswith('rebot_') and name != 'rebot_base_link']
+        self.arm_masses = torch.tensor([props[i].mass for i in self.arm_bodies], device=self.device)
+        self.arm_masses[self.arm_bodies.index(self.gripper_idx)] -= self.mass_params_tensor[0, 4]
+
+    def _arm_gravity_torque(self):
+        n = self.cfg.env.num_gripper_joints                 # vertical speed of each centre of mass per joint speed, times its weight
+        return 9.81 * (self.jacobian_whole[:, self.arm_bodies, 2, -(6 + n):-n] * self.arm_masses[None, :, None]).sum(dim=1)
+
     def _corrected_ik(self, dpos, drot):
         jacobian = shift_jacobian(self.ee_j_eef, -quat_apply(self.ee_orn, self.ee_com_offset))
         twist = None
@@ -1401,8 +1421,9 @@ class ManipLoco(LeggedRobot):
         default_torques = self.p_gains * (actions_scaled + self.default_dof_pos_wo_gripper - self.dof_pos_wo_gripper) - self.d_gains * self.dof_vel_wo_gripper
         default_torques[:, -6:] = 0
         torques = torch.cat([default_torques, self.gripper_torques_zero], dim=-1)
-        
-        return torch.clip(torques, -self.torque_limits, self.torque_limits)
+        torques = torch.clip(torques, -self.torque_limits, self.torque_limits)
+        if self.leg_friction is not None: torques[:, :12] -= self.leg_friction * torch.tanh(self.dof_vel[:, :12] / .1)     # Coulomb friction in the gearbox, after the motor limit
+        return torques
     
     def _resample_ee_goal_sphere_once(self, env_ids):
         self.ee_goal_sphere[env_ids, 0] = torch_rand_float(self.goal_ee_ranges["pos_l"][0], self.goal_ee_ranges["pos_l"][1], (len(env_ids), 1), device=self.device).squeeze(1)

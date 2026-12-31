@@ -31,6 +31,10 @@ def choose_arm_ik(argument, opt, source):
     if argument: return argument, 'argument'
     return (opt.get('arm_ik') or 'vbc', source) if opt else ('vbc', 'default')
 
+def choose_hardware(args, opt):
+    """Arm motor gains and wrist camera: an argument wins, then the training run, then the model used before these options existed."""
+    return tuple((k, getattr(args, k) if getattr(args, k, None) is not None else (opt or {}).get(k, default)) for k, default in (('arm_drive', 'vbc'), ('wrist_camera', 0)))
+
 def setup_differences(manifest, cfg):
     """Robot, control and observation settings that differ from the training run. Settings the run did not know yet are skipped."""
     trained = (manifest or {}).get('env')
@@ -64,17 +68,17 @@ def evaluate(args):
     setups = {}; groups = {}
     for path in models:
         d = torch.load(str(path), map_location='cpu'); opt, manifest, source = training_setup(path, d)
-        arm_ik, origin = choose_arm_ik(args.arm_ik, opt, source); setups[path] = opt, manifest, arm_ik, origin; groups.setdefault(arm_ik, []).append(path)
+        arm_ik, origin = choose_arm_ik(args.arm_ik, opt, source); setups[path] = opt, manifest, arm_ik, origin; groups.setdefault((arm_ik, choose_hardware(args, opt)), []).append(path)
         if origin == 'default': print('EVAL WARNING: %s has no manifest.json and no saved options, arm_ik vbc is assumed. Give --arm-ik if it was trained otherwise.' % path)
     if len(groups) > 1:                              # one simulation has one arm mode, so each mode gets its own process
         for paths in groups.values():
             command = [sys.executable, '-m', 'as2rebot.run', '--mode', 'evaluate', '--seed', args.seed, '--device', args.device, '--eval-terrain', args.eval_terrain, '--eval-payload', args.eval_payload,
-                       '--seconds', args.seconds, '--delay', args.delay] + ['--push'] * args.push + ['--checkpoint'] + paths
+                       '--seconds', args.seconds, '--delay', args.delay] + ['--push'] * args.push + (['--arm-ik', args.arm_ik] if args.arm_ik else []) + sum([['--' + k.replace('_', '-'), getattr(args, k)] for k in ('arm_drive', 'wrist_camera') if getattr(args, k) is not None], []) + ['--checkpoint'] + paths
             sys.stdout.flush(); subprocess.run([str(x) for x in command], check=True)
         return
-    arm_mode = next(iter(groups))
+    arm_mode, hardware = next(iter(groups))
     repeat = 4; cases = [(c, g) for c in COMMANDS for g in range(8)]
-    cfg, train = configs(options('B0', dict(num_envs=len(cases) * repeat, terrain=args.eval_terrain, arm_ik=arm_mode)), args.seed)
+    cfg, train = configs(options('B0', dict(num_envs=len(cases) * repeat, terrain=args.eval_terrain, arm_ik=arm_mode, **dict(hardware))), args.seed)
     for flag in ('friction', 'base_mass', 'base_com', 'motor', 'gripper_mass'): setattr(cfg.domain_rand, 'randomize_' + flag, False)
     cfg.domain_rand.push_robots = args.push; cfg.domain_rand.push_interval_s = 2.5; cfg.env.episode_length_s = 10000; cfg.env.teleop_mode = True
     if args.eval_payload: cfg.domain_rand.randomize_gripper_mass = True; cfg.domain_rand.gripper_added_mass_range = [args.eval_payload] * 2
@@ -117,7 +121,7 @@ def evaluate(args):
         steps_done = d.get('global_steps', d['iter'] * train.runner.num_steps_per_env)
         trained = dict(arm_ik=opt.get('arm_ik') or 'vbc', terrain=opt.get('terrain') or 'flat', payload_kg=[0., opt.get('payload')], action_delay_steps=cfg.env.action_delay if steps_done >= cfg.env.action_delay_warmup_steps else 0,
                        backward_commands=steps_done >= 5000 * 24) if opt else None         # manip_loco._resample_commands draws only forward speeds before that
-        report = dict(checkpoint=str(path), iteration=d['iter'], terrain=args.eval_terrain, payload_kg=args.eval_payload, push=args.push, pushes=len(pushes), action_delay_steps=args.delay, arm_ik=arm_mode, arm_ik_source=origin, training=trained, differs_from_training=differs, seconds=args.seconds, envs=env.num_envs, results=out)
+        report = dict(checkpoint=str(path), iteration=d['iter'], terrain=args.eval_terrain, payload_kg=args.eval_payload, push=args.push, pushes=len(pushes), action_delay_steps=args.delay, arm_ik=arm_mode, arm_ik_source=origin, **dict(hardware), training=trained, differs_from_training=differs, seconds=args.seconds, envs=env.num_envs, results=out)
         target = result_path(path, args); keep_other_mode(target, arm_mode); target.write_text(json.dumps(report, indent=1) + '\n')
         print('\nEVAL', path.parent.name, path.name, '->', target.name, '| arm_ik %s (%s)' % (arm_mode, origin))
         if trained:

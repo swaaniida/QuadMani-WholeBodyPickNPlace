@@ -46,6 +46,8 @@ class AS2RebotCfg(B1Z1RoughCfg):
         # VBC position drives. NOT identified reBot driver gains; effort limits come from the URDF (27 / 7 Nm).
         arm_drive_stiffness = 400.
         arm_drive_damping = 40.
+        arm_drive_scale_damping = True          # motor strength scales stiffness and damping together
+        arm_integral_torque = [3., 3., 3., 1., 1., 1.]    # gravity: largest torque the integral may add [Nm]
         gripper_drive_stiffness = 400.
         gripper_drive_damping = 40.
         arm_command_velocity_limit = 3.
@@ -53,6 +55,7 @@ class AS2RebotCfg(B1Z1RoughCfg):
         arm_command_delay_steps = 0
         # vbc: original IK. geometry: Jacobian at the fingertips, true rotation error, joint limits inside the IK.
         # integral: geometry + slow integral on the joint target. full: also follows the goal velocity and cancels body roll/pitch rate.
+        # gravity: geometry + gravity torque of the nominal arm + small integral (arm_control.md).
         arm_ik = 'vbc'
         arm_ik_integral_gain = .05              # per 50 Hz step; critically damped for damping / stiffness = 0.1 s
 
@@ -90,6 +93,7 @@ class AS2RebotCfg(B1Z1RoughCfg):
 
     class domain_rand(B1Z1RoughCfg.domain_rand):
         arm_motor_strength_range = [1., 1.]
+        leg_friction_range = [0., 0.]           # Coulomb friction of each leg joint [Nm], option leg-friction
         added_mass_range = HW['added_base_mass_kg']
         added_com_range_x = [-HW['base_com_half_range_m'][0], HW['base_com_half_range_m'][0]]
         added_com_range_y = [-HW['base_com_half_range_m'][1], HW['base_com_half_range_m'][1]]
