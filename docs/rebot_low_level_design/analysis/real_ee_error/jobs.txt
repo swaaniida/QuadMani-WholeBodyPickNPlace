@@ -1,0 +1,11 @@
+a1 1 8 base zero:.5 zero:1 mrot:.5 mrot:1 mpos:2
+a2 1 8 link:.5 link:1 imu:.5+feet imu:1+feet imu:2+feet dh:10+feet
+a3 1 8 pay:.1 pay:.3 pay:.5 pay:1 kt:.1 fric:1 fric:2
+a4 1 8 leg:5 leg:10 leg:15 leg:20 leg:30 leg:40
+a5 1 8 arm:5 arm:10 arm:20 arm:40 leg:10+arm:10 leg:20+arm:20 leg:40+arm:40
+a6 1 8 wf:0 wf:40 wf:100 wf:0+leg:20 wf:100+leg:20+arm:20 leg:20+fric:1
+m1 1 16 mc:before mc:before+leg:10+arm:10 mc:before+leg:20+arm:20
+m2 1 16 mc:after mc:after+leg:10+arm:10 mc:after+leg:20+arm:20
+m3 2 16 mc:before+leg:10+arm:10 mc:after+leg:10+arm:10
+m4 2 16 mc:before+leg:20+arm:20 mc:after+leg:20+arm:20
+b1 2 8 base leg:10 leg:20 leg:10+arm:10 leg:20+arm:20 fric:2
