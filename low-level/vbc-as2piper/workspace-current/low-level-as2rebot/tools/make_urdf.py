@@ -11,6 +11,13 @@ MESH = os.path.join(ROOT, 'resources/robots/as2rebot/meshes')
 KEEP = {'low_pack_side', 'low_camera_mount', 'low_adapter_rebot', 'rebot_base_link', 'base_link', 'low_buck_arm_15a'}
 FIXED = ('rebot_end_joint', 'FL_foot_joint', 'FR_foot_joint', 'RL_foot_joint', 'RR_foot_joint')
 
+def add_camera(robot, mass=.102, size=(.025, .090, .025), place='-.09 0 .055'):
+    """Wrist camera with its mount: D435i .072 kg (data sheet) + printed mount .030 kg, on top of the gripper. The mount is not designed yet: mass and place are ASSUMED."""
+    x, y, z = size; box = ''.join(' i%s%s="%.4g"' % (a, a, mass / 12 * v) for a, v in (('x', y * y + z * z), ('y', x * x + z * z), ('z', x * x + y * y)))
+    robot.append(E.fromstring('<link name="rebot_wrist_camera"><inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="%g"/><inertia%s ixy="0" ixz="0" iyz="0"/></inertial>'
+        '<collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="%g %g %g"/></geometry></collision></link>' % (mass, box, x, y, z)))
+    robot.append(E.fromstring('<joint name="rebot_wrist_camera_joint" type="fixed"><origin xyz="%s" rpy="0 0 0"/><parent link="rebot_end_link"/><child link="rebot_wrist_camera"/></joint>' % place)); return True
+
 def main():
     tree = E.parse(SRC); robot = tree.getroot()
     for joint in list(robot.findall('joint')):
@@ -39,5 +46,6 @@ def main():
         source = os.path.normpath(os.path.join(os.path.dirname(SRC), mesh.get('filename').replace('package://', '')))
         shutil.copyfile(source, os.path.join(MESH, os.path.basename(source)))
         mesh.set('filename', '../meshes/' + os.path.basename(source))
-    tree.write(OUT); print('written', os.path.relpath(OUT, ROOT), 'meshes', len(os.listdir(MESH)))
+    tree.write(OUT.replace('training', 'training_camera')) if add_camera(robot) else None
+    robot.remove(robot[-1]); robot.remove(robot[-1]); tree.write(OUT); print('written', os.path.relpath(OUT, ROOT), 'meshes', len(os.listdir(MESH)))
 if __name__ == '__main__': main()
