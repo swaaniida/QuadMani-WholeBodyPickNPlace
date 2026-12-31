@@ -1,14 +1,16 @@
-import wandb,numpy as np
-rs={r.name:r for r in wandb.Api(timeout=40).runs('quadruped_capstone/as2rebot-low')}
-r=rs['cmp_V_seed1']; ks=[k for k in r.summary.keys() if isinstance(r.summary[k],(int,float)) and k.startswith(('RewardWeighted/leg','Posture','Policy','Update','Contact','Feet','Foot','Std','Noise'))]
-print(len(ks)); 
-def tab(n,cs,keys):
-    h=[a for a in rs[n].history(samples=4000,pandas=False)] ; out=[]
-    print('##',n,len(h))
-    for k in keys:
-        v=[]
-        for c in cs:
-            s=[a[k] for a in h if abs(a['_step']-c)<=25 and isinstance(a.get(k),(int,float))]; v.append(np.nanmean(s) if s else np.nan)
-        if np.nanmax(np.abs(v))>0.004: print('  %-52s'%k,' '.join('%8.3f'%x for x in v))
-tab('cmp_V_seed1',(400,600,800,1000,1200,1400,1600,1800),ks)
-if 'cmp_V3_seed1' in rs: tab('cmp_V3_seed1',(200,300,400,500,600),ks)
+import wandb,sys,numpy as np,pickle
+from concurrent.futures import ThreadPoolExecutor
+api=wandb.Api(timeout=40); P='quadruped_capstone/as2rebot-low'; C=[1000,1400,1800,2000,2200]
+def g(n):
+    r=list(api.runs(P,filters={'display_name':n}))[0]; return r.lastHistoryStep,{c:[h for h in r.scan_history(min_step=c-25,max_step=c+26)] for c in C}
+N=['cmp_HW2_seed1','cmp_V4_seed1']
+with ThreadPoolExecutor(2) as e: R=dict(zip(N,e.map(g,N)))
+pickle.dump(R,open(sys.argv[1],'wb'))
+def m(n,k,c):
+    v=[h[k] for h in R[n][1][c] if isinstance(h.get(k),(int,float))]; return np.mean(v) if v else np.nan
+keys=[k for k in R[N[0]][1][2000][0] if k in R[N[1]][1][2000][0]]
+print('last',R[N[0]][0])
+for pre in ('RewardWeighted/leg/','RewardWeighted/arm/','RewardTotal/','Posture/','Arm/','EE/','Force/','Loss/','Policy/','Command','Tracking/'):
+    for k in sorted(x for x in keys if x.startswith(pre)):
+        a=[m(N[0],k,c) for c in C]; b=[m(N[1],k,c) for c in C]
+        if pre!='RewardWeighted/leg/' or max(map(abs,a+b))>.003: print('%-46s'%k[-46:],' '.join('%8.4f'%x for x in a),' | ',' '.join('%8.4f'%x for x in b))
