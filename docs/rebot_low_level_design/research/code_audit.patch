@@ -1,0 +1,78 @@
+--- a/as2rebot/configs.py
++++ b/as2rebot/configs.py
+@@ -19,6 +19,7 @@
+     'R': dict(velocity='sym', crouch=1, floor=.3, terrain='mixed', iterations=20000),
+ }
+ DEFAULTS.update(phase=0, mirror=0., slip=0.)     # random first step of the trot; left-right symmetry loss in PPO; cost per m/s of sideways speed when not told to turn
++DEFAULTS['leg_box'] = 'body' # frame of the goal rejection box around the front feet: body or yaw
+ DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
+ 
+ def options(preset, overrides=None):
+@@ -55,6 +56,7 @@
+     env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror'])
+     env.rewards.scales.penalty_lin_vel_y = float(opt['slip'])
+     env.goal_ee.floor_fraction = float(opt['floor'])
++    env.goal_ee.leg_box_frame = {'body': 'body', 'yaw': 'yaw'}[opt.get('leg_box', 'body')]     # runs started earlier have no such option
+     env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
+     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])
+     if opt['terrain'] in ('mixed', 'mixed_trimesh'):        # 40% flat tiles, bumps up to 6 cm (VBC 10 cm scaled by standing height)
+--- a/as2rebot/run.py
++++ b/as2rebot/run.py
+@@ -122,6 +122,7 @@
+     p.add_argument('--checkpoint', nargs='+', help='evaluate: model files or run folders'); p.add_argument('--eval-terrain', choices=['flat', 'mixed'], default='flat')
+     p.add_argument('--eval-payload', type=float, default=0.); p.add_argument('--seconds', type=float, default=12.); p.add_argument('--push', action='store_true')
+     p.add_argument('--delay', type=int, choices=[0, 1], default=1, help='evaluate: action delay in policy steps, the same for every checkpoint')
++    p.add_argument('--leg-box', choices=['body', 'yaw'], help='frame of the goal rejection box around the front feet')
+     p.add_argument('--arm-limit', type=float, help='reward scale, e.g. -2')
+     args = p.parse_args()
+     if args.mode == 'evaluate':
+--- a/legged_gym/envs/manip_loco/as2_rebot_config.py
++++ b/legged_gym/envs/manip_loco/as2_rebot_config.py
+@@ -65,6 +65,7 @@
+         # Below the body: front legs (feet at x .21, |y| .165 m) and floor the folded arm cannot reach.
+         leg_box_lower = [-.40, -.25, -CENTER_Z - .1]
+         leg_box_upper = [.25, .25, -.20]
++        leg_box_frame = 'body'                  # body: tilts with the robot (runs up to 2026-12-30). yaw: fixed to the ground, as in VBC
+         underground_limit = -CENTER_Z
+         floor_fraction = 0.                     # extra draws near the ground inside the same sphere
+         floor_height = [.02, .15]
+--- a/legged_gym/envs/manip_loco/manip_loco.py
++++ b/legged_gym/envs/manip_loco/manip_loco.py
+@@ -1437,7 +1437,9 @@
+         local = local.reshape(self.num_collision_check_samples, count, 3) - self.arm_base_offset[env_ids].unsqueeze(0)
+         inside = torch.all((local > self.collision_lower_limits) & (local < self.collision_upper_limits), dim=-1)
+         # Second box of the same kind: front-leg workspace and the floor under the body.
+-        inside |= torch.all((local > self.leg_box_lower) & (local < self.leg_box_upper), dim=-1)
++        # The feet and the floor do not tilt with the body: in the yaw frame a lean cannot admit goals next to the feet.
++        leg = ee_target_cart if self.cfg.goal_ee.leg_box_frame == 'yaw' else local
++        inside |= torch.all((leg > self.leg_box_lower) & (leg < self.leg_box_upper), dim=-1)
+         collision_mask = torch.any(inside, dim=0)
+         # Use the same terrain-height measurements used by base-height rewards.
+         heights = getattr(self, 'measured_heights', None)
+--- a/tests/test_goal_box.py
++++ b/tests/test_goal_box.py
+@@ -0,0 +1,24 @@
++"""Accepted EE goals must not depend on the body lean. Run: python3 -m tests.test_goal_box"""
++from as2rebot.run import make_env
++import torch
++from isaacgym.torch_utils import quat_from_euler_xyz
++from as2rebot.configs import configs, options
++
++n = 512; cfg, _ = configs(options('B0', dict(num_envs=n)), 1); env = make_env(cfg, 1, 'cpu'); env.reset(); ids = torch.arange(n); zero = torch.zeros(n)
++
++def draw(frame, pitch_deg):
++    cfg.goal_ee.leg_box_frame = frame; torch.manual_seed(0); env.ee_goal_sphere[:] = env.init_end_ee_sphere; goals = []
++    env.root_states[:, 3:7] = quat_from_euler_xyz(zero, zero + pitch_deg / 57.2958, zero); env.root_states[:, 2] = .30
++    env.base_yaw_quat[:] = quat_from_euler_xyz(zero, zero, zero)
++    for i in range(20):
++        env._resample_ee_goal(ids)
++        if i >= 4: goals.append(env.ee_goal_cart.clone())
++    g = torch.cat(goals); low = g[:, 2] + cfg.goal_ee.sphere_center.z_invariant_offset < .15
++    near = low & (g[:, 0] < .25) & (g[:, 1].abs() < .25)
++    return float(low.float().mean()), float(near.sum() / low.sum())
++
++table = {(f, p): draw(f, p) for f in ('body', 'yaw') for p in (0, 20, 40)}
++for (f, p), (low, near) in table.items(): print('%-4s pitch %2d: floor goals %.1f%%, of these next to the feet %.1f%%' % (f, p, 100 * low, 100 * near))
++assert table['body', 0][1] == 0 and table['body', 40][1] > .2, 'body frame: expected the known dependence on lean'
++assert all(table['yaw', p][1] == 0 for p in (0, 20, 40)) and abs(table['yaw', 40][0] - table['yaw', 0][0]) < .01, 'yaw frame: goals depend on lean'
++print('GOAL BOX OK')

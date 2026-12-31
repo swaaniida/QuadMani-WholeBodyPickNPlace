@@ -1,0 +1,224 @@
+--- a/as2rebot/configs.py
++++ b/as2rebot/configs.py
+@@ -20,6 +20,7 @@
+ }
+ DEFAULTS.update(phase=0, mirror=0., slip=0.)     # random first step of the trot; left-right symmetry loss in PPO; cost per m/s of sideways speed when not told to turn
+ DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
++DEFAULTS['radius_curriculum'] = 0   # 1: widen the goal radius from .50 m with tracking performance
+ 
+ def options(preset, overrides=None):
+     result = {**DEFAULTS, **PRESETS[preset]}
+@@ -32,6 +33,7 @@
+         class env(AS2RebotCfg.env): pass
+         class goal_ee(AS2RebotCfg.goal_ee):
+             class ranges(AS2RebotCfg.goal_ee.ranges): pass
++            class curriculum(AS2RebotCfg.goal_ee.curriculum): pass
+         class domain_rand(AS2RebotCfg.domain_rand): pass
+         class control(AS2RebotCfg.control): pass
+         class terrain(AS2RebotCfg.terrain): pass
+@@ -55,6 +57,7 @@
+     env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror'])
+     env.rewards.scales.penalty_lin_vel_y = float(opt['slip'])
+     env.goal_ee.floor_fraction = float(opt['floor'])
++    env.goal_ee.curriculum.enabled = bool(opt.get('radius_curriculum', 0))   # absent in runs started before this option
+     env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
+     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])
+     if opt['terrain'] in ('mixed', 'mixed_trimesh'):        # 40% flat tiles, bumps up to 6 cm (VBC 10 cm scaled by standing height)
+--- a/as2rebot/run.py
++++ b/as2rebot/run.py
+@@ -117,7 +117,7 @@
+     p.add_argument('--wandb', choices=['online', 'offline', 'disabled'], default='offline')
+     p.add_argument('--resume', help='run folder to continue'); p.add_argument('--allow-source-change', action='store_true')
+     p.add_argument('--init-checkpoint', help='start a new run from this checkpoint')
+-    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('iterations', int), ('num-envs', int)):
++    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('radius-curriculum', int), ('iterations', int), ('num-envs', int)):
+         p.add_argument('--' + name, type=kind)
+     p.add_argument('--checkpoint', nargs='+', help='evaluate: model files or run folders'); p.add_argument('--eval-terrain', choices=['flat', 'mixed'], default='flat')
+     p.add_argument('--eval-payload', type=float, default=0.); p.add_argument('--seconds', type=float, default=12.); p.add_argument('--push', action='store_true')
+--- a/as2rebot/runner.py
++++ b/as2rebot/runner.py
+@@ -21,6 +21,7 @@
+             values['Goal/floor_draw_share'] = float(floor.float().mean())
+             # About 1 when every foot contact is reported; earlier PiPER runs on rough ground recorded 0.47.
+             values['Force/support_ratio'] = sum(values['Force/%s_mean_N' % leg] for leg in ('FL', 'FR', 'RL', 'RR')) / (HW['mass_kg'] * 9.81)
++            if self.env.radius_curriculum is not None: values.update(self.env.radius_curriculum.metrics())
+             values['Loss/mirror'] = self.alg.mean_mirror_loss
+             wandb.log(values, step=locs['it'], commit=False)
+             row = {'iteration': locs['it'], **values,
+@@ -39,6 +40,7 @@
+                      global_steps=env.global_steps, common_step_counter=env.common_step_counter, tot_timesteps=self.tot_timesteps,
+                      tot_time=self.tot_time, python_rng=random.getstate(), numpy_rng=np.random.get_state(), torch_rng=torch.get_rng_state(),
+                      cuda_rng=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [], infos=infos)
++        if env.radius_curriculum is not None: state['radius_curriculum'] = env.radius_curriculum.state()
+         # Write then rename, so a power loss cannot leave a truncated latest checkpoint.
+         torch.save(state, path + '.tmp'); os.replace(path + '.tmp', path)
+ 
+@@ -52,6 +54,7 @@
+         self.alg.hist_encoder_optimizer.load_state_dict(d['history_optimizer_state_dict'])
+         self.alg.counter = self.current_learning_iteration = d['algorithm_counter']
+         self.env.global_steps = d['global_steps']; self.env.common_step_counter = d['common_step_counter']
++        if self.env.radius_curriculum is not None and 'radius_curriculum' in d: self.env.radius_curriculum.load(d['radius_curriculum'])
+         self.tot_timesteps, self.tot_time = d['tot_timesteps'], d['tot_time']
+         metrics = Path(self.log_dir or '.') / 'metrics.jsonl'
+         if metrics.is_file():                       # drop rows newer than the checkpoint; they are trained again
+--- a/legged_gym/envs/manip_loco/as2_rebot_config.py
++++ b/legged_gym/envs/manip_loco/as2_rebot_config.py
+@@ -69,6 +69,18 @@
+         floor_fraction = 0.                     # extra draws near the ground inside the same sphere
+         floor_height = [.02, .15]
+ 
++        class curriculum:                       # option radius-curriculum: start with goals that need little lean
++            enabled = False
++            radius_start = .50                  # 82% of floor draws are within reach of a level body, 30% at .70 m
++            levels = 5                          # .50, .55, .60, .65, .70 m
++            window = 50                         # iterations per test
++            deadline = 2500                     # iteration from which the full radius is always used, before the changes at 3000 and 5000
++            low_goal = .20                      # goals tested: below this height [m]
++            max_ee_error = .05                  # [m]
++            max_pitch = .26                     # mean lean [rad]
++            max_shoulder_limit = .30            # time share on the J2 limit; a level body gives .15 at .50 m, .36 at .55 m, .56 at .65 m
++            max_failures = 1.                   # falls per 1000 robot steps
++
+         class sphere_center:
+             height_roll_pitch_invariant = True
+             x_offset = ARM_BASE[0]
+--- a/legged_gym/envs/manip_loco/manip_loco.py
++++ b/legged_gym/envs/manip_loco/manip_loco.py
+@@ -45,6 +45,7 @@
+ from legged_gym.utils.terrain import Terrain, Terrain_Perlin
+ from legged_gym.utils.terrain import heightfield_chunk_to_trimesh
+ from legged_gym.utils.arm_control import ArmCommandFilter, ArmIK, arm_drive_properties, rotation_vector, shift_jacobian
++from legged_gym.utils.goal_curriculum import RadiusCurriculum
+ from .b1z1_config import B1Z1RoughCfg
+ 
+ import sys
+@@ -52,6 +53,7 @@
+ class ManipLoco(LeggedRobot):
+     name = None
+     cfg: B1Z1RoughCfg
++    radius_curriculum = None
+ 
+     def __init__(self, cfg, *args, **kwargs):
+         # Derive the contract rather than incrementing a mutable config on reuse.
+@@ -163,6 +165,8 @@
+ 
+         # compute observations, rewards, resets, ...
+         self.check_termination()
++        if self.radius_curriculum is not None:
++            self._step_radius_curriculum()
+         self.compute_reward()
+         env_ids = self.reset_buf.nonzero(as_tuple=False).flatten()
+         self.reset_idx(env_ids, start=False)
+@@ -896,6 +900,9 @@
+         self.leg_box_upper = torch.tensor(self.cfg.goal_ee.leg_box_upper, device=self.device, dtype=torch.float)
+         self.num_collision_check_samples = self.cfg.goal_ee.num_collision_check_samples
+         self.collision_check_t = torch.linspace(0, 1, self.num_collision_check_samples, device=self.device)[None, None, :]
++        curriculum = getattr(self.cfg.goal_ee, 'curriculum', None)
++        if curriculum is not None and curriculum.enabled:
++            self.radius_curriculum = RadiusCurriculum(curriculum, self.cfg.goal_ee.ranges.pos_l[1])
+         assert(self.cfg.goal_ee.command_mode in ['cart', 'sphere'])
+         self.sphere_error_scale = torch.tensor(self.cfg.goal_ee.sphere_error_scale, device=self.device)
+         self.orn_error_scale = torch.tensor(self.cfg.goal_ee.orn_error_scale, device=self.device)
+@@ -1370,8 +1377,16 @@
+         
+         return torch.clip(torques, -self.torque_limits, self.torque_limits)
+     
++    def _step_radius_curriculum(self):
++        _, pitch, _ = euler_from_quat(self.base_quat)
++        height = self.curr_ee_goal_cart_world[:, 2] - self._termination_ground_height()
++        error = (self.curr_ee_goal_cart_world - self.ee_pos).norm(dim=-1)
++        shoulder = self.dof_pos[:, 13] < self.dof_pos_limits[13, 0] + .03       # same band as the training log
++        self.radius_curriculum.step(self.global_steps, height, error, pitch, shoulder, self.reset_buf & ~self.time_out_buf)
++
+     def _resample_ee_goal_sphere_once(self, env_ids):
+-        self.ee_goal_sphere[env_ids, 0] = torch_rand_float(self.goal_ee_ranges["pos_l"][0], self.goal_ee_ranges["pos_l"][1], (len(env_ids), 1), device=self.device).squeeze(1)
++        r_max = self.goal_ee_ranges["pos_l"][1] if self.radius_curriculum is None else self.radius_curriculum.radius
++        self.ee_goal_sphere[env_ids, 0] = torch_rand_float(self.goal_ee_ranges["pos_l"][0], r_max, (len(env_ids), 1), device=self.device).squeeze(1)
+         self.ee_goal_sphere[env_ids, 1] = torch_rand_float(self.goal_ee_ranges["pos_p"][0], self.goal_ee_ranges["pos_p"][1], (len(env_ids), 1), device=self.device).squeeze(1)
+         self.ee_goal_sphere[env_ids, 2] = torch_rand_float(self.goal_ee_ranges["pos_y"][0], self.goal_ee_ranges["pos_y"][1], (len(env_ids), 1), device=self.device).squeeze(1)
+         floor_ids = env_ids[self.floor_goal[env_ids]]
+@@ -1381,7 +1396,7 @@
+             z = low + (high - low) * torch.rand(len(floor_ids), device=self.device)
+             drop = self.cfg.goal_ee.sphere_center.z_invariant_offset - z
+             r_min = torch.clamp(drop / np.sin(-self.goal_ee_ranges["pos_p"][0]) + 1e-4, min=self.goal_ee_ranges["pos_l"][0])
+-            radius = r_min + (self.goal_ee_ranges["pos_l"][1] - r_min) * torch.rand(len(floor_ids), device=self.device)
++            radius = r_min + (r_max - r_min) * torch.rand(len(floor_ids), device=self.device)
+             self.ee_goal_sphere[floor_ids, 0] = radius
+             self.ee_goal_sphere[floor_ids, 1] = -torch.asin(drop / radius)
+     
+--- a/legged_gym/utils/goal_curriculum.py
++++ b/legged_gym/utils/goal_curriculum.py
+@@ -0,0 +1,40 @@
++"""Optional curriculum on the outer radius of the EE goal sphere. Off by default; the last level is the unchanged sampler."""
++import torch
++
++
++class RadiusCurriculum:
++    """Raises the radius limit one level per window when low goals are tracked, without falling, without
++    leaning too far and without the arm resting on its shoulder limit (which means the body does not help).
++
++    The lean a floor goal needs grows with its radius, so the radius limit sets the difficulty. Nothing else changes.
++    From the deadline on the full radius is always used, so a run that never passes the test still trains the final
++    distribution, and so does a policy resumed from an older checkpoint. The level never goes down.
++    """
++    def __init__(self, cfg, radius_full, steps_per_iteration=24):
++        self.radii = [cfg.radius_start + (radius_full - cfg.radius_start) * i / (cfg.levels - 1) for i in range(cfg.levels - 1)] + [radius_full]
++        self.window, self.deadline = cfg.window * steps_per_iteration, cfg.deadline * steps_per_iteration
++        self.low, self.limits = cfg.low_goal, (cfg.max_ee_error, cfg.max_pitch, cfg.max_shoulder_limit, cfg.max_failures)
++        self.level, self.steps, self.sums, self.last = 0, 0, torch.zeros(6), {}
++
++    @property
++    def radius(self): return self.radii[self.level]
++
++    def step(self, global_steps, goal_height, ee_error, pitch, shoulder_limit, failed):
++        """One policy step of every robot, before resets."""
++        if self.level == len(self.radii) - 1: return
++        if global_steps >= self.deadline: self.level = len(self.radii) - 1; return
++        low = (goal_height < self.low).float()
++        self.sums = self.sums.to(low.device) + torch.stack([low.sum(), (ee_error * low).sum(), (pitch * low).sum(), (shoulder_limit * low).sum(), failed.float().sum(), low.new_tensor(float(len(low)))])
++        self.steps += 1
++        if self.steps < self.window: return
++        n, error, lean, shoulder, failures, total = self.sums.tolist()
++        self.last = dict(ee_error=error / max(n, 1.), pitch=lean / max(n, 1.), shoulder_limit=shoulder / max(n, 1.), failures=1000. * failures / total, low_goals=n / total)
++        passed = n > 0 and self.last['ee_error'] <= self.limits[0] and abs(self.last['pitch']) <= self.limits[1] and self.last['shoulder_limit'] <= self.limits[2] and self.last['failures'] <= self.limits[3]
++        self.level += int(passed); self.steps, self.sums = 0, torch.zeros(6)
++
++    def state(self): return dict(level=self.level, steps=self.steps, sums=self.sums.tolist(), last=dict(self.last))
++
++    def load(self, state): self.level, self.steps, self.sums, self.last = state['level'], state['steps'], torch.tensor(state['sums']), dict(state['last'])
++
++    def metrics(self):
++        return {'Goal/radius_limit_m': self.radius, 'Goal/curriculum_level': self.level, **{'Goal/window_' + k: v for k, v in self.last.items()}}
+--- a/tests/test_goal_curriculum.py
++++ b/tests/test_goal_curriculum.py
+@@ -0,0 +1,30 @@
++"""Radius curriculum: off by default, last level identical to the plain sampler, radius limit respected, tests, deadline and state."""
++from as2rebot.run import make_env
++from as2rebot.configs import PRESETS, configs, options, preset_differences
++import torch
++from legged_gym.utils.goal_curriculum import RadiusCurriculum
++
++assert all('/goal_ee/curriculum' not in d[0] for p in PRESETS for d in preset_differences(p))
++old = options('G'); old.pop('radius_curriculum'); assert not configs(old)[0].goal_ee.curriculum.enabled           # manifest from before the option
++cfg, _ = configs(options('G', dict(num_envs=64, radius_curriculum=1)), 1); c = cfg.goal_ee.curriculum; n = 64
++def feed(r, steps, at=0, height=.1, error=.02, pitch=.05, shoulder=False, fail=False):
++    for i in range(steps): r.step(at + i, torch.full((n,), height), torch.full((n,), error), torch.full((n,), pitch), torch.full((n,), shoulder), torch.full((n,), fail))
++    return r.level
++new = lambda: RadiusCurriculum(c, .7); w = c.window * 24
++r = new(); assert [round(x, 3) for x in r.radii] == [.5, .55, .6, .65, .7] and r.radii[-1] == .7
++assert feed(r, w - 1) == 0 and feed(r, 1) == 1 and feed(r, 3 * w) == 4 and feed(r, w, error=.5) == 4              # one level per window, never down
++assert feed(new(), w, error=.06) == 0 and feed(new(), w, shoulder=True) == 0 and feed(new(), w, pitch=.3) == 0 and feed(new(), w, pitch=-.3) == 0 and feed(new(), w, fail=True) == 0 and feed(new(), w, height=.5) == 0
++assert feed(new(), 1, at=c.deadline * 24 - 1, error=.5) == 0 and feed(new(), 1, at=c.deadline * 24, error=.5) == 4   # full radius from the deadline on
++a = new(); feed(a, w + 700); b = new(); b.load(a.state()); assert b.state() == a.state() and feed(a, w) == feed(b, w) and a.state() == b.state()
++
++env = make_env(cfg, 1, 'cpu'); env.reset(); ids = torch.arange(n); q = env.radius_curriculum
++def draw(k=60):
++    torch.manual_seed(5); env._resample_ee_goal(ids, is_init=True); out = []
++    for _ in range(k): env._resample_ee_goal(ids); out.append(env.ee_goal_sphere.clone())
++    return torch.stack(out), torch.get_rng_state()
++for level, radius in enumerate(q.radii):
++    q.level = level; s, state = draw(); assert s[5:, :, 0].max() <= radius + 1e-5 and s[5:, :, 0].max() > radius - .01
++env.radius_curriculum = None; plain, plain_state = draw(); assert torch.equal(s, plain) and torch.equal(state, plain_state)   # same goals and same random numbers
++env.radius_curriculum = q; q.level = 0; q.steps, q.sums = 0, torch.zeros(6); env.step(torch.zeros(n, 18)); assert q.steps == 1 and q.sums[5] == n
++assert type(env).radius_curriculum is None and not configs(options('G'))[0].goal_ee.curriculum.enabled          # the default never builds it
++print('OUT radius curriculum OK')

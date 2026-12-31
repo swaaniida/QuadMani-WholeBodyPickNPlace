@@ -1,0 +1,260 @@
+--- a/low-level-as2rebot/as2rebot/configs.py	2026-12-30 16:23:01.000000000 +0900
++++ b/low-level-as2rebot/as2rebot/configs.py	2026-12-30 18:13:52.049832497 +0900
+@@ -18,6 +18,7 @@
+     'G': dict(velocity='sym', crouch=2, lift=-.3, pitch=-2., floor=.3),  # E + 30% extra floor goals
+     'R': dict(velocity='sym', crouch=1, floor=.3, terrain='mixed', iterations=20000),
+ }
++DEFAULTS.update(phase=0, mirror=0., slip=0.)     # random first step of the trot; left-right symmetry loss in PPO; cost per m/s of sideways speed when not told to turn
+ DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
+ 
+ def options(preset, overrides=None):
+@@ -51,6 +52,8 @@
+     env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch'])
+     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
+     env.control.arm_ik = str(opt['arm_ik'])
++    env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror'])
++    env.rewards.scales.penalty_lin_vel_y = float(opt['slip'])
+     env.goal_ee.floor_fraction = float(opt['floor'])
+     env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
+     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])
+--- a/low-level-as2rebot/as2rebot/mirror.py	1970-01-01 09:00:00.000000000 +0900
++++ b/low-level-as2rebot/as2rebot/mirror.py	2026-12-30 18:13:52.049832497 +0900
+@@ -0,0 +1,32 @@
++"""Left-right mirror of the 755-value training observation and the 12 leg actions."""
++import torch
++
++FRAME, PRIV, HISTORY = 67, 18, 10
++SWAP = [3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]                    # left leg <-> right leg, (hip, thigh, calf) each
++LEG_SIGN = [-1., 1., 1.] * 4                                     # hip axis is X
++ARM_SIGN = [-1., 1., 1., 1., -1., -1.]                           # joints 1, 5, 6 turn about axes in the symmetry plane
++# roll pitch | wx wy wz | leg pos | arm pos | leg vel | arm vel | last leg action | vx vy yaw | goal xyz | unused | gait phase | clocks FL FR RL RR
++INDEX = [0, 1, 2, 3, 4] + [5 + i for i in SWAP] + list(range(17, 23)) + [23 + i for i in SWAP] + list(range(35, 41)) + [41 + i for i in SWAP] + list(range(53, 63)) + [64, 63, 66, 65]
++SIGN = [-1., 1., -1., 1., -1.] + LEG_SIGN + ARM_SIGN + LEG_SIGN + ARM_SIGN + LEG_SIGN + [1., -1., -1., 1., -1., 1., 1., 1., 1.] + [1.] * 5
++PRIV_INDEX = [0, 1, 2, 3, 4, 5] + [6 + i for i in SWAP]          # added mass, CoM xyz, gripper mass, friction, leg motor strength
++PRIV_SIGN = [1., 1., -1., 1., 1., 1.] + [1.] * 12
++
++def legs(action):
++    return action[..., SWAP] * action.new_tensor(LEG_SIGN)
++
++SPEED_CLIP, YAW_CLIP = .2, .5       # a command above either is a walking command; must equal cfg.commands
++
++def check(cfg):
++    assert cfg.normalization.obs_scales.lin_vel == cfg.normalization.obs_scales.ang_vel == 1., 'mirror.py expects unscaled commands in the observation'
++    assert (cfg.commands.lin_vel_x_clip, cfg.commands.ang_vel_yaw_clip) == (SPEED_CLIP, YAW_CLIP), 'mirror.py uses other command limits than the config'
++
++def frame(obs, speed_clip=SPEED_CLIP, yaw_clip=YAW_CLIP):
++    out = obs[..., INDEX] * obs.new_tensor(SIGN)
++    # The mirrored trot is half a cycle later. While standing the phase is held at 0 for every robot.
++    walking = (obs[..., 53].abs() > speed_clip) | (obs[..., 55].abs() > yaw_clip)
++    out[..., 62] = torch.where(walking, torch.remainder(obs[..., 62] + .5, 1.), obs[..., 62])
++    return out
++
++def observation(obs):
++    now, priv, past = obs[:, :FRAME], obs[:, FRAME:FRAME + PRIV], obs[:, FRAME + PRIV:]
++    return torch.cat([frame(now), priv[:, PRIV_INDEX] * obs.new_tensor(PRIV_SIGN), frame(past.reshape(-1, HISTORY, FRAME)).reshape(len(obs), -1)], dim=1)
+--- a/low-level-as2rebot/as2rebot/run.py	2026-12-30 16:23:01.000000000 +0900
++++ b/low-level-as2rebot/as2rebot/run.py	2026-12-30 18:13:52.049832497 +0900
+@@ -117,7 +117,7 @@
+     p.add_argument('--wandb', choices=['online', 'offline', 'disabled'], default='offline')
+     p.add_argument('--resume', help='run folder to continue'); p.add_argument('--allow-source-change', action='store_true')
+     p.add_argument('--init-checkpoint', help='start a new run from this checkpoint')
+-    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('iterations', int), ('num-envs', int)):
++    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('iterations', int), ('num-envs', int)):
+         p.add_argument('--' + name, type=kind)
+     p.add_argument('--checkpoint', nargs='+', help='evaluate: model files or run folders'); p.add_argument('--eval-terrain', choices=['flat', 'mixed'], default='flat')
+     p.add_argument('--eval-payload', type=float, default=0.); p.add_argument('--seconds', type=float, default=12.); p.add_argument('--push', action='store_true')
+--- a/low-level-as2rebot/as2rebot/runner.py	2026-12-30 02:22:27.000000000 +0900
++++ b/low-level-as2rebot/as2rebot/runner.py	2026-12-30 18:13:52.049832497 +0900
+@@ -5,10 +5,15 @@
+ import torch
+ import wandb
+ from legged_gym.envs.manip_loco.as2_rebot_config import HW
++from . import mirror
+ from rsl_rl.runners.on_policy_runner import OnPolicyRunner
+ 
+ 
+ class Runner(OnPolicyRunner):
++    def __init__(self, env, train_cfg, *args, **kwargs):
++        super().__init__(env, train_cfg, *args, **kwargs)
++        mirror.check(env.cfg); self.alg.mirror = mirror; self.alg.mirror_loss_coef = train_cfg['runner'].get('mirror_loss_coef', 0.)
++
+     def log(self, locs, *args, **kwargs):
+         values = self.env.meter.summary()
+         if values:
+@@ -16,6 +21,7 @@
+             values['Goal/floor_draw_share'] = float(floor.float().mean())
+             # About 1 when every foot contact is reported; earlier PiPER runs on rough ground recorded 0.47.
+             values['Force/support_ratio'] = sum(values['Force/%s_mean_N' % leg] for leg in ('FL', 'FR', 'RL', 'RR')) / (HW['mass_kg'] * 9.81)
++            values['Loss/mirror'] = self.alg.mean_mirror_loss
+             wandb.log(values, step=locs['it'], commit=False)
+             row = {'iteration': locs['it'], **values,
+                    'Train/mean_reward': float(np.mean(locs['rewbuffer'])) if locs['rewbuffer'] else None,
+--- a/low-level-as2rebot/legged_gym/envs/manip_loco/as2_rebot_config.py	2026-12-30 16:23:01.000000000 +0900
++++ b/low-level-as2rebot/legged_gym/envs/manip_loco/as2_rebot_config.py	2026-12-30 18:13:52.045832406 +0900
+@@ -21,6 +21,7 @@
+         env_spacing = 3.
+         stop_update_goal = False
+         pitch_control = False
++        random_start_phase = False              # option phase: first trot step with FL+RR or FR+RL at random
+         action_delay = 1                        # VBC effective schedule: 0 -> 1 policy step
+         action_delay_warmup_steps = 10000 * 24
+ 
+--- a/low-level-as2rebot/legged_gym/envs/manip_loco/manip_loco.py	2026-12-30 16:23:01.000000000 +0900
++++ b/low-level-as2rebot/legged_gym/envs/manip_loco/manip_loco.py	2026-12-30 18:13:52.045832406 +0900
+@@ -940,6 +940,7 @@
+         # Refer to <walk these ways>, only useful when `self.cfg.env.observe_gait_commands` is True
+         self.desired_contact_states = torch.zeros(self.num_envs, 4, dtype=torch.float, device=self.device,
+                                                   requires_grad=False, )
++        self.was_walking = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
+         self.gait_indices = torch.zeros(self.num_envs, dtype=torch.float, device=self.device,
+                                         requires_grad=False)
+         self.clock_inputs = torch.zeros(self.num_envs, 4, dtype=torch.float, device=self.device,
+@@ -1084,8 +1085,13 @@
+             offsets = 0
+             bounds = 0
+             durations = 0.5
++            walking = self._get_walking_cmd_mask()
++            if self.cfg.env.random_start_phase:          # otherwise FL and RR always take the first step
++                start = walking & ~self.was_walking
++                self.gait_indices[start] = .5 * torch.randint(0, 2, (int(start.sum()),), device=self.device).float()
++            self.was_walking = walking
+             self.gait_indices = torch.remainder(self.gait_indices + self.dt * frequencies, 1.0)
+-            self.gait_indices[~self._get_walking_cmd_mask()] = 0
++            self.gait_indices[~walking] = 0
+ 
+             foot_indices = [self.gait_indices + phases + offsets + bounds,
+                             self.gait_indices + offsets,
+--- a/low-level-as2rebot/rsl_rl_local/rsl_rl/algorithms/ppo.py	2026-12-30 01:15:18.000000000 +0900
++++ b/low-level-as2rebot/rsl_rl_local/rsl_rl/algorithms/ppo.py	2026-12-30 18:13:52.049832497 +0900
+@@ -96,6 +96,7 @@
+         self.torque_supervision_schedule = torque_supervision_schedule
+         self.adaptive_arm_gains = adaptive_arm_gains
+         self.counter = 0
++        self.mirror_loss_coef, self.mirror, self.mean_mirror_loss = 0., None, 0.     # left-right symmetry, set by the runner
+ 
+         # adaptive arm gains
+         if self.adaptive_arm_gains:
+@@ -150,6 +151,7 @@
+         self.storage.compute_returns(last_values, self.gamma, self.lam)
+ 
+     def update(self):
++        mean_mirror_loss = 0
+         mean_value_loss = 0
+         mean_surrogate_loss = 0
+         mean_arm_torques_loss = 0
+@@ -228,6 +230,12 @@
+                        - self.entropy_coef * entropy_batch.mean() \
+                        + priv_reg_coef * priv_reg_loss
+ 
++                if self.mirror_loss_coef > 0:
++                    mirrored = self.actor_critic.act_inference(self.mirror.observation(obs_batch))[:, :12]
++                    mirror_loss = (mirrored - self.mirror.legs(mu_batch[:, :12])).pow(2).mean()
++                    loss = loss + self.mirror_loss_coef * mirror_loss
++                    mean_mirror_loss += mirror_loss.item()
++
+ 
+                 # adaptive arm gains
+                 if self.adaptive_arm_gains:
+@@ -262,6 +270,7 @@
+         mean_surrogate_loss /= num_updates
+         mean_arm_torques_loss /= num_updates
+         mean_priv_reg_loss /= num_updates
++        self.mean_mirror_loss = mean_mirror_loss / num_updates
+         self.storage.clear()
+ 
+         self.update_counter()
+@@ -278,6 +287,8 @@
+             generator = self.storage.mini_batch_generator(self.num_mini_batches, self.num_learning_epochs)
+         for obs_batch, critic_obs_batch, actions_batch, target_values_batch, advantages_batch, returns_batch, old_actions_log_prob_batch, \
+             old_mu_batch, old_sigma_batch, target_arm_torques, current_arm_dof_pos, current_arm_dof_vel, hid_states_batch, masks_batch in generator:
++                if self.mirror_loss_coef > 0:            # the history encoder must also see mirrored motion
++                    obs_batch = torch.cat([obs_batch, self.mirror.observation(obs_batch)])
+                 with torch.inference_mode():
+                     self.actor_critic.act(obs_batch, hist_encoding=True, masks=masks_batch, hidden_states=hid_states_batch[0])
+ 
+--- a/low-level-as2rebot/tests/test_mirror.py	1970-01-01 09:00:00.000000000 +0900
++++ b/low-level-as2rebot/tests/test_mirror.py	2026-12-30 18:13:52.049832497 +0900
+@@ -0,0 +1,41 @@
++"""Mirror check: twice = identity, and a mirrored robot in the simulator stays the mirror image. Usage: python3 -m tests.test_mirror [checkpoint] [arm-ik]"""
++import sys
++from as2rebot.run import build_model, make_env
++from isaacgym import gymtorch
++import torch
++from as2rebot import mirror
++from as2rebot.configs import configs, options
++
++def main():
++    x = torch.randn(500, 755); x[:, 62] = torch.rand(500); x[:, 85 + 62::67] = torch.rand(500, 10)
++    assert torch.allclose(mirror.observation(mirror.observation(x)), x, atol=1e-6) and torch.equal(mirror.legs(mirror.legs(x[:, :12])), x[:, :12])
++    assert not torch.allclose(mirror.observation(x), x)
++    n = 32; cfg, train = configs(options('G', dict(num_envs=2 * n, arm_ik=sys.argv[2] if len(sys.argv) > 2 else 'vbc')), 3); cfg.domain_rand.push_robots = False; cfg.noise.add_noise = False; cfg.env.teleop_mode = True
++    for f in ('friction', 'base_mass', 'base_com', 'motor', 'gripper_mass'): setattr(cfg.domain_rand, 'randomize_' + f, False)
++    env = make_env(cfg, 3, 'cpu'); model = build_model(train, 'cpu')
++    if len(sys.argv) > 1: model.load_state_dict(torch.load(sys.argv[1], map_location='cpu')['model_state_dict'])
++    env._resample_commands = lambda ids: None; env.reset(); torch.manual_seed(0)
++    env.dof_state.view(env.num_envs, -1, 2)[:, :, 0] = env.default_dof_pos; env.dof_state.view(env.num_envs, -1, 2)[:, :, 1] = 0
++    # Robots n.. are the mirror images of robots ..n: position error, command, goal and gait phase.
++    offset = torch.zeros(n, 12); offset[:] = .15 * (2 * torch.rand(n, 12) - 1); reorder = [3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]
++    pos = env.dof_state.view(env.num_envs, -1, 2)[:, :, 0]; pos[:n, :12] += offset; pos[n:, :12] += offset[:, reorder] * torch.tensor([-1., 1., 1.] * 4)
++    root = env._root_states.view(env.num_envs, 2, 13)[:, 0]; root[:, 3:7] = torch.tensor([0., 0., 0., 1.]); root[:, 7:] = 0; root[:, 2] = cfg.init_state.pos[2]
++    env.gym.set_dof_state_tensor(env.sim, gymtorch.unwrap_tensor(env.dof_state)); env.gym.set_actor_root_state_tensor(env.sim, gymtorch.unwrap_tensor(env._root_states))
++    command = torch.zeros(n, 3); command[:, 0] = .8 * torch.rand(n); command[:, 2] = 2 * torch.rand(n) - 1; command[:4] = 0
++    walk = (command[:, 0].abs() > .2) | (command[:, 2].abs() > .5); command[~walk] = 0
++    goal = torch.stack([.4 + .25 * torch.rand(n), .2 + .5 * torch.rand(n), 2 * torch.rand(n) - 1], 1); flip = torch.tensor([1., 1., -1.]); start = env.init_end_ee_sphere.expand(env.num_envs, 3)
++    commands, goals = torch.cat([command, command * flip]), torch.cat([goal, goal * flip]); env.gait_indices[:] = 0; env.gait_indices[n:][walk] = .5; obs = None; worst = []
++    with torch.no_grad():
++        for i in range(60):
++            action = torch.zeros(2 * n, 18)
++            if obs is not None:
++                action[:n, :12] = model.act_inference(obs[:n])[:, :12]; action[n:, :12] = mirror.legs(model.act_inference(mirror.observation(obs[n:]))[:, :12])
++            env.commands[:] = commands; env.curr_ee_goal_sphere[:] = start + min(i / 40, 1.) * (goals - start); env.ee_goal_orn_delta_rpy.zero_(); env._update_curr_ee_goal()
++            obs = env.step(action)[0].clone(); worst.append((mirror.frame(obs[:n, :67]) - obs[n:, :67]).abs())
++    e = torch.stack(worst); print('mean mirror error per group at steps 5, 15, 30, 60 (compare: unmirrored difference %.3f)' % float((obs[:n, :67] - obs[n:, :67]).abs().mean()))
++    for name, a, b in (('roll/pitch', 0, 2), ('ang vel', 2, 5), ('leg pos', 5, 17), ('arm pos', 17, 23), ('leg vel', 23, 35), ('arm vel', 35, 41), ('last action', 41, 53), ('command', 53, 56), ('goal', 56, 59), ('phase+clock', 62, 67)):
++        print('  %-12s' % name, ' '.join('%.4f' % float(e[k, :, a:b].median(0)[0].mean()) for k in (4, 14, 29, 59)))
++    assert e[:15, :, 5:17].median(1)[0].mean() < .02 and e[:, :, 53:56].max() < 1e-5 and e[:, :, 62:67].max() < 1e-4
++    print('MIRROR OK')
++
++if __name__ == '__main__': main()
+--- a/low-level-as2rebot/tools/yaw_drift.py	1970-01-01 09:00:00.000000000 +0900
++++ b/low-level-as2rebot/tools/yaw_drift.py	2026-12-30 18:13:52.049832497 +0900
+@@ -0,0 +1,39 @@
++"""Yaw drift and sideways slip of trained policies, split into a part that keeps its direction when goal and command are mirrored (policy bias)
++and a part that flips with them. usage: python3 -m tools.yaw_drift raw|inv|sym vbc|full checkpoint ...
++raw = policy as it is, inv = mirrored observation and mirrored action (a policy bias changes sign), sym = average of both."""
++import sys
++from as2rebot.run import make_env,build_model
++import torch,numpy as np
++from as2rebot import mirror
++from as2rebot.configs import configs,options
++from legged_gym.envs.manip_loco.manip_loco import euler_from_quat
++mode,ik=sys.argv[1:3]; from legged_gym.envs.manip_loco.as2_rebot_config import CENTER_Z as cz
++fl=lambda r,y,z=.05:(r,float(-np.arcsin((cz-z)/r)),y)
++C=[(0.,0.),(.4,0.),(.8,0.),(-.4,0.),(0.,.6),(0.,-.6),(.4,.6),(.4,-.6)]; G=[(.45,.5,0.),(.65,0.,0.),(.6,.3,.6),(.6,.3,-.6),fl(.52,0.),fl(.65,0.),fl(.6,.7),fl(.6,-.7)]
++cases=[(c,g) for c in C for g in G]; rep=3; N=len(cases)*rep
++cfg,tr=configs(options('B0',dict(num_envs=N,arm_ik=ik)),11); cfg.domain_rand.push_robots=False; cfg.env.episode_length_s=10000; cfg.env.teleop_mode=True
++for f in ('friction','base_mass','base_com','motor','gripper_mass'): setattr(cfg.domain_rand,'randomize_'+f,False)
++env=make_env(cfg,11,'cpu'); m=build_model(tr,'cpu'); m.eval(); env._resample_commands=lambda i:None
++cmd=torch.tensor([[c[0],0.,c[1]] for c,_ in cases]).repeat_interleave(rep,0); goal=torch.tensor([g for _,g in cases],dtype=torch.float).repeat_interleave(rep,0); st=env.init_end_ee_sphere.expand(N,3)
++def act(o):
++    a=m.act_inference(o,hist_encoding=True)
++    if mode=='raw': return a
++    b=torch.cat([mirror.legs(m.act_inference(mirror.observation(o),hist_encoding=True)[:,:12]),a[:,12:]],1)
++    return b if mode=='inv' else .5*(a+b)
++for ck in sys.argv[3:]:
++    m.load_state_dict(torch.load(ck,map_location='cpu')['model_state_dict'])
++    torch.manual_seed(11); np.random.seed(11); env.reset(); env.global_steps=10**9; fell=torch.zeros(N,dtype=torch.bool); L=[]
++    with torch.no_grad():
++        for i in range(500):
++            env.commands[:]=cmd; env.curr_ee_goal_sphere[:]=st+min(max((i*env.dt-1)/3,0),1)*(goal-st); env.ee_goal_orn_delta_rpy.zero_(); env._update_curr_ee_goal()
++            env.step(act(env.get_observations())); fell|=env.reset_buf.bool()
++            if i>=250:
++                r,p,_=euler_from_quat(env.base_quat); f=env.contact_forces[:,env.feet_indices].norm(dim=-1)
++                L.append(torch.cat([env.base_ang_vel[:,2:3],env.base_lin_vel[:,:2],(env.curr_ee_goal_cart_world-env.ee_pos).norm(dim=-1)[:,None]*1e3,env.root_states[:,2:3],57.3*r[:,None],57.3*p[:,None],f,env.dof_pos[:,[0,3,6,9]]],1).numpy().astype(np.float32).copy())
++    x=np.stack(L).astype(float); x[:,fell.numpy()]=np.nan; T=len(x); M=np.nanmean(x,0).reshape(8,8,rep,-1).mean(2); e=M[:,:,0]-np.array(C)[:,1:2]; same=(e+e[[0,1,2,3,5,4,7,6]][:,[0,1,3,2,4,5,7,6]])/2
++    print('\n%s (%s, %s), falls %.1f%%'%(ck,mode,ik,100*fell.float().mean())); print('%-18s | %-44s | %s'%('command','floor: same dir, flips, vx, EE mm, height','air: the same'))
++    for k,name in((1,'forward 0.4'),(2,'forward 0.8'),(3,'backward 0.4'),(4,'turn 0.6'),(6,'0.4 + turn 0.6')): print('%-18s | '%name+' | '.join('%+.3f %.3f %+.2f %5.1f %.3f                 '%(same[k,s].mean(),np.abs(e-same)[k,s].mean(),M[k,s,1].mean(),M[k,s,3].mean(),M[k,s,4].mean()) for s in(slice(4,8),slice(0,4))))
++    S=(M[:,:,2]+M[[0,1,2,3,5,4,7,6]][:,[0,1,3,2,4,5,7,6]][:,:,2])/2; V=np.nanmean(x[:,:,2]**2,0).reshape(8,8,rep).mean(2)
++    print('  sideways speed m/s (same dir, RMS): '+' | '.join('%s floor %+.3f %.3f air %+.3f %.3f'%(name,S[k,4:].mean(),V[k,4:].mean()**.5,S[k,:4].mean(),V[k,:4].mean()**.5) for k,name in((1,'fwd 0.4'),(2,'fwd 0.8'),(3,'back 0.4'),(4,'turn L'),(6,'0.4+turn L'))))
++    move=cmd.abs().sum(1).numpy()>0; floor=goal[:,1].numpy()<0; err=x[:,:,0]-cmd[:,2].numpy(); half=err.reshape(T//25,25,-1).mean(1)
++    for name,s in(('air',~floor),('floor',floor)): print('  %-5s moving: yaw RMSE %.3f, 0.5 s mean RMSE %.3f | standing: least foot contact %.0f%%, lean %.1f deg'%(name,np.sqrt(np.nanmean(err[:,move&s]**2)),np.sqrt(np.nanmean(half[:,move&s]**2)),100*np.nanmin(np.nanmean(x[:,:,7:11][:,~move&s]>2,axis=(0,1))),np.nanmean(x[:,:,6][:,~move&s])))

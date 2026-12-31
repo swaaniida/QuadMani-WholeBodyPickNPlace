@@ -1,0 +1,9 @@
+# usage: make.sh NAME1 TITLE1 NAME2 TITLE2 ; records both policies, renders standing and walking, joins them side by side
+S=/tmp/claude-1101/-data-team-users-suhwan-vbc-as2piper/eec52b75-2be9-4b70-9414-8d673d59ebd3/scratchpad; W=/data/team/users/suhwan/vbc-as2piper; N=/tmp/claude-1101/-data-team-users-suhwan-vbc-as2piper/eec52b75-2be9-4b70-9414-8d673d59ebd3/scratchpad/g4/new; cd $N
+export AS2REBOT_DEVICE=cpu OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 ISAACGYM_PYTHON=$W/third_party/isaacgym/python TORCH_EXTENSIONS_DIR=$S/fz2/.torch_extensions
+export PYTHONPATH=$W/low-level-as2piper-head-orin-deploy/.wandb_deps:$N:$N/rsl_rl_local:$ISAACGYM_PYTHON; O=$LD_LIBRARY_PATH; for d in /usr/local/cuda*/compat; do export LD_LIBRARY_PATH=$d:$LD_LIBRARY_PATH; done
+for n in $1 $3; do [ -f $S/vid/r_$n.npz ] || (f=$(find $S/ck1000 /tmp/claude-1101/-data-team-users-suhwan-vbc-as2piper/5dfeb4a3-1796-484c-bc02-eb03c8dbb845/scratchpad/ck -name $n.pt | head -1); timeout 80 python3 $S/vid/roll.py $f $S/vid/r_$n.npz > $S/vid/r_$n.log 2>&1 || tail -3 $S/vid/r_$n.log) & done; wait
+export LD_LIBRARY_PATH=$S/viz/osmesa/usr/lib/x86_64-linux-gnu:$O PYTHONPATH=$W/mujoco_mount_compare/.deps LP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
+for c in 0 1; do timeout 100 python3 $S/vid/panel.py $S/vid/r_$1.npz $c "$2" $S/vid/${c}_a.mp4 $S/viz & timeout 100 python3 $S/vid/panel.py $S/vid/r_$3.npz $c "$4" $S/vid/${c}_b.mp4 $S/viz & done; wait
+FF=$(python3 -c "import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())")
+for c in 0 1; do n=$([ $c = 0 ] && echo stand || echo walk); $FF -y -loglevel error -i $S/vid/${c}_a.mp4 -i $S/vid/${c}_b.mp4 -filter_complex hstack -c:v libx264 -crf 22 -pix_fmt yuv420p -movflags +faststart -threads 2 $S/vid/${n}_$1_$3.mp4; $FF -y -loglevel error -ss 8.1 -i $S/vid/${n}_$1_$3.mp4 -frames:v 1 $S/vid/${n}_$1_$3.png; done; ls -la $S/vid/*_$1_$3.*

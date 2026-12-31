@@ -1,0 +1,332 @@
+--- a/README_KO.md
++++ b/README_KO.md
+@@ -114,6 +114,10 @@
+ ./run.sh --mode evaluate --checkpoint runs/stage_R --eval-terrain mixed --eval-payload 1
+ ```
+ 
++팔 모드(`arm_ik`)는 학습 때의 값을 자동으로 쓴다. 체크포인트에 저장된 설정, 같은 폴더의 `manifest.json` 순서로 읽고, 둘 다 없으면 경고를 내고 `vbc`로 평가한다. `--arm-ik`를 주면 그 값이 우선이고 파일 이름에 붙는다. 지형과 지연은 학습과 달라도 그대로 평가하고 `EVAL NOTE`로 알린다.
++
++학습 중 평가는 `./tools/mid_eval.sh`가 한다. 이름이 `cmp_`로 시작하지 않는 run은 `RUN_NAMES="geo_*" ./tools/mid_eval.sh`처럼 지정한다.
++
+ 정지·전진·후진·회전 여섯 명령을 공중 목표와 바닥 목표로 나눠 잰다. 넘어짐, 속도, EE 오차, 몸통 높이, 발별 접촉 비율, 접촉력이 나온다.
+ 
+ ## 폴더
+--- a/as2rebot/evaluate.py
++++ b/as2rebot/evaluate.py
+@@ -1,10 +1,11 @@
+ """Deterministic comparison of checkpoints: six speed commands x mid-air / floor EE goals, nominal robot."""
+-import json
++import json, os, subprocess, sys
+ from pathlib import Path
+ import numpy as np
+ import torch
+ from legged_gym.envs.manip_loco.manip_loco import euler_from_quat, orientation_error, rotation_vector
+-from .configs import configs, options
++from .configs import canonical, configs, difference, options
++from legged_gym.utils.helpers import class_to_dict
+ 
+ COMMANDS = {'stand': (0., 0.), 'forward_0.4': (.4, 0.), 'forward_0.8': (.8, 0.), 'backward_0.4': (-.4, 0.), 'turn_0.6': (0., .6), 'forward_turn': (.4, .6)}
+ AIR = [(.45, .5, 0.), (.60, .3, .6), (.60, .3, -.6), (.65, 0., 0.)]            # radius, elevation, yaw
+@@ -13,14 +14,67 @@
+ def goals(center_z):
+     return [('air', r, e, y) for r, e, y in AIR] + [('floor', r, float(-np.arcsin((center_z - z) / r)), y) for r, z, y in FLOOR]
+ 
++# Settings that the evaluation replaces on purpose (nominal robot, fixed goals and commands) or that only change rewards and sampling.
++NOT_COMPARED = ('/seed', '/domain_rand/', '/terrain/', '/rewards/', '/commands/', '/goal_ee/ranges/', '/goal_ee/floor_fraction', '/goal_ee/leg_box',
++                '/env/num_envs', '/env/episode_length_s', '/env/teleop_mode', '/env/random_start_phase', '/viewer/')
++
++def training_setup(path, checkpoint):
++    """(options, manifest or None, source) of the run that wrote this checkpoint. Options are None when nothing was recorded."""
++    path = Path(path); file = path.parent / 'manifest.json'
++    manifest = json.loads(file.read_text()) if file.is_file() else None
++    if checkpoint.get('options'): return checkpoint['options'], manifest, 'checkpoint'
++    if manifest and manifest.get('options'): return manifest['options'], manifest, 'manifest'
++    return None, manifest, 'default'
++
++def choose_arm_ik(argument, opt, source):
++    """An explicit --arm-ik wins, then the mode of the training run. Runs from before the option existed used vbc."""
++    if argument: return argument, 'argument'
++    return (opt.get('arm_ik') or 'vbc', source) if opt else ('vbc', 'default')
++
++def setup_differences(manifest, cfg):
++    """Robot, control and observation settings that differ from the training run. Settings the run did not know yet are skipped."""
++    trained = (manifest or {}).get('env')
++    if not trained: return []
++    def known(path):
++        node = trained
++        for key in path.strip('/').split('/'):
++            if not isinstance(node, dict) or key not in node: return False
++            node = node[key]
++        return True
++    now = json.loads(canonical(class_to_dict(cfg)))
++    return [[p, a, b] for p, a, b in difference(trained, now) if known(p) and not p.startswith(NOT_COMPARED)]
++
++def result_path(path, args):
++    """The suffix names an arm mode only when it was asked for, so a plain name always means the mode of the training run."""
++    return path.parent / ('eval_%s_%s_%gkg_delay%d%s.json' % (path.stem, args.eval_terrain, args.eval_payload, args.delay, ('_push' if args.push else '') + ('_' + args.arm_ik if args.arm_ik else '')))
++
++def keep_other_mode(target, arm_ik):
++    """A result written under the same name with another arm mode (before the mode was read from the run) is renamed, not overwritten."""
++    if not target.is_file(): return
++    old = json.loads(target.read_text()).get('arm_ik', 'vbc'); kept = target.with_name('%s_%s.json' % (target.stem, old))
++    if old != arm_ik and not kept.exists():
++        os.replace(str(target), str(kept)); print('EVAL NOTE: earlier result with arm_ik %s kept as %s' % (old, kept.name))
++
+ def evaluate(args):
+     from .run import build_model, latest, make_env
+     models = []
+     for item in args.checkpoint:
+         path = Path(item).resolve(); path = latest(path) if path.is_dir() else path
+         models.append(path)
++    setups = {}; groups = {}
++    for path in models:
++        d = torch.load(str(path), map_location='cpu'); opt, manifest, source = training_setup(path, d)
++        arm_ik, origin = choose_arm_ik(args.arm_ik, opt, source); setups[path] = opt, manifest, arm_ik, origin; groups.setdefault(arm_ik, []).append(path)
++        if origin == 'default': print('EVAL WARNING: %s has no manifest.json and no saved options, arm_ik vbc is assumed. Give --arm-ik if it was trained otherwise.' % path)
++    if len(groups) > 1:                              # one simulation has one arm mode, so each mode gets its own process
++        for paths in groups.values():
++            command = [sys.executable, '-m', 'as2rebot.run', '--mode', 'evaluate', '--seed', args.seed, '--device', args.device, '--eval-terrain', args.eval_terrain, '--eval-payload', args.eval_payload,
++                       '--seconds', args.seconds, '--delay', args.delay] + ['--push'] * args.push + ['--checkpoint'] + paths
++            sys.stdout.flush(); subprocess.run([str(x) for x in command], check=True)
++        return
++    arm_mode = next(iter(groups))
+     repeat = 4; cases = [(c, g) for c in COMMANDS for g in range(8)]
+-    cfg, train = configs(options('B0', dict(num_envs=len(cases) * repeat, terrain=args.eval_terrain, arm_ik=args.arm_ik or 'vbc')), args.seed)
++    cfg, train = configs(options('B0', dict(num_envs=len(cases) * repeat, terrain=args.eval_terrain, arm_ik=arm_mode)), args.seed)
+     for flag in ('friction', 'base_mass', 'base_com', 'motor', 'gripper_mass'): setattr(cfg.domain_rand, 'randomize_' + flag, False)
+     cfg.domain_rand.push_robots = args.push; cfg.domain_rand.push_interval_s = 2.5; cfg.env.episode_length_s = 10000; cfg.env.teleop_mode = True
+     if args.eval_payload: cfg.domain_rand.randomize_gripper_mass = True; cfg.domain_rand.gripper_added_mass_range = [args.eval_payload] * 2
+@@ -58,9 +112,19 @@
+                 out[c + '/' + kind] = row
+         assert bool(pushes) == bool(args.push), 'Push test did not push'
+         env.commands[:] = 0
+-        report = dict(checkpoint=str(path), iteration=d['iter'], terrain=args.eval_terrain, payload_kg=args.eval_payload, push=args.push, pushes=len(pushes), action_delay_steps=args.delay, arm_ik=args.arm_ik or 'vbc', seconds=args.seconds, envs=env.num_envs, results=out)
+-        target = path.parent / ('eval_%s_%s_%gkg_delay%d%s.json' % (path.stem, args.eval_terrain, args.eval_payload, args.delay, ('_push' if args.push else '') + ('_' + args.arm_ik if args.arm_ik else ''))); target.write_text(json.dumps(report, indent=1) + '\n')
+-        print('\nEVAL', path.parent.name, path.name, '->', target.name); print('%-20s %6s %7s %7s %7s %7s %6s %6s %6s  %-20s %6s %7s %7s' % ('case', 'fall%', 'vx', 'yaw', 'EE mm', 'p95', 'EE deg', 'h m', 'pitch', 'contact% FL FR RL RR', 'F p99', 'vy', 'vy rms'))
++        opt, manifest, _, origin = setups[path]; differs = setup_differences(manifest, cfg)
++        steps_done = d.get('global_steps', d['iter'] * train.runner.num_steps_per_env)
++        trained = dict(arm_ik=opt.get('arm_ik') or 'vbc', terrain=opt.get('terrain') or 'flat', payload_kg=[0., opt.get('payload')], action_delay_steps=cfg.env.action_delay if steps_done >= cfg.env.action_delay_warmup_steps else 0,
++                       backward_commands=steps_done >= 5000 * 24) if opt else None         # manip_loco._resample_commands draws only forward speeds before that
++        report = dict(checkpoint=str(path), iteration=d['iter'], terrain=args.eval_terrain, payload_kg=args.eval_payload, push=args.push, pushes=len(pushes), action_delay_steps=args.delay, arm_ik=arm_mode, arm_ik_source=origin, training=trained, differs_from_training=differs, seconds=args.seconds, envs=env.num_envs, results=out)
++        target = result_path(path, args); keep_other_mode(target, arm_mode); target.write_text(json.dumps(report, indent=1) + '\n')
++        print('\nEVAL', path.parent.name, path.name, '->', target.name, '| arm_ik %s (%s)' % (arm_mode, origin))
++        if trained:
++            changed = ['%s: trained %s, evaluated %s' % (k, trained[k], v) for k, v in (('arm_ik', arm_mode), ('terrain', args.eval_terrain), ('action_delay_steps', args.delay)) if trained[k] != v]
++            if not trained['backward_commands']: changed.append('backward_0.4: no backward command in training so far')
++            if changed: print('EVAL NOTE: ' + '; '.join(changed))
++        for p, a, b in differs: print('EVAL WARNING: %s was %s in training and is %s here' % (p, canonical(a), canonical(b)))
++        print('%-20s %6s %7s %7s %7s %7s %6s %6s %6s  %-20s %6s %7s %7s' % ('case', 'fall%', 'vx', 'yaw', 'EE mm', 'p95', 'EE deg', 'h m', 'pitch', 'contact% FL FR RL RR', 'F p99', 'vy', 'vy rms'))
+         for name, r in out.items():
+             if 'vx' in r: print('%-20s %6.0f %7.3f %7.3f %7.1f %7.1f %6.1f %6.3f %6.1f  %-20s %6.0f %7.3f %7.3f' % (name, r['fall_pct'], r['vx'], r['yaw'], r['ee_mm'], r['ee_p95_mm'], r['ee_deg'], r['height_m'], r['pitch_deg'], r['contact_pct'], r['force_p99_N'], r['vy'], r['vy_rms']))
+             else: print('%-20s %6.0f  all fell' % (name, r['fall_pct']))
+--- a/as2rebot/run.py
++++ b/as2rebot/run.py
+@@ -65,7 +65,7 @@
+     env_cfg, train_cfg = configs(opt, seed)
+     env = make_env(env_cfg, seed, args.device)
+     set_seed(seed)                                   # identical initial weights in every preset
+-    runner = Runner(env, class_to_dict(train_cfg), log_dir=str(path), device=args.device); env.meter.clear()
++    runner = Runner(env, class_to_dict(train_cfg), log_dir=str(path), device=args.device); runner.options = dict(opt); env.meter.clear()
+     if start: runner.load(str(start))
+     remaining = manifest['first_iteration'] + int(opt['iterations']) - runner.current_learning_iteration
+     assert remaining > 0, 'Run is already complete'
+--- a/as2rebot/runner.py
++++ b/as2rebot/runner.py
+@@ -12,6 +12,7 @@
+ class Runner(OnPolicyRunner):
+     def __init__(self, env, train_cfg, *args, **kwargs):
+         super().__init__(env, train_cfg, *args, **kwargs)
++        self.options = None                          # set by train(), stored in every checkpoint for the evaluation
+         mirror.check(env.cfg); self.alg.mirror = mirror; self.alg.mirror_loss_coef = train_cfg['runner'].get('mirror_loss_coef', 0.)
+ 
+     def log(self, locs, *args, **kwargs):
+@@ -38,7 +39,7 @@
+                      history_optimizer_state_dict=alg.hist_encoder_optimizer.state_dict(), iter=it, algorithm_counter=alg.counter,
+                      global_steps=env.global_steps, common_step_counter=env.common_step_counter, tot_timesteps=self.tot_timesteps,
+                      tot_time=self.tot_time, python_rng=random.getstate(), numpy_rng=np.random.get_state(), torch_rng=torch.get_rng_state(),
+-                     cuda_rng=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [], infos=infos)
++                     cuda_rng=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [], infos=infos, options=self.options)
+         # Write then rename, so a power loss cannot leave a truncated latest checkpoint.
+         torch.save(state, path + '.tmp'); os.replace(path + '.tmp', path)
+ 
+--- a/tests/test_eval_mode.py
++++ b/tests/test_eval_mode.py
+@@ -0,0 +1,61 @@
++"""The evaluation uses the arm mode of the training run, says so, and tools/mid_eval.sh looks for the file name it writes."""
++import json, os, shutil, subprocess, sys, tempfile
++from pathlib import Path
++from types import SimpleNamespace as Args
++import isaacgym
++import legged_gym.envs
++from legged_gym.utils.helpers import class_to_dict
++from as2rebot.configs import canonical, configs, options
++from as2rebot.evaluate import choose_arm_ik, keep_other_mode, result_path, setup_differences, training_setup
++ROOT = Path(__file__).resolve().parents[1]
++tmp = Path(tempfile.mkdtemp()); ck = tmp / 'model_1000.pt'
++
++# Order: argument, options saved in the checkpoint, manifest.json, vbc.
++mode = lambda argument=None, **saved: choose_arm_ik(argument, *training_setup(ck, saved)[::2])
++assert mode() == ('vbc', 'default') and mode('full') == ('full', 'argument')
++opt = options('V'); cfg = configs(opt)[0]; assert opt['arm_ik'] == 'geometry'
++manifest = dict(options=opt, env=json.loads(canonical(class_to_dict(cfg)))); (tmp / 'manifest.json').write_text(json.dumps(manifest))
++assert mode() == ('geometry', 'manifest') and mode('vbc') == ('vbc', 'argument') and mode(options=dict(arm_ik='full')) == ('full', 'checkpoint')
++old = dict(manifest, options={k: v for k, v in opt.items() if k != 'arm_ik'}); (tmp / 'manifest.json').write_text(json.dumps(old))
++assert mode() == ('vbc', 'manifest')                     # the run is known and older than the option
++
++# Differences: none for the settings an evaluation replaces on purpose, reported for robot and control settings.
++def difference(change=None):
++    trained = json.loads(json.dumps(manifest)); change and change(trained['env'])
++    return [d[0] for d in setup_differences(trained, configs(options('B0', dict(arm_ik='geometry', num_envs=192)))[0])]
++assert difference() == [], difference()
++assert difference(lambda e: e['control'].update(action_scale=9.)) == ['/control/action_scale']
++assert difference(lambda e: e['control'].update(arm_ik='vbc')) == ['/control/arm_ik']
++assert difference(lambda e: e['control'].pop('arm_ik')) == []                 # not known when the run started
++assert setup_differences(None, cfg) == []
++
++# A plain name keeps meaning "mode of the run"; an earlier file made with another mode is kept.
++args = lambda **k: Args(**{**dict(eval_terrain='flat', eval_payload=0., delay=1, push=False, arm_ik=None), **k})
++plain = result_path(ck, args()); assert plain.name == 'eval_model_1000_flat_0kg_delay1.json'
++plain.write_text(json.dumps(dict(arm_ik='vbc', x=1))); keep_other_mode(plain, 'vbc'); assert plain.is_file()
++keep_other_mode(plain, 'geometry'); kept = result_path(ck, args(arm_ik='vbc')); assert not plain.exists() and json.loads(kept.read_text())['x'] == 1
++
++# mid_eval.sh with a stand-in for run.sh that writes the file evaluate.py would write.
++work = tmp / 'work'; (work / 'tools').mkdir(parents=True); (work / 'bin').mkdir()
++shutil.copy(str(ROOT / 'tools/mid_eval.sh'), str(work / 'tools'))
++for name, text in (('run.sh', 'echo "$@" >> calls; for a in "$@"; do last="$a"; done; dir=$(dirname "$last"); [ -f "$dir/manifest.json" ] || exit 1; echo {} > "$dir/$EXPECT"\n'), ('bin/nvidia-smi', 'echo 99999\n')):
++    (work / name).write_text('#!/usr/bin/env bash\n' + text); (work / name).chmod(0o775)
++for run in ('cmp_C_seed1', 'geo_long', 'other'):
++    (work / 'runs' / run).mkdir(parents=True); (work / 'runs' / run / 'manifest.json').write_text('{}')
++    for n in (0, 500, 1000): (work / 'runs' / run / ('model_%d.pt' % n)).write_text('')
++def mid(expect, **env):
++    shutil.rmtree(str(work / 'runs/mid'), ignore_errors=True); (work / 'calls').write_text('')
++    r = subprocess.run(['bash', str(work / 'tools/mid_eval.sh')], env=dict(os.environ, ONCE='1', DELAYS='1', PYTHON='true', PATH='%s:%s' % (work / 'bin', os.environ['PATH']), EXPECT=expect, **env), stdout=subprocess.PIPE, universal_newlines=True, stdin=subprocess.DEVNULL)
++    return r, sorted(p.parent.name + '/' + p.name for p in (work / 'runs/mid').glob('*/eval_*.json')), list((work / 'runs/mid').glob('*/failed_*'))
++for extra, k in (('', {}), ('--arm-ik geometry', dict(arm_ik='geometry')), ('--push --arm-ik=vbc', dict(push=True, arm_ik='vbc')), ('--eval-payload 0.5 --eval-terrain mixed', dict(eval_payload=.5, eval_terrain='mixed')), ('--eval-payload 1.0', dict(eval_payload=1.))):
++    name = result_path(ck, args(**k)).name; r, found, failed = mid(name, EVAL_ARGS=extra)
++    assert found == ['cmp_C_seed1/' + name] and not failed, (extra, found, failed, r.stdout)
++r, found, failed = mid(plain.name, RUN_NAMES='cmp_*_seed? geo_*'); assert [f.split('/')[0] for f in found] == ['cmp_C_seed1', 'geo_long'] and not failed, r.stdout
++calls = len((work / 'calls').read_text().splitlines()); assert calls == 2
++assert mid(plain.name, EVAL_ARGS='--delay 0')[0].returncode == 1
++
++# W&B run names: unchanged for the standard test, separate for every other test.
++sys.modules.setdefault('wandb', Args()); sys.path.insert(0, str(ROOT / 'tools')); from mid_eval_log import run_name
++names = [run_name(Path('/runs/mid/cmp_C_seed1') / result_path(ck, args(**k)).name, dict(action_delay_steps=1)) for k in ({}, dict(arm_ik='vbc'), dict(eval_terrain='mixed', eval_payload=1.), dict(push=True))]
++assert names == ['cmp_C_seed1_delay1', 'cmp_C_seed1_delay1_vbc', 'cmp_C_seed1_delay1_mixed_1kg', 'cmp_C_seed1_delay1_push'], names
++shutil.rmtree(str(tmp)); print('EVAL MODE OK')
+--- a/tools/mid_eval.sh
++++ b/tools/mid_eval.sh
+@@ -1,6 +1,9 @@
+ #!/usr/bin/env bash
+ # While the comparison runs train: evaluate every 1000th checkpoint without exploration noise (nominal robot, flat, 0 kg).
+ # The checkpoint is copied to runs/mid/<run>/ first, so training folders are never written. Only one instance runs.
++# Each policy is evaluated with the arm mode it was trained with (manifest.json is copied along with the checkpoint).
++# Other runs: RUN_NAMES="cmp_*_seed? geo_*" ./tools/mid_eval.sh   (name patterns below runs/, separated by spaces)
++# Extra options: EVAL_ARGS="--arm-ik vbc"; the result files and W&B runs then get the suffix _vbc.
+ # Usage: ./tools/mid_eval.sh          Stop: touch runs/mid/STOP          Results: runs/mid/<run>/eval_*.json and W&B runs mideval_*
+ set -uo pipefail
+ umask 0002
+@@ -9,28 +12,40 @@
+ export WANDB_ENTITY="${WANDB_ENTITY:-quadruped_capstone}"
+ SHARED="$PWD/../low-level-as2piper-head-orin-deploy/.wandb_deps"; [ -d "$SHARED" ] && export PYTHONPATH="$SHARED${PYTHONPATH:+:$PYTHONPATH}"
+ exec 9>"$M/.lock"; flock -n 9 || { echo "mid_eval is already running"; exit 1; }
++read -ra NAMES <<< "${RUN_NAMES:-cmp_*_seed?}"
++# The same name as as2rebot/evaluate.py result_path gives.
++terrain=flat; kg=0; push=""; arm=""; read -ra ARGS <<< "${EVAL_ARGS:-}"
++for ((i = 0; i < ${#ARGS[@]}; i++)); do
++  key="${ARGS[i]%%=*}"; value="${ARGS[i]#*=}"; [ "$key" = "${ARGS[i]}" ] && value="${ARGS[i+1]:-}"
++  case "$key" in
++    --arm-ik) arm="_$value";; --push) push=_push;; --eval-terrain) terrain="$value";; --eval-payload) kg=$(printf '%g' "$value");;
++    --delay) echo "Use DELAYS=\"0 1\" instead of --delay"; exit 1;;
++  esac
++done
++files() { local p; for p in "${NAMES[@]}"; do ls -d "$R"/$p/model_*.pt 2>/dev/null; done | sort -u; }
+ tries() { cat "$1" 2>/dev/null || echo 0; }
+ while [ ! -e "$M/STOP" ]; do
+-  for ck in "$R"/cmp_*_seed?/model_*.pt; do
++  while IFS= read -r ck <&3; do
+     [ -f "$ck" ] || continue
+     name=$(basename "$(dirname "$ck")"); n=${ck##*model_}; n=${n%.pt}
+     [ "$n" -gt 0 ] && [ $((n % EVERY)) -eq 0 ] || continue
+     for d in ${DELAYS:-0 1}; do
+-      out="$M/$name/eval_model_${n}_flat_0kg_delay$d.json"; fail="$M/$name/failed_${n}_delay$d"
++      out="$M/$name/eval_model_${n}_${terrain}_${kg}kg_delay$d$push$arm.json"; tag="${n}_delay$d$push$arm"; fail="$M/$name/failed_$tag"
+       [ -f "$out" ] && continue
+       [ "$(tries "$fail")" -ge 2 ] && continue
+       [ -e "$M/STOP" ] && break 3
+       free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits 2>/dev/null | head -1 || true)
+       if [ -n "$free" ] && [ "$free" -lt 4000 ]; then echo "$(date '+%F %T') wait: only $free MiB of GPU memory free"; continue; fi
+       mkdir -p "$M/$name"; [ -f "$M/$name/model_$n.pt" ] || cp "$ck" "$M/$name/model_$n.pt"
++      [ -f "$(dirname "$ck")/manifest.json" ] && cp "$(dirname "$ck")/manifest.json" "$M/$name/manifest.json"
+       echo "$(date '+%F %T') evaluate $name $n delay $d"
+-      if ./run.sh --mode evaluate --delay "$d" ${EVAL_ARGS:-} --checkpoint "$M/$name/model_$n.pt" > "$M/$name/eval_${n}_delay$d.log" 2>&1 && [ -f "$out" ]; then
+-        "${PYTHON:-python3}" tools/mid_eval_log.py "$out" > "$M/$name/wandb_${n}_delay$d.log" 2>&1 || echo "  W&B upload failed (result file is kept): $M/$name/wandb_${n}_delay$d.log"
++      if ./run.sh --mode evaluate --delay "$d" ${EVAL_ARGS:-} --checkpoint "$M/$name/model_$n.pt" > "$M/$name/eval_$tag.log" 2>&1 && [ -f "$out" ]; then
++        "${PYTHON:-python3}" tools/mid_eval_log.py "$out" > "$M/$name/wandb_$tag.log" 2>&1 || echo "  W&B upload failed (result file is kept): $M/$name/wandb_$tag.log"
+       else
+-        echo $(( $(tries "$fail") + 1 )) > "$fail"; echo "  failed: $M/$name/eval_${n}_delay$d.log"
++        echo $(( $(tries "$fail") + 1 )) > "$fail"; echo "  failed: $M/$name/eval_$tag.log"
+       fi
+     done
+-  done
++  done 3< <(files)
+   [ -n "${ONCE:-}" ] && break
+   sleep "${SLEEP:-120}"
+ done
+--- a/tools/mid_eval_log.py
++++ b/tools/mid_eval_log.py
+@@ -1,6 +1,6 @@
+ """Upload mid-run evaluation files to W&B as scalars: one run 'mideval_<run>_delay<d>' per training run and delay.
+ Usage: python3 tools/mid_eval_log.py runs/mid/<run>/eval_model_<n>_flat_0kg_delay<d>.json ..."""
+-import json, os, sys
++import json, os, re, sys
+ from pathlib import Path
+ import wandb
+ 
+@@ -12,9 +12,15 @@
+             else: row['%s/%s' % (case, key)] = value
+     return row
+ 
++def run_name(path, report):
++    """<run>_delay<d>, plus what the file name says beyond the standard test, so different tests never share one W&B run."""
++    terrain, kg, extra = re.fullmatch(r'eval_model_\d+_([a-z]+)_(.+)kg_delay\d+(.*)', path.stem).groups()
++    return '%s_delay%d%s%s' % (path.parent.name, report['action_delay_steps'], '' if (terrain, kg) == ('flat', '0') else '_%s_%skg' % (terrain, kg), extra)
++
+ if __name__ == '__main__':
+     for item in sys.argv[1:]:
+-        path = Path(item).resolve(); report = json.loads(path.read_text()); name = '%s_delay%d' % (path.parent.name, report['action_delay_steps'])
++        path = Path(item).resolve(); report = json.loads(path.read_text()); name = run_name(path, report)
+         run = wandb.init(project=os.environ.get('WANDB_PROJECT', 'as2rebot-low'), name='mideval_' + name, id='mideval-' + name, resume='allow', job_type='mideval', dir=str(path.parent))
++        run.config.update({k: report.get(k) for k in ('arm_ik', 'arm_ik_source')}, allow_val_change=True)
+         wandb.log(flat(report)); run.finish()
+         print('uploaded', path.name, 'to', run.name)
+--- a/tools/yaw_drift.py
++++ b/tools/yaw_drift.py
+@@ -1,13 +1,17 @@
+ """Yaw drift and sideways slip of trained policies, split into a part that keeps its direction when goal and command are mirrored (policy bias)
+-and a part that flips with them. usage: python3 -m tools.yaw_drift raw|inv|sym vbc|full checkpoint ...
++and a part that flips with them. usage: python3 -m tools.yaw_drift raw|inv|sym auto|vbc|geometry|integral|full checkpoint ...   (auto = arm mode of the training run)
+ raw = policy as it is, inv = mirrored observation and mirrored action (a policy bias changes sign), sym = average of both."""
+ import sys
+ from as2rebot.run import make_env,build_model
+ import torch,numpy as np
+ from as2rebot import mirror
+ from as2rebot.configs import configs,options
++from as2rebot.evaluate import choose_arm_ik,training_setup
+ from legged_gym.envs.manip_loco.manip_loco import euler_from_quat
+-mode,ik=sys.argv[1:3]; from legged_gym.envs.manip_loco.as2_rebot_config import CENTER_Z as cz
++mode,ik=sys.argv[1:3]
++trained={ck:choose_arm_ik(None,*training_setup(ck,torch.load(ck,map_location='cpu'))[::2])[0] for ck in sys.argv[3:]}
++if ik=='auto': assert len(set(trained.values()))==1,'Different arm modes, run them separately: %s'%trained; ik=trained[sys.argv[3]]
++from legged_gym.envs.manip_loco.as2_rebot_config import CENTER_Z as cz
+ fl=lambda r,y,z=.05:(r,float(-np.arcsin((cz-z)/r)),y)
+ C=[(0.,0.),(.4,0.),(.8,0.),(-.4,0.),(0.,.6),(0.,-.6),(.4,.6),(.4,-.6)]; G=[(.45,.5,0.),(.65,0.,0.),(.6,.3,.6),(.6,.3,-.6),fl(.52,0.),fl(.65,0.),fl(.6,.7),fl(.6,-.7)]
+ cases=[(c,g) for c in C for g in G]; rep=3; N=len(cases)*rep
+@@ -31,7 +35,7 @@
+                 r,p,_=euler_from_quat(env.base_quat); f=env.contact_forces[:,env.feet_indices].norm(dim=-1)
+                 L.append(torch.cat([env.base_ang_vel[:,2:3],env.base_lin_vel[:,:2],(env.curr_ee_goal_cart_world-env.ee_pos).norm(dim=-1)[:,None]*1e3,env.root_states[:,2:3],57.3*r[:,None],57.3*p[:,None],f,env.dof_pos[:,[0,3,6,9]]],1).numpy().astype(np.float32).copy())
+     x=np.stack(L).astype(float); x[:,fell.numpy()]=np.nan; T=len(x); M=np.nanmean(x,0).reshape(8,8,rep,-1).mean(2); e=M[:,:,0]-np.array(C)[:,1:2]; same=(e+e[[0,1,2,3,5,4,7,6]][:,[0,1,3,2,4,5,7,6]])/2
+-    print('\n%s (%s, %s), falls %.1f%%'%(ck,mode,ik,100*fell.float().mean())); print('%-18s | %-44s | %s'%('command','floor: same dir, flips, vx, EE mm, height','air: the same'))
++    print('\n%s (%s, arm_ik %s, trained with '%(ck,mode,ik)+trained[ck]+'), falls %.1f%%'%(100*fell.float().mean())); print('%-18s | %-44s | %s'%('command','floor: same dir, flips, vx, EE mm, height','air: the same'))
+     for k,name in((1,'forward 0.4'),(2,'forward 0.8'),(3,'backward 0.4'),(4,'turn 0.6'),(6,'0.4 + turn 0.6')): print('%-18s | '%name+' | '.join('%+.3f %.3f %+.2f %5.1f %.3f                 '%(same[k,s].mean(),np.abs(e-same)[k,s].mean(),M[k,s,1].mean(),M[k,s,3].mean(),M[k,s,4].mean()) for s in(slice(4,8),slice(0,4))))
+     S=(M[:,:,2]+M[[0,1,2,3,5,4,7,6]][:,[0,1,3,2,4,5,7,6]][:,:,2])/2; V=np.nanmean(x[:,:,2]**2,0).reshape(8,8,rep).mean(2)
+     print('  sideways speed m/s (same dir, RMS): '+' | '.join('%s floor %+.3f %.3f air %+.3f %.3f'%(name,S[k,4:].mean(),V[k,4:].mean()**.5,S[k,:4].mean(),V[k,:4].mean()**.5) for k,name in((1,'fwd 0.4'),(2,'fwd 0.8'),(3,'back 0.4'),(4,'turn L'),(6,'0.4+turn L'))))

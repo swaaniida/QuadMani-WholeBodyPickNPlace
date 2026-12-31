@@ -1,0 +1,421 @@
+--- a/README_KO.md
++++ b/README_KO.md
+@@ -89,6 +89,8 @@
+ | `Train/mean_episode_length` | 처음 30–100회에 18 근처까지 줄었다가 100–200회부터 늘어 500에 가까워진다 |
+ | `Reset/failures_per_1000_env_steps` | 이전 GPU 학습은 400–600회에 0.05–0.07. 계속 1을 넘으면 문제다 |
+ 
++시뮬레이션 상태가 깨진 로봇(NaN, 불가능한 속도)은 그 step에 리셋하고 학습에서 뺀다. `Guard/invalid_share`는 0에 가까워야 하고, 0.1%를 10회 연속 넘거나 한 번에 5%를 넘으면 학습이 멈춘다. 자세한 기록은 run 폴더의 `guard.jsonl`에 있다.
++
+ 평가표의 `pitch`도 본다. CPU 소규모 학습은 800회 무렵 바닥 목표에서 18–41° 숙였다. 5,000회 정책이 바닥 목표에서 여전히 30° 넘게 숙이면 R로 넘어가지 말고 원인을 먼저 본다.
+ 
+ ## 실험 설정
+--- a/as2rebot/runner.py
++++ b/as2rebot/runner.py
+@@ -12,6 +12,7 @@
+ class Runner(OnPolicyRunner):
+     def __init__(self, env, train_cfg, *args, **kwargs):
+         super().__init__(env, train_cfg, *args, **kwargs)
++        self.over_share = self.over_skipped = 0      # iterations in a row, see guard_report
+         self.options = None                          # set by train(), stored in every checkpoint for the evaluation
+         mirror.check(env.cfg); self.alg.mirror = mirror; self.alg.mirror_loss_coef = train_cfg['runner'].get('mirror_loss_coef', 0.)
+ 
+@@ -23,6 +24,7 @@
+             # About 1 when every foot contact is reported; earlier PiPER runs on rough ground recorded 0.47.
+             values['Force/support_ratio'] = sum(values['Force/%s_mean_N' % leg] for leg in ('FL', 'FR', 'RL', 'RR')) / (HW['mass_kg'] * 9.81)
+             values['Loss/mirror'] = self.alg.mean_mirror_loss
++            guard, problem = self.guard_report(locs['it']); values.update(guard)
+             wandb.log(values, step=locs['it'], commit=False)
+             row = {'iteration': locs['it'], **values,
+                    'Train/mean_reward': float(np.mean(locs['rewbuffer'])) if locs['rewbuffer'] else None,
+@@ -31,7 +33,27 @@
+                    'Perf/gpu_reserved_GB': torch.cuda.max_memory_reserved() / 1e9 if torch.cuda.is_available() else 0.}
+             with (Path(self.log_dir) / 'metrics.jsonl').open('a') as f: f.write(json.dumps(row) + '\n')
+         self.env.meter.clear()
+-        return super().log(locs, *args, **kwargs)
++        super().log(locs, *args, **kwargs)
++        if values and problem: raise RuntimeError(problem)      # after logging, so the last numbers are visible
++
++    def guard_report(self, it):
++        """Metrics of state_guard.py and of skipped PPO minibatches since the last iteration, and the reason to stop, if any."""
++        guard, alg, limit = self.env.guard, self.alg, self.env.cfg.guard
++        share = guard.count / max(guard.steps * self.env.num_envs, 1); skipped = alg.skipped_minibatches / max(alg.minibatches, 1)
++        values = {'Guard/invalid_robot_steps': guard.count, 'Guard/invalid_share': share, 'Guard/stuck_robots': guard.stuck,
++                  'Guard/skipped_minibatches': alg.skipped_minibatches}
++        values.update({'Guard/reason_' + k: v for k, v in guard.reasons.items()})
++        if guard.events and self.log_dir:
++            with (Path(self.log_dir) / 'guard.jsonl').open('a') as f: f.writelines(json.dumps(dict(iteration=it, **e)) + '\n' for e in guard.events)
++            print('GUARD iteration %d: %d robot steps with a broken state %s, %d stuck robots' % (it, guard.count, guard.reasons, guard.stuck), flush=True)
++        if alg.skipped_minibatches: print('GUARD iteration %d: %d of %d minibatches skipped, loss or gradient not finite' % (it, alg.skipped_minibatches, alg.minibatches), flush=True)
++        self.over_share = self.over_share + 1 if share > limit.max_share else 0; self.over_skipped = self.over_skipped + 1 if skipped >= .5 else 0
++        problem = None
++        if share > limit.max_share_once or self.over_share >= limit.max_iterations:
++            problem = 'Too many robots with a broken simulation state: %.3f%% of robot steps in iteration %d, above %.3f%% for %d iterations. See guard.jsonl.' % (100 * share, it, 100 * limit.max_share, self.over_share)
++        elif self.over_skipped >= 3: problem = 'At least half of the PPO minibatches had a loss or gradient that is not finite, 3 iterations in a row (last: %d)' % it
++        guard.clear(); alg.skipped_minibatches = alg.minibatches = 0
++        return values, problem
+ 
+     def save(self, path, it, infos=None):
+         alg, env = self.alg, self.env
+--- a/legged_gym/envs/manip_loco/as2_rebot_config.py
++++ b/legged_gym/envs/manip_loco/as2_rebot_config.py
+@@ -106,6 +106,22 @@
+         hf2mesh_method = 'none'                 # meshes are built per chunk in _create_trimesh
+         flat_fraction = 0.
+ 
++    class guard:                                # a robot beyond these limits has a broken simulation state (state_guard.py)
++        # Second number: largest value in 750,000 robot steps on the CPU, untrained and 200-400 iteration policies, flat and rough.
++        # The events that spoiled a rough-ground run needed at least 615 rad/s, 224 m/s or 1,800 rad/s per joint (finite_guard.md).
++        base_lin_vel = 20.                      # m/s, also its change in one policy step; 2.1
++        base_ang_vel = 100.                     # rad/s, also its change in one policy step; 10
++        joint_vel_ratio = 20.                   # times the URDF joint speed, also its change in one policy step; 4.7
++        joint_pos_excess = 1.                   # rad past a joint limit; 0
++        body_lin_vel = 100.                     # m/s per axis, any link; 13
++        body_ang_vel = 500.                     # rad/s per axis, any link; 46
++        contact_force = 2e5                     # N per axis, any link; 7.4e3
++        height = 5.                             # m above or below the ground under the body; .52
++        reward = 10.                            # leg or arm reward of one step; .45. Catches what the limits above let through together
++        max_share = 1e-3                        # stop when more robot steps than this are broken ...
++        max_iterations = 10                     # ... in this many iterations in a row
++        max_share_once = .05                    # or in a single iteration
++
+     class rewards(B1Z1RoughCfg.rewards):
+         base_height_target = STAND
+         feet_height_target = .18                # 0.30 m on B1, scaled by standing height
+--- a/legged_gym/envs/manip_loco/manip_loco.py
++++ b/legged_gym/envs/manip_loco/manip_loco.py
+@@ -44,6 +44,7 @@
+ from legged_gym.utils.helpers import class_to_dict
+ from legged_gym.utils.terrain import Terrain, Terrain_Perlin
+ from legged_gym.utils.terrain import heightfield_chunk_to_trimesh
++from legged_gym.envs.manip_loco.state_guard import StateGuard
+ from legged_gym.utils.arm_control import ArmCommandFilter, ArmIK, arm_drive_properties, rotation_vector, shift_jacobian
+ from .b1z1_config import B1Z1RoughCfg
+ 
+@@ -137,6 +138,7 @@
+         self.gym.refresh_jacobian_tensors(self.sim)
+         self.episode_length_buf += 1
+         self.common_step_counter += 1
++        self.guard.check()
+ 
+         # prepare quantities
+         self.base_quat[:] = self.root_states[:, 3:7]
+@@ -163,9 +165,14 @@
+ 
+         # compute observations, rewards, resets, ...
+         self.check_termination()
++        self.reset_buf |= self.guard.invalid
+         self.compute_reward()
++        self.guard.check_reward()
++        self.reset_buf |= self.guard.invalid
+         env_ids = self.reset_buf.nonzero(as_tuple=False).flatten()
+         self.reset_idx(env_ids, start=False)
++        self.guard.after_reset()
++        self.extras['invalid'] = self.guard.invalid
+         self.compute_observations() # in some cases a simulation step might be required to refresh some obs (for example body positions)
+ 
+         self.last_actions[:] = self.actions[:]
+@@ -905,6 +912,7 @@
+                                                    device=self.device).repeat(self.num_envs, 1)
+         
+         self.curr_ee_goal_cart_world = self._get_ee_goal_spherical_center() + quat_apply(self.base_yaw_quat, self.curr_ee_goal_cart)
++        self.guard = StateGuard(self)
+ 
+         print('------------------------------------------------------')
+         print(f'root_states shape: {self.root_states.shape}')
+--- a/legged_gym/envs/manip_loco/state_guard.py
++++ b/legged_gym/envs/manip_loco/state_guard.py
+@@ -0,0 +1,89 @@
++"""Take a robot whose simulated state is broken out of training for that step, without touching the others.
++
++NaN never passes a "greater than" test, so the normal termination checks miss it, and one such robot stops the whole
++training. A state is broken when a value is not finite or beyond what the robot can physically do (cfg.guard, limits
++at least 4 times the largest values seen in healthy training). Finite but impossible speeds matter as much as NaN: they enter the
++squared speed penalties and one robot step can outweigh all others.
++A broken robot gets its last valid state back before rewards and observations are computed, is reset like a fallen robot, and is
++listed in extras['invalid'], where PPO gives its sample zero advantage. Nothing is written while all robots are valid.
++"""
++import torch
++
++STUCK_STEPS = 10        # broken in this many steps in a row: the reset does not repair it
++MAX_EVENTS = 20         # details kept per iteration
++
++
++class StateGuard:
++    def __init__(self, env):
++        self.env, self.limit = env, env.cfg.guard
++        self.valid = [x.clone() for x in self.buffers()]
++        self.invalid = torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
++        self.streak = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
++        self.clear()
++
++    def clear(self):
++        self.count, self.steps, self.stuck, self.reasons, self.events = 0, 0, 0, {}, []
++
++    def buffers(self):
++        e = self.env
++        return [e.root_states, e.dof_state.view(e.num_envs, -1), e.rigid_body_state, e.contact_forces, e.force_sensor_tensor]
++
++    def broken(self):
++        """Reason -> mask. Written as "not within the limit", which NaN and inf also satisfy."""
++        e, c = self.env, self.limit
++        root, joints = e.root_states, slice(0, e.num_dofs - e.cfg.env.num_gripper_joints)
++        beyond = torch.maximum(e.dof_pos - e.dof_pos_limits[:, 1], e.dof_pos_limits[:, 0] - e.dof_pos)
++        joint_vel, joint_change = e.dof_vel[:, joints], (e.dof_vel - e.last_dof_vel)[:, joints]
++        base_change = root[:, 7:13] - e.last_root_vel
++        largest = lambda x: x.abs().flatten(1).amax(1)
++        return {
++            'position': ~((largest(root[:, :2]) <= 1e4) & ((root[:, 2] - e._termination_ground_height()).abs() <= c.height)),
++            'orientation': ~((root[:, 3:7].norm(dim=1) - 1.).abs() <= .1),
++            'base_speed': ~((root[:, 7:10].norm(dim=1) <= c.base_lin_vel) & (root[:, 10:13].norm(dim=1) <= c.base_ang_vel)),
++            'base_acceleration': ~((base_change[:, :3].norm(dim=1) <= c.base_lin_vel) & (base_change[:, 3:].norm(dim=1) <= c.base_ang_vel)),
++            'joint_speed': ~((joint_vel.abs() / e.dof_vel_limits[joints]).amax(1) <= c.joint_vel_ratio),
++            'joint_acceleration': ~((joint_change.abs() / e.dof_vel_limits[joints]).amax(1) <= c.joint_vel_ratio),
++            'joint_position': ~(beyond.amax(1) <= c.joint_pos_excess),
++            'gripper': ~(largest(e.dof_vel[:, joints.stop:]) <= 1e3),
++            'body': ~((largest(e.rigid_body_state[..., :7]) <= 1e4) & (largest(e.rigid_body_state[..., 7:10]) <= c.body_lin_vel) & (largest(e.rigid_body_state[..., 10:13]) <= c.body_ang_vel)),
++            'force': ~((largest(e.contact_forces) <= c.contact_force) & (largest(e.force_sensor_tensor) <= c.contact_force)),
++            'jacobian': ~(largest(e.ee_j_eef) <= 1e3),
++        }
++
++    def check(self):
++        """Right after the simulation tensors were refreshed."""
++        reasons = self.broken()
++        self.invalid = torch.stack(list(reasons.values())).any(0)
++        self.steps += 1
++        if self.invalid.any():
++            self._record(reasons)
++            for now, valid in zip(self.buffers(), self.valid): now[self.invalid] = valid[self.invalid]
++            self.env.torques[self.invalid] = 0.
++            self.env.ee_j_eef[self.invalid] = 0.          # the next arm command then holds the joints
++        for now, valid in zip(self.buffers(), self.valid): valid.copy_(now)
++
++    def check_reward(self):
++        e = self.env; bad = ~((e.rew_buf.abs() <= self.limit.reward) & (e.arm_rew_buf.abs() <= self.limit.reward))
++        if bad.any():
++            self._record({'reward': bad & ~self.invalid}); self.invalid = self.invalid | bad
++            e.rew_buf[bad] = 0.; e.arm_rew_buf[bad] = 0.
++            for sums in (e.episode_sums, e.episode_metric_sums):
++                for x in sums.values(): x[bad] = 0.
++
++    def after_reset(self):
++        """The reset refreshes some tensors before the next simulation step, which can bring the broken values back."""
++        self.streak = torch.where(self.invalid, self.streak + 1, torch.zeros_like(self.streak))
++        if self.invalid.any():
++            self.stuck = max(self.stuck, int((self.streak >= STUCK_STEPS).sum()))
++            reasons, buffers = self.broken(), self.buffers()
++            for now, valid in list(zip(buffers, self.valid))[2:]: now[self.invalid] = valid[self.invalid]      # links, contacts, foot sensors
++            again = self.invalid & (reasons['position'] | reasons['orientation'] | reasons['base_speed'])      # the reset pose was not taken over yet
++            buffers[0][again] = self.valid[0][again]
++
++    def _record(self, reasons):
++        e = self.env; robots = torch.stack(list(reasons.values())).any(0).nonzero(as_tuple=False).flatten().tolist(); self.count += len(robots)
++        for name, mask in reasons.items():
++            if mask.any(): self.reasons[name] = self.reasons.get(name, 0) + int(mask.sum())
++        for i in robots[:max(MAX_EVENTS - len(self.events), 0)]:
++            self.events.append(dict(step=int(e.common_step_counter), robot=i, episode_step=int(e.episode_length_buf[i]), reasons=[k for k, v in reasons.items() if v[i]],
++                                    root=[float('%.4g' % x) for x in e.root_states[i].tolist()], last_valid_root=[float('%.4g' % x) for x in self.valid[0][i].tolist()]))
+--- a/rsl_rl_local/rsl_rl/algorithms/ppo.py
++++ b/rsl_rl_local/rsl_rl/algorithms/ppo.py
+@@ -96,6 +96,7 @@
+         self.torque_supervision_schedule = torque_supervision_schedule
+         self.adaptive_arm_gains = adaptive_arm_gains
+         self.counter = 0
++        self.skipped_minibatches, self.minibatches = 0, 0        # updates left out because the loss or gradient was not finite
+         self.mirror_loss_coef, self.mirror, self.mean_mirror_loss = 0., None, 0.     # left-right symmetry, set by the runner
+ 
+         # adaptive arm gains
+@@ -134,6 +135,10 @@
+         if 'time_outs' in infos:
+             self.transition.rewards += self.gamma * torch.squeeze(self.transition.values * infos['time_outs'].unsqueeze(1).to(self.device), 1)
+         
++        # Robots with a broken simulation state: reward = value and done, so the advantage is 0 and the value target is the value itself.
++        if 'invalid' in infos:
++            self.transition.rewards = torch.where(infos['invalid'].to(self.device)[:, None], self.transition.values, self.transition.rewards)
++
+         if 'target_arm_torques' in infos:
+             self.transition.target_arm_torques = infos['target_arm_torques'].detach()
+             self.transition.current_arm_dof_pos = infos['current_arm_dof_pos'].detach()
+@@ -151,6 +156,7 @@
+         self.storage.compute_returns(last_values, self.gamma, self.lam)
+ 
+     def update(self):
++        skipped = 0
+         mean_mirror_loss = 0
+         mean_value_loss = 0
+         mean_surrogate_loss = 0
+@@ -234,7 +240,7 @@
+                     mirrored = self.actor_critic.act_inference(self.mirror.observation(obs_batch))[:, :12]
+                     mirror_loss = (mirrored - self.mirror.legs(mu_batch[:, :12])).pow(2).mean()
+                     loss = loss + self.mirror_loss_coef * mirror_loss
+-                    mean_mirror_loss += mirror_loss.item()
++                    mirror_loss_value = mirror_loss.item()
+ 
+ 
+                 # adaptive arm gains
+@@ -252,20 +258,25 @@
+                     arm_torques_loss = (arm_torques - target_arm_torques).pow(2).mean()
+                     torque_supervision_weight = self.get_torque_supervision_weight()
+                     loss += arm_torques_loss * torque_supervision_weight
+-                    mean_arm_torques_loss += arm_torques_loss.item()
++                    arm_torques_loss_value = arm_torques_loss.item()
+                 
+ 
+                 # Gradient step
+                 self.optimizer.zero_grad()
+                 loss.backward()
+-                nn.utils.clip_grad_norm_(self.actor_critic.parameters(), self.max_grad_norm)
++                norm = nn.utils.clip_grad_norm_(self.actor_critic.parameters(), self.max_grad_norm)
++                if not self.usable(loss, norm):
++                    skipped += 1
++                    continue
+                 self.optimizer.step()
+ 
++                if self.mirror_loss_coef > 0: mean_mirror_loss += mirror_loss_value
++                if self.torque_supervision: mean_arm_torques_loss += arm_torques_loss_value
+                 mean_value_loss += value_loss.item()
+                 mean_surrogate_loss += surrogate_loss.item()
+                 mean_priv_reg_loss += priv_reg_loss.item()
+                 
+-        num_updates = self.num_learning_epochs * self.num_mini_batches
++        num_updates = max(self.num_learning_epochs * self.num_mini_batches - skipped, 1)
+         mean_value_loss /= num_updates
+         mean_surrogate_loss /= num_updates
+         mean_arm_torques_loss /= num_updates
+@@ -280,6 +291,7 @@
+         return mean_value_loss, mean_surrogate_loss, mean_arm_torques_loss, value_mixing_ratio, torque_supervision_weight, mean_priv_reg_loss, priv_reg_coef
+     
+     def update_dagger(self):
++        skipped = 0
+         mean_hist_latent_loss = 0
+         if self.actor_critic.is_recurrent:
+             generator = self.storage.reccurent_mini_batch_generator(self.num_mini_batches, self.num_learning_epochs)
+@@ -299,16 +311,24 @@
+                 hist_latent_loss = (priv_latent_batch.detach() - hist_latent_batch).norm(p=2, dim=1).mean()
+                 self.hist_encoder_optimizer.zero_grad()
+                 hist_latent_loss.backward()
+-                nn.utils.clip_grad_norm_(self.actor_critic.actor.history_encoder.parameters(), self.max_grad_norm)
++                norm = nn.utils.clip_grad_norm_(self.actor_critic.actor.history_encoder.parameters(), self.max_grad_norm)
++                if not self.usable(hist_latent_loss, norm):
++                    skipped += 1
++                    continue
+                 self.hist_encoder_optimizer.step()
+                 
+                 mean_hist_latent_loss += hist_latent_loss.item()
+-        num_updates = self.num_learning_epochs * self.num_mini_batches
++        num_updates = max(self.num_learning_epochs * self.num_mini_batches - skipped, 1)
+         mean_hist_latent_loss /= num_updates
+         self.storage.clear()
+         self.update_counter()
+         return mean_hist_latent_loss
+ 
++    def usable(self, loss, norm):
++        """False when this minibatch would write NaN or inf into the weights. Called before the optimizer step."""
++        ok = bool(torch.isfinite(loss) & torch.isfinite(norm)); self.minibatches += 1; self.skipped_minibatches += not ok
++        return ok
++
+     def enforce_min_std(self):
+         current_std = self.actor_critic.std.detach()
+         new_std = torch.max(current_std, self.min_policy_std).detach()
+--- a/tests/test_state_guard.py
++++ b/tests/test_state_guard.py
+@@ -0,0 +1,100 @@
++"""One robot with NaN or an impossible speed is reset and left out; the other robots, the value targets and the weights stay clean.
++Runs on the CPU; before a long GPU run also: AS2REBOT_DEVICE=cuda:0 (see finite_guard.md)."""
++import json, os, tempfile
++from pathlib import Path
++import isaacgym
++from isaacgym import gymtorch
++import torch
++from as2rebot.run import make_env
++from as2rebot.configs import configs, options
++from as2rebot.runner import Runner
++from legged_gym.utils.helpers import class_to_dict
++import wandb
++wandb.init(mode='disabled'); N, BAD, nan, inf = 32, 5, float('nan'), float('inf'); DEVICE = os.environ.get('AS2REBOT_DEVICE', 'cpu'); others = torch.arange(N, device=DEVICE) != BAD
++cfg, train = configs(options('V', dict(num_envs=N)), 1); env = make_env(cfg, 1, DEVICE); tmp = Path(tempfile.mkdtemp())
++runner = Runner(env, class_to_dict(train), log_dir=str(tmp), device=DEVICE); alg, guard = runner.alg, env.guard
++
++class Gym:                                          # changes what the simulator reports, once
++    def __init__(self, gym): self.gym, self.change = gym, None
++    def __getattr__(self, name): return getattr(self.gym, name)
++    def refresh_force_sensor_tensor(self, sim):     # the last state refresh before the check, besides links and Jacobian
++        self.gym.refresh_force_sensor_tensor(sim)
++    def refresh_jacobian_tensors(self, sim):
++        self.gym.refresh_jacobian_tensors(sim)
++        if self.change and env.post: self.change(); self.change = None
++env.gym = Gym(env.gym); env.post = False
++post = env.post_physics_step
++def flagged(): env.post = True; post(); env.post = False
++env.post_physics_step = flagged
++
++def rollout(steps, at=None, change=None, physics=None):
++    """One rollout as in OnPolicyRunner.learn; returns what the bad step looked like."""
++    torch.manual_seed(7); obs = env.get_observations(); seen = None
++    with torch.inference_mode():
++        for i in range(steps):
++            if i == at: env.gym.change = change; physics and physics()
++            actions = alg.act(obs, obs, False); obs, _, r, ra, done, info = env.step(actions); alg.process_env_step(r, ra, done, info)
++            assert torch.isfinite(obs).all() and torch.isfinite(r + ra).all() and torch.isfinite(env.obs_history_buf).all(), i
++            if i == at: seen = done.clone(), info['invalid'].clone(), r.clone()
++        alg.compute_returns(obs)
++    return seen
++
++def put(tensor, value):
++    def change(): tensor[BAD] = value
++    return change
++cases = dict(
++    nan_root=put(env.root_states, nan), nan_velocity=put(env.root_states[:, 7:13], nan), nan_joint=put(env.dof_vel[:, 3:4], nan), nan_link=put(env.rigid_body_state[:, 9], nan),
++    inf_force=put(env.contact_forces[:, 0], inf), fast_body=put(env.root_states[:, 7:10], 1000.), spinning=put(env.root_states[:, 10:13], -500.), fast_joint=put(env.dof_vel[:, 4:5], 2000.),
++    # The events of the rough-ground run (iterations 504, 228, 550), at the smallest size that explains the logged value loss.
++    event_504=put(env.root_states[:, 10:11], 58110.), event_spin=put(env.root_states[:, 11:12], 615.), event_fall=put(env.root_states[:, 9:10], -224.),
++    event_joints=put(env.dof_vel[:, :12], 1833.), jump=put(env.root_states[:, 7:8], 25.), all_joints=put(env.dof_vel[:, :12], 300.),
++    far=put(env.root_states[:, 2:3], 80.), bad_quaternion=put(env.root_states[:, 3:7], 0.), nan_jacobian=put(env.ee_j_eef, nan))
++env.reset(); rollout(24); print('OUT no fault: value loss %.3g' % alg.update()[0])
++for name, change in cases.items():
++    guard.clear(); alg.storage.clear(); done, invalid, _ = rollout(24, 10, change); s = alg.storage
++    assert invalid[BAD] and done[BAD] and not invalid[others].any() and guard.count == 1, (name, guard.count, guard.reasons)
++    assert torch.allclose(s.returns[10, BAD], s.values[10, BAD]) and torch.isfinite(s.advantages).all(), name     # neither good nor bad news
++    assert all(torch.isfinite(x).all() for x in list(env.episode_sums.values()) + [env.last_torques, env.arm_command_filter.last]), name
++    loss = alg.update()[0]; assert loss < .3, (name, loss); print('OUT', name, guard.reasons, 'value loss %.3g' % loss)
++
++# The same values written into the simulator itself, so the robot has to recover through the reset.
++def physics(value):
++    def write():
++        env.root_states[BAD, 7:13] = value; env.dof_vel[BAD, :12] = value
++        env.gym.gym.set_actor_root_state_tensor(env.sim, gymtorch.unwrap_tensor(env._root_states)); env.gym.gym.set_dof_state_tensor(env.sim, gymtorch.unwrap_tensor(env.dof_state))
++    return write
++for value in (nan, 1000.):
++    guard.clear(); alg.storage.clear(); rollout(24, 5, physics=physics(value)); print('OUT simulator', value, 'robot steps', guard.count, guard.reasons, 'broken at the end', bool(guard.invalid.any()))
++    robots = {e['robot'] for e in guard.events}
++    assert BAD in robots, 'The broken robot was not noticed'
++    assert robots == {BAD}, 'The fault spread to other robots: %s' % sorted(robots)
++    assert guard.count <= 5 and not guard.invalid.any(), 'The reset does not repair the robot (%d broken steps)' % guard.count
++
++# Update: a clean one skips nothing; one sample that is not finite costs its minibatches and never reaches the weights.
++weights = lambda: torch.cat([p.detach().flatten().clone() for p in alg.actor_critic.parameters()])
++assert alg.skipped_minibatches == 0; alg.minibatches = 0; before = weights(); alg.update(); assert alg.skipped_minibatches == 0 and alg.minibatches == 20 and not torch.equal(before, weights()) and torch.isfinite(weights()).all()
++rollout(24); alg.storage.returns[3, 2] = nan; before = weights(); loss = alg.update()
++assert alg.skipped_minibatches == 5 and torch.isfinite(weights()).all() and not torch.equal(before, weights()) and all(x == x for x in loss)
++rollout(24); alg.storage.observations[3, 2, 70] = inf; alg.update_dagger(); assert torch.isfinite(weights()).all()
++
++# Reports and the stop rule.
++guard.clear(); alg.skipped_minibatches = alg.minibatches = 0
++def report(count, skipped=0): guard.steps, guard.count, alg.skipped_minibatches, alg.minibatches = 24, count, skipped, 20; return runner.guard_report(1)
++assert report(0) == ({'Guard/invalid_robot_steps': 0, 'Guard/invalid_share': 0., 'Guard/stuck_robots': 0, 'Guard/skipped_minibatches': 0}, None)
++assert [report(1)[1] is None for _ in range(10)] == [True] * 9 + [False] and report(0)[1] is None and report(1)[1] is None      # 1 of 768 is .13%
++assert report(0)[1] is None and report(24 * 2)[1] is not None and report(0)[1] is None
++assert [report(0, 10)[1] is None for _ in range(3)] == [True, True, False]
++runner.learn(2); rows = [json.loads(x) for x in (tmp / 'metrics.jsonl').read_text().splitlines()]; assert [r['Guard/invalid_share'] for r in rows] == [0., 0.]
++
++# A robot that no reset repairs: training goes on without it, and stops only because 1 of 32 robots is far above the allowed share.
++class Stuck(Gym):
++    def refresh_jacobian_tensors(self, sim):
++        self.gym.refresh_jacobian_tensors(sim)
++        env.root_states[BAD] = nan; env.rigid_body_state[BAD] = nan
++env.gym = Stuck(env.gym.gym); before = weights()
++try: runner.learn(12); stopped = False
++except RuntimeError as error: stopped = 'broken simulation state' in str(error)
++rows = [json.loads(x) for x in (tmp / 'metrics.jsonl').read_text().splitlines()][2:]
++assert stopped and len(rows) == 10 and all(r['Guard/invalid_robot_steps'] == 24 and r['Guard/stuck_robots'] == 1 and r['Guard/skipped_minibatches'] == 0 for r in rows), (stopped, len(rows))
++assert torch.isfinite(weights()).all() and not torch.equal(before, weights()) and len((tmp / 'guard.jsonl').read_text().splitlines()) >= 200
++print('STATE GUARD OK')

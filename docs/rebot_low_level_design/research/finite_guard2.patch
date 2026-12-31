@@ -1,0 +1,260 @@
+--- a/legged_gym/envs/manip_loco/manip_loco.py
++++ b/legged_gym/envs/manip_loco/manip_loco.py
+@@ -105,8 +105,10 @@
+         all_pos_targets[:, -2:] = self.default_dof_pos[-2:]
+         all_pos_targets[:, -(6 + self.cfg.env.num_gripper_joints):-self.cfg.env.num_gripper_joints] = arm_pos_targets
+ 
++        all_pos_targets = self.guard.write('arm_target', all_pos_targets, self.default_dof_pos.expand_as(all_pos_targets))
+         for t in range(self.cfg.control.decimation):
+-            self.torques = self._compute_torques(self.actions)
++            self.torques = self._compute_torques(self.actions)       # from joint readings the guard has not checked yet
++            self.torques = self.guard.write('torque', self.torques, torch.zeros_like(self.torques))
+             self.gym.set_dof_position_target_tensor(self.sim, gymtorch.unwrap_tensor(all_pos_targets))
+             self.gym.set_dof_actuation_force_tensor(self.sim, gymtorch.unwrap_tensor(self.torques))
+             self.gym.simulate(self.sim)
+@@ -1029,6 +1031,7 @@
+         # base velocities
+         self.root_states[env_ids, 7:13] = torch_rand_float(-self.cfg.init_state.init_vel_perturb_range, self.cfg.init_state.init_vel_perturb_range, (len(env_ids), 6), device=self.device) # [7:10]: lin vel, [10:13]: ang vel
+ 
++        if hasattr(self, 'guard'): self.guard.write_state()
+         self.gym.set_actor_root_state_tensor(self.sim, gymtorch.unwrap_tensor(self._root_states))
+         self.gym.refresh_actor_root_state_tensor(self.sim)
+ 
+@@ -1043,6 +1046,7 @@
+         self.last_push = {'velocity_before': before, 'velocity_after': applied.clone(),
+                           'delta_velocity': applied - before, 'stationary': stationary,
+                           'multiplier': multiplier, 'step': self.common_step_counter}
++        if hasattr(self, 'guard'): self.guard.write_state()
+         self.gym.set_actor_root_state_tensor(self.sim, gymtorch.unwrap_tensor(self._root_states))
+ 
+     def _reset_dofs(self, env_ids):
+@@ -1063,6 +1067,7 @@
+         if getattr(self, 'arm_ik', None) is not None:
+             self.arm_ik.reset(env_ids)
+ 
++        if hasattr(self, 'guard'): self.guard.write_state()
+         self.gym.set_dof_state_tensor(self.sim, gymtorch.unwrap_tensor(self.dof_state))
+         self.gym.refresh_rigid_body_state_tensor(self.sim)
+         
+--- a/legged_gym/envs/manip_loco/state_guard.py
++++ b/legged_gym/envs/manip_loco/state_guard.py
+@@ -6,6 +6,7 @@
+ squared speed penalties and one robot step can outweigh all others.
+ A broken robot gets its last valid state back before rewards and observations are computed, is reset like a fallen robot, and is
+ listed in extras['invalid'], where PPO gives its sample zero advantage. Nothing is written while all robots are valid.
++Every tensor on its way into the simulator passes write(): a NaN there can crash PhysX, on the GPU together with every other job on it.
+ """
+ import torch
+ 
+@@ -17,8 +18,11 @@
+     def __init__(self, env):
+         self.env, self.limit = env, env.cfg.guard
+         self.valid = [x.clone() for x in self.buffers()]
++        self.previous = [x.clone() for x in self.valid]                 # the same one policy step earlier, for the event details
+         self.invalid = torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
++        self.unsafe = {}                              # name -> robots whose value for the simulator had to be replaced since the last check
+         self.streak = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
++        self.start_box = env.box_root_state.clone()
+         self.clear()
+ 
+     def clear(self):
+@@ -45,14 +49,34 @@
+             'joint_acceleration': ~((joint_change.abs() / e.dof_vel_limits[joints]).amax(1) <= c.joint_vel_ratio),
+             'joint_position': ~(beyond.amax(1) <= c.joint_pos_excess),
+             'gripper': ~(largest(e.dof_vel[:, joints.stop:]) <= 1e3),
++            'link_orientation': ~((e.rigid_body_state[..., 3:7].norm(dim=-1) - 1.).abs() <= .1).all(1),
+             'body': ~((largest(e.rigid_body_state[..., :7]) <= 1e4) & (largest(e.rigid_body_state[..., 7:10]) <= c.body_lin_vel) & (largest(e.rigid_body_state[..., 10:13]) <= c.body_ang_vel)),
+             'force': ~((largest(e.contact_forces) <= c.contact_force) & (largest(e.force_sensor_tensor) <= c.contact_force)),
+-            'jacobian': ~(largest(e.ee_j_eef) <= 1e3),
++            'jacobian': ~(largest(e.ee_j_eef) <= 10.),         # rad per rad and m per rad: about 1
+         }
+ 
++    def write(self, name, x, safe):
++        """x (one block of rows per robot), with the rows of a robot replaced by safe if any of its numbers is not finite. No GPU sync."""
++        bad = ~torch.isfinite(x.view(self.env.num_envs, -1)).all(1)
++        self.unsafe[name] = self.unsafe[name] | bad if name in self.unsafe else bad
++        return torch.where(bad.repeat_interleave(x.shape[0] // self.env.num_envs).view(-1, *[1] * (x.dim() - 1)), safe, x)
++
++    def write_state(self):
++        """Root (robot and box) and joint state, in place: the reset and the push hand over the tensors of all robots."""
++        e = self.env; root, joints = self.start_pose()
++        e._root_states[:] = self.write('root', e._root_states, root)
++        e.dof_state[:] = self.write('dof', e.dof_state, joints)
++
++    def start_pose(self):
++        """Pose after a reset, at rest and without its random part, laid out like _root_states and dof_state."""
++        e = self.env; robot = e.base_init_state.repeat(e.num_envs, 1); robot[:, :3] += e.env_origins; robot[:, 7:] = 0.
++        joints = torch.stack([e.default_dof_pos, torch.zeros_like(e.default_dof_pos)], dim=1).repeat(e.num_envs, 1)
++        return torch.stack([robot, self.start_box], dim=1), joints
++
+     def check(self):
+         """Right after the simulation tensors were refreshed."""
+-        reasons = self.broken()
++        for old, valid in zip(self.previous, self.valid): old.copy_(valid)
++        reasons = self.broken(); reasons.update({'write_' + k: v for k, v in self.unsafe.items()}); self.unsafe = {}
+         self.invalid = torch.stack(list(reasons.values())).any(0)
+         self.steps += 1
+         if self.invalid.any():
+@@ -71,19 +95,44 @@
+                 for x in sums.values(): x[bad] = 0.
+ 
+     def after_reset(self):
+-        """The reset refreshes some tensors before the next simulation step, which can bring the broken values back."""
++        """The reset refreshes some tensors before the next simulation step. For any robot that can bring in broken values the check did not see."""
+         self.streak = torch.where(self.invalid, self.streak + 1, torch.zeros_like(self.streak))
+-        if self.invalid.any():
+-            self.stuck = max(self.stuck, int((self.streak >= STUCK_STEPS).sum()))
+-            reasons, buffers = self.broken(), self.buffers()
+-            for now, valid in list(zip(buffers, self.valid))[2:]: now[self.invalid] = valid[self.invalid]      # links, contacts, foot sensors
+-            again = self.invalid & (reasons['position'] | reasons['orientation'] | reasons['base_speed'])      # the reset pose was not taken over yet
+-            buffers[0][again] = self.valid[0][again]
++        if self.invalid.any(): self.stuck = max(self.stuck, int((self.streak >= STUCK_STEPS).sum()))
++        if not self.env.reset_buf.any(): return
++        reasons, buffers = self.broken(), self.buffers()
++        root = reasons['position'] | reasons['orientation'] | reasons['base_speed']          # for a reset robot: the new pose was not taken over yet
++        links = self.invalid | reasons['body'] | reasons['link_orientation']
++        if links.any() or root.any():
++            again = {'reread_' + k: reasons[k] & ~self.invalid for k in ('position', 'orientation', 'base_speed', 'body', 'link_orientation')}
++            if torch.stack(list(again.values())).any(): self._record(again)
++            for now, valid in list(zip(buffers, self.valid))[2:]: now[links] = valid[links]     # links, contacts, foot sensors
++            buffers[0][root] = self.valid[0][root]
+ 
+     def _record(self, reasons):
+         e = self.env; robots = torch.stack(list(reasons.values())).any(0).nonzero(as_tuple=False).flatten().tolist(); self.count += len(robots)
+         for name, mask in reasons.items():
+             if mask.any(): self.reasons[name] = self.reasons.get(name, 0) + int(mask.sum())
+         for i in robots[:max(MAX_EVENTS - len(self.events), 0)]:
+-            self.events.append(dict(step=int(e.common_step_counter), robot=i, episode_step=int(e.episode_length_buf[i]), reasons=[k for k, v in reasons.items() if v[i]],
+-                                    root=[float('%.4g' % x) for x in e.root_states[i].tolist()], last_valid_root=[float('%.4g' % x) for x in self.valid[0][i].tolist()]))
++            self.events.append(dict(step=int(e.common_step_counter), robot=i, episode_step=int(e.episode_length_buf[i]), reasons=[k for k, v in reasons.items() if v[i]], **self._details(i)))
++
++    def _details(self, i):
++        """State of robot i as it was read, and one policy step earlier (last_valid_*). Joints in the order of joint_names; leg actions too (simulator order)."""
++        e = self.env; numbers = lambda x: [float('%.4g' % v) for v in x.tolist()]
++        now, old = [[x[i] for x in buffers] for buffers in (self.buffers(), self.previous)]
++        def contacts(force):                            # N, every body above 1 N, largest first
++            size = dict(zip(e.body_names, numbers(force.norm(dim=-1))))
++            return dict(sorted(((k, v) for k, v in size.items() if not v <= 1.), key=lambda x: -x[1] if x[1] == x[1] else -float('inf')))
++        push = getattr(e, 'last_push', None)
++        return dict(root=numbers(now[0]), last_valid_root=numbers(old[0]), joint_names=list(e.dof_names),
++                   joint_pos=numbers(now[1][0::2]), last_valid_joint_pos=numbers(old[1][0::2]), joint_vel=numbers(now[1][1::2]), last_valid_joint_vel=numbers(old[1][1::2]),
++                   contact_force=contacts(now[3]), last_valid_contact_force=contacts(old[3]),
++                   action=numbers(e.actions[i]), last_action=numbers(e.last_actions[i]), torque=numbers(e.torques[i]),
++                   ground_height=float('%.4g' % self._ground(now[0])), last_valid_ground_height=float('%.4g' % self._ground(old[0])),
++                   steps_since_push=None if push is None else int(e.common_step_counter) - int(push['step']), push_velocity_change=None if push is None else numbers(push['delta_velocity'][i]))
++
++    def _ground(self, root):
++        e = self.env
++        if e.cfg.terrain.mesh_type == 'plane': return 0.
++        if not torch.isfinite(root[:2]).all(): return float('nan')
++        x, y = [int(((root[k] + e.cfg.terrain.border_size) / e.cfg.terrain.horizontal_scale).clamp(0, e.height_samples.shape[k] - 2)) for k in (0, 1)]
++        return float(min(e.height_samples[x, y], e.height_samples[x + 1, y], e.height_samples[x, y + 1])) * e.cfg.terrain.vertical_scale
+--- a/tests/test_state_guard.py
++++ b/tests/test_state_guard.py
+@@ -1,6 +1,8 @@
+ """One robot with NaN or an impossible speed is reset and left out; the other robots, the value targets and the weights stay clean.
+-Runs on the CPU; before a long GPU run also: AS2REBOT_DEVICE=cuda:0 (see finite_guard.md)."""
+-import json, os, tempfile
++Runs on the CPU; AS2REBOT_DEVICE=cuda:0 for the GPU. Only what the program reads from the simulator is broken, and every tensor on its way
++into the simulator is checked first: a value that is not finite fails the test and is not passed on. AS2REBOT_BREAK_SIMULATOR=1 also writes NaN and 1000 into the simulator
++itself: on a GPU that crashed PhysX and with it every other job on the same GPU (2026-12-30). See finite_guard.md."""
++import json, os, tempfile, time
+ from pathlib import Path
+ import isaacgym
+ from isaacgym import gymtorch
+@@ -10,13 +12,26 @@
+ from as2rebot.runner import Runner
+ from legged_gym.utils.helpers import class_to_dict
+ import wandb
+-wandb.init(mode='disabled'); N, BAD, nan, inf = 32, 5, float('nan'), float('inf'); DEVICE = os.environ.get('AS2REBOT_DEVICE', 'cpu'); others = torch.arange(N, device=DEVICE) != BAD
++wandb.init(mode='disabled'); N, BAD, nan, inf = 32, 5, float('nan'), float('inf'); DEVICE = os.environ.get('AS2REBOT_DEVICE', 'cpu'); BREAK = os.environ.get('AS2REBOT_BREAK_SIMULATOR') == '1'; others = torch.arange(N, device=DEVICE) != BAD
++if BREAK and DEVICE != 'cpu':
++    print('WARNING: AS2REBOT_BREAK_SIMULATOR=1 on %s. This can crash the GPU and kill ALL other jobs on it, also those of other users. Ctrl-C within 10 s to stop.' % DEVICE, flush=True); time.sleep(10)
++unwrap, passing = gymtorch.unwrap_tensor, []          # passing: allow values that are not finite
++def checked(x):
++    assert passing or torch.isfinite(x).all(), 'A value that is not finite was on its way into the simulator'
++    return unwrap(x)
++gymtorch.unwrap_tensor = checked
+ cfg, train = configs(options('V', dict(num_envs=N)), 1); env = make_env(cfg, 1, DEVICE); tmp = Path(tempfile.mkdtemp())
+ runner = Runner(env, class_to_dict(train), log_dir=str(tmp), device=DEVICE); alg, guard = runner.alg, env.guard
+ 
+ class Gym:                                          # changes what the simulator reports, once
+-    def __init__(self, gym): self.gym, self.change = gym, None
++    def __init__(self, gym): self.gym, self.change, self.reads, self.nth = gym, None, {}, None
+     def __getattr__(self, name): return getattr(self.gym, name)
++    def read(self, name, sim):                      # nth = (tensor, n, change): change what the n-th read of a tensor in this step returns
++        getattr(self.gym, 'refresh_%s_tensor' % name)(sim); self.reads[name] = self.reads.get(name, 0) + 1
++        if self.nth and self.nth[:2] == (name, self.reads[name]): self.nth[2](); self.nth = None
++    def refresh_dof_state_tensor(self, sim): self.read('dof_state', sim)
++    def refresh_actor_root_state_tensor(self, sim): self.read('actor_root_state', sim)
++    def refresh_rigid_body_state_tensor(self, sim): self.read('rigid_body_state', sim)
+     def refresh_force_sensor_tensor(self, sim):     # the last state refresh before the check, besides links and Jacobian
+         self.gym.refresh_force_sensor_tensor(sim)
+     def refresh_jacobian_tensors(self, sim):
+@@ -27,12 +42,14 @@
+ def flagged(): env.post = True; post(); env.post = False
+ env.post_physics_step = flagged
+ 
+-def rollout(steps, at=None, change=None, physics=None):
++def rollout(steps, at=None, change=None, physics=None, nth=None, reset_other=False):
+     """One rollout as in OnPolicyRunner.learn; returns what the bad step looked like."""
+     torch.manual_seed(7); obs = env.get_observations(); seen = None
+     with torch.inference_mode():
+         for i in range(steps):
+-            if i == at: env.gym.change = change; physics and physics()
++            if i == at:
++                env.gym.change, env.gym.nth, env.gym.reads = change, nth, {}; physics and physics()
++                if reset_other: env.episode_length_buf[9] = 10 ** 6
+             actions = alg.act(obs, obs, False); obs, _, r, ra, done, info = env.step(actions); alg.process_env_step(r, ra, done, info)
+             assert torch.isfinite(obs).all() and torch.isfinite(r + ra).all() and torch.isfinite(env.obs_history_buf).all(), i
+             if i == at: seen = done.clone(), info['invalid'].clone(), r.clone()
+@@ -48,6 +65,7 @@
+     # The events of the rough-ground run (iterations 504, 228, 550), at the smallest size that explains the logged value loss.
+     event_504=put(env.root_states[:, 10:11], 58110.), event_spin=put(env.root_states[:, 11:12], 615.), event_fall=put(env.root_states[:, 9:10], -224.),
+     event_joints=put(env.dof_vel[:, :12], 1833.), jump=put(env.root_states[:, 7:8], 25.), all_joints=put(env.dof_vel[:, :12], 300.),
++    zero_link=put(env.rigid_body_state[:, env.gripper_idx, 3:7], 0.), large_jacobian=put(env.ee_j_eef, 900.),
+     far=put(env.root_states[:, 2:3], 80.), bad_quaternion=put(env.root_states[:, 3:7], 0.), nan_jacobian=put(env.ee_j_eef, nan))
+ env.reset(); rollout(24); print('OUT no fault: value loss %.3g' % alg.update()[0])
+ for name, change in cases.items():
+@@ -56,15 +74,38 @@
+     assert torch.allclose(s.returns[10, BAD], s.values[10, BAD]) and torch.isfinite(s.advantages).all(), name     # neither good nor bad news
+     assert all(torch.isfinite(x).all() for x in list(env.episode_sums.values()) + [env.last_torques, env.arm_command_filter.last]), name
+     loss = alg.update()[0]; assert loss < .3, (name, loss); print('OUT', name, guard.reasons, 'value loss %.3g' % loss)
++    if name == 'event_joints': recorded = guard.events[0]
++e = recorded; assert len(e['joint_names']) == len(e['joint_pos']) == len(e['last_valid_joint_vel']) == env.num_dofs and e['joint_vel'][:12] == [1833.] * 12 and max(map(abs, e['last_valid_joint_vel'])) < 100
++assert len(e['action']) == len(e['last_action']) == 18 and e['action'] != e['last_action'] and set(e['last_valid_contact_force']) <= set(env.body_names) and e['ground_height'] == 0. and json.loads(json.dumps(e)) == e
+ 
+-# The same values written into the simulator itself, so the robot has to recover through the reset.
++# Broken reads the check does not see: between two physics steps (4 per policy step), and again after another robot was reset.
++reads = {'joint, physics step %d' % n: (('dof_state', n, put(env.dof_vel[:, 3:4], nan)), False, True) for n in (1, 2, 3)}
++reads.update({'root after a reset': (('actor_root_state', 2, put(env.root_states, nan)), True, False), 'links after a reset': (('rigid_body_state', 6, put(env.rigid_body_state, nan)), True, False),
++              'box': (('actor_root_state', 1, put(env.box_root_state, nan)), True, False)})
++for name, (nth, reset_other, out) in reads.items():
++    guard.clear(); alg.storage.clear(); done, invalid, _ = rollout(24, 10, nth=nth, reset_other=reset_other)
++    assert env.gym.nth is None and guard.count == 1 and {e['robot'] for e in guard.events} == {BAD} and bool(invalid[BAD]) == out and not invalid[others].any(), (name, guard.count, guard.reasons, invalid[BAD])
++    loss = alg.update()[0]; assert loss < .3, (name, loss); print('OUT', name, guard.reasons, 'value loss %.3g' % loss)
++
++guard.clear(); alg.storage.clear(); done, invalid, _ = rollout(24, 10, physics=lambda: put(env.arm_command_filter.last, nan)())      # a fault in the program itself
++assert guard.count == 1 and invalid[BAD] and not invalid[others].any() and guard.reasons == {'write_arm_target': 1}, guard.reasons
++loss = alg.update()[0]; assert loss < .3 and alg.skipped_minibatches == 0, (loss, alg.skipped_minibatches); print('OUT arm target', guard.reasons, 'value loss %.3g' % loss)
++root, joints = env._root_states.clone(), env.dof_state.clone()                             # one broken number: the whole robot gets the start pose
++env.dof_state[BAD * env.num_dofs + 3, 1] = nan; env.root_states[BAD, 8] = inf; guard.write_state()
++now = env.dof_state.view(N, -1, 2); assert torch.equal(now[others], joints.view(N, -1, 2)[others]) and torch.equal(env._root_states[others], root[others])
++assert torch.equal(now[BAD, :, 0], env.default_dof_pos) and (now[BAD, :, 1] == 0).all() and torch.isfinite(env._root_states).all()
++assert torch.equal(env.root_states[BAD, :3], env.base_init_state[:3] + env.env_origins[BAD]) and list(guard.unsafe) == ['root', 'dof'] and all(x.nonzero().flatten().tolist() == [BAD] for x in guard.unsafe.values())
++env._root_states[:], env.dof_state[:], guard.unsafe = root, joints, {}
++
++# The same values written into the simulator itself, so the robot has to recover through the reset. Dangerous on a GPU, see above.
+ def physics(value):
+     def write():
+         env.root_states[BAD, 7:13] = value; env.dof_vel[BAD, :12] = value
+         env.gym.gym.set_actor_root_state_tensor(env.sim, gymtorch.unwrap_tensor(env._root_states)); env.gym.gym.set_dof_state_tensor(env.sim, gymtorch.unwrap_tensor(env.dof_state))
+     return write
+-for value in (nan, 1000.):
+-    guard.clear(); alg.storage.clear(); rollout(24, 5, physics=physics(value)); print('OUT simulator', value, 'robot steps', guard.count, guard.reasons, 'broken at the end', bool(guard.invalid.any()))
++if not BREAK: print('OUT writing broken values into the simulator: skipped (AS2REBOT_BREAK_SIMULATOR=1 turns it on)')
++for value in (nan, 1000.) if BREAK else ():
++    guard.clear(); alg.storage.clear(); passing.append(1); rollout(24, 5, physics=physics(value)); passing.clear(); print('OUT simulator', value, 'robot steps', guard.count, guard.reasons, 'broken at the end', bool(guard.invalid.any()))
+     robots = {e['robot'] for e in guard.events}
+     assert BAD in robots, 'The broken robot was not noticed'
+     assert robots == {BAD}, 'The fault spread to other robots: %s' % sorted(robots)

@@ -1,0 +1,94 @@
+diff -ruN a/as2rebot/configs.py b/as2rebot/configs.py
+--- a/as2rebot/configs.py	2026-12-30 20:37:08.430845609 +0900
++++ b/as2rebot/configs.py	2026-12-30 20:37:08.470846524 +0900
+@@ -23,6 +23,7 @@
+ }
+ DEFAULTS.update(phase=0, mirror=0., slip=0.)     # random first step of the trot; left-right symmetry loss in PPO; cost per m/s of sideways speed when not told to turn
+ DEFAULTS['leg_box'] = 'body' # frame of the goal rejection box around the front feet: body or yaw
++DEFAULTS['arm_ramp'] = 0      # iterations over which arm_limit grows from 0 to full size; 3000 follows the PPO mixing ratio of the arm reward
+ DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
+ DEFAULTS.update(stand_contact=0., pitch_free=.26, impact=-.001, jerk=-.0002)   # share of feet off the ground while standing; lean without cost [rad]; scales of feet_contact_forces and feet_jerk
+ 
+@@ -48,6 +49,7 @@
+     env.seed = train.seed = seed
+     env.env.num_envs = int(opt['num_envs']); train.runner.max_iterations = int(opt['iterations'])
+     env.rewards.scales.arm_limit = float(opt['arm_limit'])
++    env.rewards.arm_limit_ramp_steps = int(opt.get('arm_ramp', 0)) * train.runner.num_steps_per_env     # runs started earlier have no such option
+     env.rewards.max_contact_force = float(opt['force'])
+     env.rewards.scales.stand_no_contact = float(opt['stand_contact'])
+     env.rewards.scales.feet_contact_forces = float(opt['impact']); env.rewards.scales.feet_jerk = float(opt['jerk'])
+@@ -67,6 +69,8 @@
+     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])
+     if opt['terrain'] in ('mixed', 'mixed_trimesh'):        # 40% flat tiles, bumps up to 6 cm (VBC 10 cm scaled by standing height)
+         env.terrain.mesh_type = 'heightfield' if opt['terrain'] == 'mixed' else 'trimesh'; env.terrain.height = [0., .06]; env.terrain.flat_fraction = .4
++    elif opt['terrain'] == 'rough':      # original VBC roughness as a heightfield: contact forces are complete on the GPU
++        env.terrain.mesh_type = 'heightfield'; env.terrain.height = [0., .1]
+     elif opt['terrain'] == 'vbc':        # original VBC roughness, 0-10 cm
+         env.terrain.mesh_type = 'trimesh'; env.terrain.height = [0., .1]
+     elif opt['terrain'] != 'flat': raise ValueError(opt['terrain'])
+diff -ruN a/as2rebot/run.py b/as2rebot/run.py
+--- a/as2rebot/run.py	2026-12-30 20:37:08.430845609 +0900
++++ b/as2rebot/run.py	2026-12-30 20:49:25.223695322 +0900
+@@ -102,7 +102,9 @@
+     # On rough ground the GPU still misses a few forces (heightfield, 512 robots: 0.87, 6% below half); contact flags also use the foot sensor.
+     low, share = (.9, .01) if opt['terrain'] == 'flat' else (.8, .1)
+     assert support.mean() > low and (support < .5).float().mean() < share, 'Robots without ground contact'
+-    assert failures <= .01 * env.num_envs, 'Robots fall while standing'
++    # Stiff legs without a policy: on bumps of 7-10 cm about 2% roll over, on the VBC trimesh as well (CPU, 400 robots).
++    allowed = .04 if opt['terrain'] in ('rough', 'vbc') else .01
++    assert failures <= allowed * env.num_envs, 'Robots fall while standing'
+     # Reward definitions at prescribed speeds and foot heights.
+     r = env.reward_container; env.commands[:] = 0; env.commands[:, 0] = .4
+     speeds = torch.linspace(-.2, .8, env.num_envs, device=env.device); env.base_lin_vel[:, 0] = speeds
+@@ -119,7 +121,7 @@
+     p.add_argument('--wandb', choices=['online', 'offline', 'disabled'], default='offline')
+     p.add_argument('--resume', help='run folder to continue'); p.add_argument('--allow-source-change', action='store_true')
+     p.add_argument('--init-checkpoint', help='start a new run from this checkpoint')
+-    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('stand-contact', float), ('pitch-free', float), ('impact', float), ('jerk', float), ('iterations', int), ('num-envs', int)):
++    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('stand-contact', float), ('pitch-free', float), ('impact', float), ('jerk', float), ('arm-ramp', int), ('iterations', int), ('num-envs', int)):
+         p.add_argument('--' + name, type=kind)
+     p.add_argument('--checkpoint', nargs='+', help='evaluate: model files or run folders'); p.add_argument('--eval-terrain', choices=['flat', 'mixed'], default='flat')
+     p.add_argument('--eval-payload', type=float, default=0.); p.add_argument('--seconds', type=float, default=12.); p.add_argument('--push', action='store_true')
+diff -ruN a/legged_gym/envs/manip_loco/as2_rebot_config.py b/legged_gym/envs/manip_loco/as2_rebot_config.py
+--- a/legged_gym/envs/manip_loco/as2_rebot_config.py	2026-12-30 20:37:08.430845609 +0900
++++ b/legged_gym/envs/manip_loco/as2_rebot_config.py	2026-12-30 20:37:08.470846524 +0900
+@@ -114,6 +114,7 @@
+         floor_posture_slack = 0.                # option A4 [rad, sum of 12 leg joints]
+         floor_height_slack = 0.                 # option A4 [m]
+         arm_limit_margin = .1                   # arm_limit: free distance kept to each arm joint limit [rad]
++        arm_limit_ramp_steps = 0                # arm_limit grows linearly over this many policy steps; 0: full size from the start
+         pitch_free = .26                        # option P, lean without cost [rad]
+ 
+         class scales(B1Z1RoughCfg.rewards.scales):
+diff -ruN a/legged_gym/envs/rewards/maniploco_rewards.py b/legged_gym/envs/rewards/maniploco_rewards.py
+--- a/legged_gym/envs/rewards/maniploco_rewards.py	2026-12-30 20:37:08.430845609 +0900
++++ b/legged_gym/envs/rewards/maniploco_rewards.py	2026-12-30 20:37:08.470846524 +0900
+@@ -342,6 +342,8 @@
+         margin = self.env.cfg.rewards.arm_limit_margin
+         short = torch.clamp(limits[:, 0] + margin - request, min=0.) + torch.clamp(request - limits[:, 1] + margin, min=0.)
+         rew = torch.clamp(short.max(dim=1)[0], max=.5)
++        ramp = self.env.cfg.rewards.arm_limit_ramp_steps
++        if ramp > 0: rew = rew * min(self.env.global_steps / ramp, 1.)
+         return rew, rew
+ 
+     def _reward_pitch_excess(self):
+diff -ruN a/tests/test_rough_v.py b/tests/test_rough_v.py
+--- a/tests/test_rough_v.py	1970-01-01 09:00:00.000000000 +0900
++++ b/tests/test_rough_v.py	2026-12-30 20:37:08.474846615 +0900
+@@ -0,0 +1,16 @@
++"""arm_limit ramp and the rough heightfield option: off by default, ramp equal to the PPO mixing ratio, terrain as VBC."""
++from as2rebot.run import make_env
++from as2rebot.configs import PRESETS, configs, options
++from rsl_rl.algorithms.ppo import PPO
++import torch
++assert all(configs(options(p))[0].rewards.arm_limit_ramp_steps == 0 for p in PRESETS)
++cfg, train = configs(options('V', dict(num_envs=16, arm_ramp=3000)), 1); env = make_env(cfg, 1, 'cpu'); env.reset(); r = env.reward_container
++env.arm_request = env.dof_pos_limits[12:18, 1].repeat(16, 1) + .2; steps = train.runner.num_steps_per_env
++class Fake: mixing_schedule = train.algorithm.mixing_schedule
++for it in (0, 1, 300, 1500, 2999, 3000, 9000):
++    env.global_steps = it * steps; Fake.counter = it; want = .3 * PPO.get_value_mixing_ratio(Fake)
++    assert torch.allclose(r._reward_arm_limit()[0], torch.full((16,), want), atol=1e-6), it
++cfg.rewards.arm_limit_ramp_steps = 0; env.global_steps = 0; assert torch.allclose(r._reward_arm_limit()[0], torch.full((16,), .3))
++t, v = configs(options('V', dict(terrain='rough')))[0].terrain, configs(options('V', dict(terrain='vbc')))[0].terrain
++assert (t.mesh_type, v.mesh_type) == ('heightfield', 'trimesh') and t.height == v.height == [0., .1] and t.flat_fraction == 0.
++print('OUT rough V options OK')

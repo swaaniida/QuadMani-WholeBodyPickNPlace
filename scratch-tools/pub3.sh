@@ -1,0 +1,6 @@
+umask 0002; set -e; export GIT_CEILING_DIRECTORIES=/data/team/users/suhwan/vbc-as2piper/github-export-tools GIT_TERMINAL_PROMPT=0
+cat /tmp/claude-1101/-data-team-users-suhwan-vbc-as2piper/eec52b75-2be9-4b70-9414-8d673d59ebd3/scratchpad/plan10.md >> /data/team/users/suhwan/vbc-as2piper/docs/rebot_low_level_design/research/lean_experiment_plan.md
+cd /data/team/users/suhwan/vbc-as2piper/github-export-tools/publish-20261229; git checkout -q feat/as2rebot-heightfield; T=low-level/vbc-as2piper/workspace-current/low-level-as2rebot
+for f in as2rebot/configs.py as2rebot/run.py as2rebot/runner.py legged_gym/envs/manip_loco/manip_loco.py rsl_rl_local/rsl_rl/modules/actor_critic.py tests/test_critic_state.py; do cp /data/team/users/suhwan/vbc-as2piper/low-level-as2rebot/$f $T/$f; done
+git add $T; git status --short; git commit -q -m "Add --critic-state: simulator state for the value function only, off by default" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+timeout 60 git push -q origin feat/as2rebot-heightfield 2>&1 | tail -2; git rev-parse HEAD; timeout 30 git ls-remote https://github.com/swaaniida/QuadMani-WholeBodyPickNPlace.git refs/heads/feat/as2rebot-heightfield; git checkout -q feat/as2rebot-low-level

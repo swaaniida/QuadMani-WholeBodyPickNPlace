@@ -1,0 +1,77 @@
+diff -ruN a/as2rebot/meter.py b/as2rebot/meter.py
+--- a/as2rebot/meter.py	2026-12-30 17:25:35.552583264 +0900
++++ b/as2rebot/meter.py	2026-12-30 17:25:35.552583264 +0900
+@@ -3,6 +3,9 @@
+ import torch
+ from legged_gym.envs.manip_loco.manip_loco import ManipLoco, orientation_error, rotation_vector
+ 
++FLOOR_GOAL = .20    # EE goals below this height above the ground count as floor goals [m]
++LIMIT_BAND = .03    # an arm joint this close to its limit counts as on the limit [rad]
++
+ class Meter:
+     def __init__(self, env, verify=False):
+         self.env = env
+@@ -10,6 +13,7 @@
+         self.clear()
+     def clear(self):
+         self.physics = []
++        self.posture = []
+         self.rewards = []
+         self.current = {}
+     def record(self, key, raw, scale):
+@@ -29,6 +33,12 @@
+         self.physics.append(torch.cat([error, yaw_error[:, None], e.base_lin_vel[:, :2], e.base_ang_vel[:, 2:3],
+             ee[:, None], e.reset_buf[:, None].float(), e.time_out_buf[:, None].float(), force,
+             e.rew_buf[:, None] * 100, e.arm_rew_buf[:, None] * 100, angle[:, None]], dim=-1).detach().clone())
++        # Shoulder limit and body posture, split by goal height. Written to the log only, never used for training.
++        ground, arm, limits, q = e._termination_ground_height(), e.dof_pos[:, 12:18], e.dof_pos_limits[12:18], e.base_quat
++        at_limit = (arm < limits[:, 0] + LIMIT_BAND) | (arm > limits[:, 1] - LIMIT_BAND)
++        pitch = torch.asin(torch.clamp(2. * (q[:, 3] * q[:, 1] - q[:, 2] * q[:, 0]), -1., 1.))
++        self.posture.append(torch.stack([(e.curr_ee_goal_cart_world[:, 2] - ground < FLOOR_GOAL).float(), at_limit[:, 1].float(),
++            at_limit.any(1).float(), e.root_states[:, 2] - ground, pitch], dim=-1).detach().clone())
+         if self.verify:
+             for branch, target in [('leg', e.rew_buf), ('arm', e.arm_rew_buf)]:
+                 expected = sum(v * w for k, (v, w) in self.current.items() if k.startswith(branch + '/')) / 100
+@@ -51,6 +61,11 @@
+             'Reset/failures_per_1000_env_steps': float((x[:, :, 7] * (1 - x[:, :, 8])).sum() * 1000 / n),
+             'Samples/env_steps': int(n), 'Force/norm_mean_N': float(force.mean()),
+             'Force/norm_p95_N': float(np.quantile(force, .95)), 'Force/norm_p99_N': float(np.quantile(force, .99))}
++        floor, shoulder, any_joint, height, pitch = np.moveaxis(torch.stack(self.posture)[:, selection].cpu().numpy(), -1, 0)
++        for tag, mask in [('floor', floor > 0), ('air', floor == 0)]:
++            if mask.any():          # a group without samples is left out instead of logged as zero
++                metrics.update({'Arm/J2_limit_share_' + tag: float(shoulder[mask].mean()), 'Arm/any_limit_share_' + tag: float(any_joint[mask].mean()),
++                    'Posture/height_%s_m' % tag: float(height[mask].mean()), 'Posture/pitch_%s_deg' % tag: float(np.degrees(pitch[mask].mean()))})
+         for j, name in enumerate(self.env.feet_names if hasattr(self.env, 'feet_names') else ['FL', 'FR', 'RL', 'RR']):
+             for tag, value in [('mean', force[:, :, j].mean()), ('p95', np.quantile(force[:, :, j], .95)), ('p99', np.quantile(force[:, :, j], .99))]:
+                 metrics['Force/' + name + '_' + tag + '_N'] = float(value)
+diff -ruN a/tests/test_arm_limit_metric.py b/tests/test_arm_limit_metric.py
+--- a/tests/test_arm_limit_metric.py	1970-01-01 09:00:00.000000000 +0900
++++ b/tests/test_arm_limit_metric.py	2026-12-30 17:25:35.556583355 +0900
+@@ -0,0 +1,27 @@
++"""Shoulder-limit log values are right and logging them changes nothing. Run: python3 -m tests.test_arm_limit_metric"""
++from as2rebot.run import make_env
++from as2rebot.configs import configs, options
++import torch
++n = 16; cfg, _ = configs(options('G', dict(num_envs=n)), 1); env = make_env(cfg, 1, 'cpu'); env.reset()
++for _ in range(5): env.step(torch.zeros(n, 18))
++
++# 1. Known states: 8 floor goals of which 6 have J2 on the limit, 8 air goals of which 2 have J4 on the limit.
++lower, upper = env.dof_pos_limits[12:18].unbind(1); arm = ((lower + upper) / 2).repeat(n, 1)
++arm[:6, 1] = lower[1] + .01; arm[6, 1] = lower[1] + .05; arm[8:10, 3] = upper[3] - .01
++env.dof_pos[:, 12:18] = arm; env.curr_ee_goal_cart_world[:8, 2] = .10; env.curr_ee_goal_cart_world[8:, 2] = .50
++env.root_states[:8, 2] = .28; env.root_states[8:, 2] = .32
++half = torch.deg2rad(torch.tensor(10.)) / 2; env.base_quat[:] = torch.tensor([0., 0., 0., 1.]); env.base_quat[:8] = torch.stack([half * 0, torch.sin(half), half * 0, torch.cos(half)])
++
++# 2. Sampling and summarising leave every environment tensor and the random state untouched.
++env.meter.clear(); before = {k: v.clone() for k, v in vars(env).items() if torch.is_tensor(v)}; rng = torch.get_rng_state()
++env.meter.sample(); values = env.meter.summary()
++changed = [k for k, v in before.items() if not torch.equal(torch.nan_to_num(v.float()), torch.nan_to_num(getattr(env, k).float()))]
++assert not changed and torch.equal(rng, torch.get_rng_state()), changed
++expected = {'Arm/J2_limit_share_floor': .75, 'Arm/any_limit_share_floor': .75, 'Arm/J2_limit_share_air': 0., 'Arm/any_limit_share_air': .25,
++            'Posture/height_floor_m': .28, 'Posture/height_air_m': .32, 'Posture/pitch_floor_deg': 10., 'Posture/pitch_air_deg': 0.}
++for key, value in expected.items(): assert abs(values[key] - value) < 1e-3, (key, values[key], value)
++
++# 3. No floor goal in the window: the value is missing, not zero. Clearing drops the old samples.
++env.curr_ee_goal_cart_world[:, 2] = .50; env.meter.clear(); env.meter.sample(); values = env.meter.summary()
++assert 'Arm/J2_limit_share_floor' not in values and 'Arm/J2_limit_share_air' in values
++print('OUT arm limit metric OK')

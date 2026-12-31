@@ -1,0 +1,119 @@
+[Error] [carb.gym.plugin] Sim CUDA device 0 can't be set, the total number of available devices is -1
+Not connected to PVD
+Physics Engine: PhysX
+Physics Device: cpu
+GPU Pipeline: disabled
+Importing module 'gym_38' (/data/team/users/suhwan/vbc-as2piper/third_party/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_38.so)
+Setting GYM_USD_PLUG_INFO_PATH to /data/team/users/suhwan/vbc-as2piper/third_party/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+PyTorch version 1.13.1+cu117
+Device count 0
+/data/team/users/suhwan/vbc-as2piper/third_party/isaacgym/python/isaacgym/_bindings/src/gymtorch
+Setting seed: 1
+Added ground plane with friction: 1.0, restitution: 0.0
+------------------------------------------------------
+num_actions: 18
+num_torques: 18
+num_dofs: 20
+num_bodies: 26
+penalized_contact_names: ['FL_thigh', 'FR_thigh', 'RL_thigh', 'RR_thigh', 'base_link', 'FL_calf', 'FR_calf', 'RL_calf', 'RR_calf']
+termination_contact_names: []
+feet_names: ['FL_foot', 'FR_foot', 'RL_foot', 'RR_foot']
+EE Gripper index: 23
+penalized_contact_indices: tensor([ 2,  6, 10, 14,  0,  3,  7, 11, 15])
+termination_contact_indices: tensor([], dtype=torch.int64)
+feet_indices: tensor([ 4,  8, 12, 16])
+------------------------------------------------------
+root_states shape: torch.Size([56, 13])
+dof_state shape: torch.Size([1120, 2])
+force_sensor_tensor shape: torch.Size([56, 4, 6])
+contact_forces shape: torch.Size([56, 26, 3])
+rigid_body_state shape: torch.Size([56, 26, 13])
+jacobian_whole shape: torch.Size([56, 26, 6, 26])
+box_root_state shape: torch.Size([56, 13])
+box_contact_force shape: torch.Size([56, 3])
+box_rigid_body_state shape: torch.Size([56, 13])
+------------------------------------------------------
+Actor MLP: Actor(
+  (priv_encoder): Sequential(
+    (0): Linear(in_features=18, out_features=64, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=64, out_features=20, bias=True)
+    (3): ELU(alpha=1.0)
+  )
+  (history_encoder): StateHistoryEncoder(
+    (activation_fn): ELU(alpha=1.0)
+    (encoder): Sequential(
+      (0): Linear(in_features=67, out_features=30, bias=True)
+      (1): ELU(alpha=1.0)
+    )
+    (conv_layers): Sequential(
+      (0): Conv1d(30, 20, kernel_size=(4,), stride=(2,))
+      (1): ELU(alpha=1.0)
+      (2): Conv1d(20, 10, kernel_size=(2,), stride=(1,))
+      (3): ELU(alpha=1.0)
+      (4): Flatten(start_dim=1, end_dim=-1)
+    )
+    (linear_output): Sequential(
+      (0): Linear(in_features=30, out_features=20, bias=True)
+      (1): ELU(alpha=1.0)
+    )
+  )
+  (actor_backbone): Sequential(
+    (0): Linear(in_features=87, out_features=128, bias=True)
+    (1): ELU(alpha=1.0)
+  )
+  (actor_leg_control_head): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=128, out_features=128, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=128, out_features=12, bias=True)
+  )
+  (actor_arm_control_head): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=128, out_features=128, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=128, out_features=6, bias=True)
+  )
+)
+Critic MLP: Critic(
+  (critic_backbone): Sequential(
+    (0): Linear(in_features=85, out_features=128, bias=True)
+    (1): ELU(alpha=1.0)
+  )
+  (critic_leg_control_head): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=128, out_features=128, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (critic_arm_control_head): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=128, out_features=128, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+B0hf10_1000.pt stand        h0.05 pitch  -11.5 roll   -1.8 EE  113 mm  knee RL -2.45 RR -2.26  feet N [58.0, 112.0, 90.0, 0.0] fell 0 J2 -3.14 bodyH 0.226
+B0hf10_1000.pt stand        h0.15 pitch  -12.6 roll   -1.4 EE   66 mm  knee RL -2.38 RR -2.26  feet N [56.0, 115.0, 88.0, 0.0] fell 0 J2 -3.14 bodyH 0.241
+B0hf10_1000.pt stand        h0.25 pitch  -12.8 roll   -0.9 EE   12 mm  knee RL -2.30 RR -2.26  feet N [55.0, 118.0, 86.0, 0.0] fell 0 J2 -3.14 bodyH 0.254
+B0hf10_1000.pt stand        h0.35 pitch  -13.3 roll   -0.7 EE   48 mm  knee RL -2.23 RR -2.22  feet N [55.0, 124.0, 80.0, 0.0] fell 0 J2 -3.14 bodyH 0.272
+B0hf10_1000.pt stand        h0.50 pitch  -14.2 roll   -0.7 EE   44 mm  knee RL -2.22 RR -2.25  feet N [57.0, 122.0, 81.0, 0.0] fell 0 J2 -2.81 bodyH 0.274
+B0hf10_1000.pt stand        h0.70 pitch  -15.6 roll   -0.2 EE   36 mm  knee RL -2.18 RR -2.25  feet N [53.0, 124.0, 83.0, 0.0] fell 0 J2 -2.37 bodyH 0.282
+B0hf10_1000.pt stand        h0.90 pitch  -17.3 roll   -0.0 EE   26 mm  knee RL -2.17 RR -2.24  feet N [43.0, 125.0, 92.0, 0.0] fell 0 J2 -1.83 bodyH 0.289
+B0hf10_1000.pt forward_0.4  h0.05 pitch  -13.9 roll   -1.7 EE  195 mm  knee RL -2.21 RR -2.06  feet N [79.0, 80.0, 56.0, 46.0] fell 0 J2 -3.14 bodyH 0.256
+B0hf10_1000.pt forward_0.4  h0.15 pitch  -16.2 roll   -1.4 EE  163 mm  knee RL -2.16 RR -2.04  feet N [93.0, 75.0, 54.0, 49.0] fell 0 J2 -3.14 bodyH 0.272
+B0hf10_1000.pt forward_0.4  h0.25 pitch  -17.3 roll   -1.0 EE  113 mm  knee RL -2.11 RR -2.03  feet N [84.0, 79.0, 51.0, 54.0] fell 0 J2 -3.14 bodyH 0.285
+B0hf10_1000.pt forward_0.4  h0.35 pitch  -18.3 roll   -0.5 EE   53 mm  knee RL -2.06 RR -2.01  feet N [85.0, 88.0, 49.0, 58.0] fell 0 J2 -3.14 bodyH 0.297
+B0hf10_1000.pt forward_0.4  h0.50 pitch  -19.0 roll   -0.0 EE   50 mm  knee RL -2.01 RR -2.00  feet N [78.0, 82.0, 45.0, 55.0] fell 0 J2 -3.08 bodyH 0.309
+B0hf10_1000.pt forward_0.4  h0.70 pitch  -19.8 roll   -0.5 EE   38 mm  knee RL -2.02 RR -2.00  feet N [84.0, 92.0, 46.0, 58.0] fell 0 J2 -2.55 bodyH 0.313
+B0hf10_1000.pt forward_0.4  h0.90 pitch  -20.1 roll   -0.6 EE   26 mm  knee RL -2.02 RR -1.98  feet N [90.0, 83.0, 49.0, 63.0] fell 0 J2 -1.93 bodyH 0.318
+No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Using /tmp/claude-1101/-data-team-users-suhwan-vbc-as2piper/eec52b75-2be9-4b70-9414-8d673d59ebd3/scratchpad/fz2/.torch_extensions as PyTorch extensions root...
+Loading extension module gymtorch...
+/usr/local/lib/python3.8/dist-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3190.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+feet order [4, 8, 12, 16] ['FL', 'FR', 'RL', 'RR']

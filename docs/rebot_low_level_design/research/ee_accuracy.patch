@@ -1,0 +1,354 @@
+diff -ruN a/as2rebot/configs.py b/as2rebot/configs.py
+--- a/as2rebot/configs.py	2026-12-30 16:22:26.082706337 +0900
++++ b/as2rebot/configs.py	2026-12-30 16:22:26.082706337 +0900
+@@ -3,7 +3,7 @@
+ from legged_gym.envs.manip_loco.as2_rebot_config import AS2RebotCfg, AS2RebotCfgPPO
+ from legged_gym.utils.helpers import class_to_dict
+ 
+-DEFAULTS = dict(force=150., velocity='max', stand_feet=0., lift=0., pitch=0., crouch=0, floor=0., terrain='flat', payload=.1, orientation=.08, iterations=5000, num_envs=6144)
++DEFAULTS = dict(force=150., velocity='max', stand_feet=0., lift=0., pitch=0., crouch=0, floor=0., terrain='flat', payload=.1, orientation=.08, arm_ik='vbc', iterations=5000, num_envs=6144)
+ PRESETS = {
+     'B0': dict(),                                    # reference
+     'A1': dict(force=40.),                           # VBC contact-force threshold
+@@ -31,6 +31,7 @@
+         class goal_ee(AS2RebotCfg.goal_ee):
+             class ranges(AS2RebotCfg.goal_ee.ranges): pass
+         class domain_rand(AS2RebotCfg.domain_rand): pass
++        class control(AS2RebotCfg.control): pass
+         class terrain(AS2RebotCfg.terrain): pass
+         class rewards(AS2RebotCfg.rewards):
+             class scales(AS2RebotCfg.rewards.scales): pass
+@@ -47,6 +48,7 @@
+     env.rewards.scales.stand_feet_height = float(opt['stand_feet'])
+     env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch'])
+     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
++    env.control.arm_ik = str(opt['arm_ik'])
+     env.goal_ee.floor_fraction = float(opt['floor'])
+     env.domain_rand.gripper_added_mass_range = [0., float(opt['payload'])]
+     for axis in 'rpy': setattr(env.goal_ee.ranges, 'delta_orn_' + axis, [-float(opt['orientation']), float(opt['orientation'])])
+diff -ruN a/as2rebot/evaluate.py b/as2rebot/evaluate.py
+--- a/as2rebot/evaluate.py	2026-12-30 16:22:26.086706428 +0900
++++ b/as2rebot/evaluate.py	2026-12-30 16:22:26.086706428 +0900
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ import numpy as np
+ import torch
+-from legged_gym.envs.manip_loco.manip_loco import euler_from_quat
++from legged_gym.envs.manip_loco.manip_loco import euler_from_quat, orientation_error, rotation_vector
+ from .configs import configs, options
+ 
+ COMMANDS = {'stand': (0., 0.), 'forward_0.4': (.4, 0.), 'forward_0.8': (.8, 0.), 'backward_0.4': (-.4, 0.), 'turn_0.6': (0., .6), 'forward_turn': (.4, .6)}
+@@ -20,7 +20,7 @@
+         path = Path(item).resolve(); path = latest(path) if path.is_dir() else path
+         models.append(path)
+     repeat = 4; cases = [(c, g) for c in COMMANDS for g in range(8)]
+-    cfg, train = configs(options('B0', dict(num_envs=len(cases) * repeat, terrain=args.eval_terrain)), args.seed)
++    cfg, train = configs(options('B0', dict(num_envs=len(cases) * repeat, terrain=args.eval_terrain, arm_ik=args.arm_ik or 'vbc')), args.seed)
+     for flag in ('friction', 'base_mass', 'base_com', 'motor', 'gripper_mass'): setattr(cfg.domain_rand, 'randomize_' + flag, False)
+     cfg.domain_rand.push_robots = args.push; cfg.domain_rand.push_interval_s = 2.5; cfg.env.episode_length_s = 10000; cfg.env.teleop_mode = True
+     if args.eval_payload: cfg.domain_rand.randomize_gripper_mass = True; cfg.domain_rand.gripper_added_mass_range = [args.eval_payload] * 2
+@@ -47,19 +47,20 @@
+                 if i * env.dt >= warm + ramp + 1.:
+                     f = env.contact_forces[:, env.feet_indices].norm(dim=-1); roll, pitch, _ = euler_from_quat(env.base_quat)
+                     log.append(torch.cat([env.base_lin_vel[:, :1], env.base_ang_vel[:, 2:3], (env.curr_ee_goal_cart_world - env.ee_pos).norm(dim=-1, keepdim=True),
+-                                          (env.root_states[:, 2] - env._termination_ground_height())[:, None], pitch[:, None], f], 1).cpu())
++                                          (env.root_states[:, 2] - env._termination_ground_height())[:, None], pitch[:, None],
++                                          rotation_vector(orientation_error(env.ee_goal_orn_quat, env.ee_orn)).norm(dim=-1, keepdim=True), f], 1).cpu())
+         x = torch.stack(log).numpy(); fell = fell.cpu().numpy(); out = {}
+         for c in COMMANDS:
+             for kind in ('air', 'floor'):
+                 k = (names == c) & (is_floor == (kind == 'floor')); ok = k & ~fell; v = x[:, ok]; row = {'fall_pct': 100 * float(fell[k].mean())}
+-                if ok.any(): row.update(vx=float(v[..., 0].mean()), yaw=float(v[..., 1].mean()), ee_mm=1e3 * float(v[..., 2].mean()), ee_p95_mm=1e3 * float(np.quantile(v[..., 2], .95)),
+-                    height_m=float(v[..., 3].mean()), pitch_deg=57.3 * float(v[..., 4].mean()), contact_pct=[round(100 * float((v[..., 5 + j] > 2).mean())) for j in range(4)], force_p99_N=float(np.quantile(v[..., 5:], .99)))
++                if ok.any(): row.update(vx=float(v[..., 0].mean()), yaw=float(v[..., 1].mean()), ee_mm=1e3 * float(v[..., 2].mean()), ee_p95_mm=1e3 * float(np.quantile(v[..., 2], .95)), ee_deg=57.3 * float(v[..., 5].mean()),
++                    height_m=float(v[..., 3].mean()), pitch_deg=57.3 * float(v[..., 4].mean()), contact_pct=[round(100 * float((v[..., 6 + j] > 2).mean())) for j in range(4)], force_p99_N=float(np.quantile(v[..., 6:], .99)))
+                 out[c + '/' + kind] = row
+         assert bool(pushes) == bool(args.push), 'Push test did not push'
+         env.commands[:] = 0
+-        report = dict(checkpoint=str(path), iteration=d['iter'], terrain=args.eval_terrain, payload_kg=args.eval_payload, push=args.push, pushes=len(pushes), action_delay_steps=args.delay, seconds=args.seconds, envs=env.num_envs, results=out)
+-        target = path.parent / ('eval_%s_%s_%gkg_delay%d%s.json' % (path.stem, args.eval_terrain, args.eval_payload, args.delay, '_push' if args.push else '')); target.write_text(json.dumps(report, indent=1) + '\n')
+-        print('\nEVAL', path.parent.name, path.name, '->', target.name); print('%-20s %6s %7s %7s %7s %7s %6s %6s  %-20s %6s' % ('case', 'fall%', 'vx', 'yaw', 'EE mm', 'p95', 'h m', 'pitch', 'contact% FL FR RL RR', 'F p99'))
++        report = dict(checkpoint=str(path), iteration=d['iter'], terrain=args.eval_terrain, payload_kg=args.eval_payload, push=args.push, pushes=len(pushes), action_delay_steps=args.delay, arm_ik=args.arm_ik or 'vbc', seconds=args.seconds, envs=env.num_envs, results=out)
++        target = path.parent / ('eval_%s_%s_%gkg_delay%d%s.json' % (path.stem, args.eval_terrain, args.eval_payload, args.delay, ('_push' if args.push else '') + ('_' + args.arm_ik if args.arm_ik else ''))); target.write_text(json.dumps(report, indent=1) + '\n')
++        print('\nEVAL', path.parent.name, path.name, '->', target.name); print('%-20s %6s %7s %7s %7s %7s %6s %6s %6s  %-20s %6s' % ('case', 'fall%', 'vx', 'yaw', 'EE mm', 'p95', 'EE deg', 'h m', 'pitch', 'contact% FL FR RL RR', 'F p99'))
+         for name, r in out.items():
+-            if 'vx' in r: print('%-20s %6.0f %7.3f %7.3f %7.1f %7.1f %6.3f %6.1f  %-20s %6.0f' % (name, r['fall_pct'], r['vx'], r['yaw'], r['ee_mm'], r['ee_p95_mm'], r['height_m'], r['pitch_deg'], r['contact_pct'], r['force_p99_N']))
++            if 'vx' in r: print('%-20s %6.0f %7.3f %7.3f %7.1f %7.1f %6.1f %6.3f %6.1f  %-20s %6.0f' % (name, r['fall_pct'], r['vx'], r['yaw'], r['ee_mm'], r['ee_p95_mm'], r['ee_deg'], r['height_m'], r['pitch_deg'], r['contact_pct'], r['force_p99_N']))
+             else: print('%-20s %6.0f  all fell' % (name, r['fall_pct']))
+diff -ruN a/as2rebot/meter.py b/as2rebot/meter.py
+--- a/as2rebot/meter.py	2026-12-30 16:22:26.090706519 +0900
++++ b/as2rebot/meter.py	2026-12-30 16:22:26.094706609 +0900
+@@ -1,7 +1,7 @@
+ """Record pre-reset physical state and actual reward calls without changing rewards."""
+ import numpy as np
+ import torch
+-from legged_gym.envs.manip_loco.manip_loco import ManipLoco
++from legged_gym.envs.manip_loco.manip_loco import ManipLoco, orientation_error, rotation_vector
+ 
+ class Meter:
+     def __init__(self, env, verify=False):
+@@ -25,9 +25,10 @@
+         error = e.base_lin_vel[:, :2] - e.commands[:, :2]
+         yaw_error = e.base_ang_vel[:, 2] - e.commands[:, 2]
+         ee = (e.curr_ee_goal_cart_world - e.ee_pos).norm(dim=-1)
++        angle = rotation_vector(orientation_error(e.ee_goal_orn_quat, e.ee_orn)).norm(dim=-1)
+         self.physics.append(torch.cat([error, yaw_error[:, None], e.base_lin_vel[:, :2], e.base_ang_vel[:, 2:3],
+             ee[:, None], e.reset_buf[:, None].float(), e.time_out_buf[:, None].float(), force,
+-            e.rew_buf[:, None] * 100, e.arm_rew_buf[:, None] * 100], dim=-1).detach().clone())
++            e.rew_buf[:, None] * 100, e.arm_rew_buf[:, None] * 100, angle[:, None]], dim=-1).detach().clone())
+         if self.verify:
+             for branch, target in [('leg', e.rew_buf), ('arm', e.arm_rew_buf)]:
+                 expected = sum(v * w for k, (v, w) in self.current.items() if k.startswith(branch + '/')) / 100
+@@ -45,6 +46,7 @@
+             'Tracking/yaw_rmse_rad_s': float(np.sqrt(np.mean(x[:, :, 2] ** 2))),
+             'Tracking/vx_mean_m_s': float(x[:, :, 3].mean()), 'Tracking/yaw_mean_rad_s': float(x[:, :, 5].mean()),
+             'EE/position_mean_m': float(x[:, :, 6].mean()), 'EE/position_p95_m': float(np.quantile(x[:, :, 6], .95)),
++            'EE/orientation_mean_deg': float(np.degrees(x[:, :, -1].mean())),
+             'Reset/failures': int((x[:, :, 7] * (1 - x[:, :, 8])).sum()), 'Reset/timeouts': int(x[:, :, 8].sum()),
+             'Reset/failures_per_1000_env_steps': float((x[:, :, 7] * (1 - x[:, :, 8])).sum() * 1000 / n),
+             'Samples/env_steps': int(n), 'Force/norm_mean_N': float(force.mean()),
+diff -ruN a/as2rebot/run.py b/as2rebot/run.py
+--- a/as2rebot/run.py	2026-12-30 16:22:26.094706609 +0900
++++ b/as2rebot/run.py	2026-12-30 16:22:26.098706701 +0900
+@@ -117,7 +117,7 @@
+     p.add_argument('--wandb', choices=['online', 'offline', 'disabled'], default='offline')
+     p.add_argument('--resume', help='run folder to continue'); p.add_argument('--allow-source-change', action='store_true')
+     p.add_argument('--init-checkpoint', help='start a new run from this checkpoint')
+-    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('iterations', int), ('num-envs', int)):
++    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('iterations', int), ('num-envs', int)):
+         p.add_argument('--' + name, type=kind)
+     p.add_argument('--checkpoint', nargs='+', help='evaluate: model files or run folders'); p.add_argument('--eval-terrain', choices=['flat', 'mixed'], default='flat')
+     p.add_argument('--eval-payload', type=float, default=0.); p.add_argument('--seconds', type=float, default=12.); p.add_argument('--push', action='store_true')
+diff -ruN a/legged_gym/envs/manip_loco/as2_rebot_config.py b/legged_gym/envs/manip_loco/as2_rebot_config.py
+--- a/legged_gym/envs/manip_loco/as2_rebot_config.py	2026-12-30 16:22:26.102706792 +0900
++++ b/legged_gym/envs/manip_loco/as2_rebot_config.py	2026-12-30 16:22:26.102706792 +0900
+@@ -50,6 +50,10 @@
+         arm_command_velocity_limit = 3.
+         arm_command_acceleration_limit = None
+         arm_command_delay_steps = 0
++        # vbc: original IK. geometry: Jacobian at the fingertips, true rotation error, joint limits inside the IK.
++        # integral: geometry + slow integral on the joint target. full: also follows the goal velocity and cancels body roll/pitch rate.
++        arm_ik = 'vbc'
++        arm_ik_integral_gain = .05              # per 50 Hz step; critically damped for damping / stiffness = 0.1 s
+ 
+     class goal_ee(B1Z1RoughCfg.goal_ee):
+         arm_induced_pitch = .6
+diff -ruN a/legged_gym/envs/manip_loco/manip_loco.py b/legged_gym/envs/manip_loco/manip_loco.py
+--- a/legged_gym/envs/manip_loco/manip_loco.py	2026-12-30 16:22:26.106706882 +0900
++++ b/legged_gym/envs/manip_loco/manip_loco.py	2026-12-30 16:22:26.106706882 +0900
+@@ -44,7 +44,7 @@
+ from legged_gym.utils.helpers import class_to_dict
+ from legged_gym.utils.terrain import Terrain, Terrain_Perlin
+ from legged_gym.utils.terrain import heightfield_chunk_to_trimesh
+-from legged_gym.utils.arm_control import ArmCommandFilter, arm_drive_properties
++from legged_gym.utils.arm_control import ArmCommandFilter, ArmIK, arm_drive_properties, rotation_vector, shift_jacobian
+ from .b1z1_config import B1Z1RoughCfg
+ 
+ import sys
+@@ -92,7 +92,10 @@
+         dpos = self.curr_ee_goal_cart_world - self.ee_pos
+         drot = orientation_error(self.ee_goal_orn_quat, self.ee_orn / torch.norm(self.ee_orn, dim=-1).unsqueeze(-1))
+         dpose = torch.cat([dpos, drot], -1).unsqueeze(-1)
+-        arm_pos_targets = self._control_ik(dpose) + self.dof_pos[:, 12:18]
++        if self.arm_ik is None:
++            arm_pos_targets = self._control_ik(dpose) + self.dof_pos[:, 12:18]
++        else:
++            arm_pos_targets = self._corrected_ik(dpos, drot)
+         arm_pos_targets = torch.clamp(arm_pos_targets, self.dof_pos_limits[12:18, 0], self.dof_pos_limits[12:18, 1])
+         arm_pos_targets = self.arm_command_filter.step(arm_pos_targets)
+         self.arm_position_targets = arm_pos_targets
+@@ -982,6 +985,16 @@
+             self.cfg.control.arm_command_velocity_limit, self.dt,
+             self.cfg.control.arm_command_delay_steps)
+         
++        self.arm_ik = None
++        if self.cfg.control.arm_ik != 'vbc':
++            use_integral, self.arm_feedforward = {'geometry': (False, False), 'integral': (True, False), 'full': (True, True)}[self.cfg.control.arm_ik]
++            self.last_arm_goal = None
++            self.arm_ik = ArmIK(self.num_envs, self.dof_pos_limits[12:18, 0], self.dof_pos_limits[12:18, 1], self.torque_limits[12:18],
++                                self.cfg.control.arm_drive_stiffness, self.cfg.control.arm_drive_damping,
++                                self.cfg.control.arm_ik_integral_gain if use_integral else 0.)
++            com = [self.gym.get_actor_rigid_body_properties(env, actor)[self.gripper_idx].com for env, actor in zip(self.envs, self.actor_handles)]
++            self.ee_com_offset = torch.tensor([[c.x, c.y, c.z] for c in com], device=self.device)
++
+         self.global_steps = 0
+ 
+     def _reset_root_states(self, env_ids):
+@@ -1037,6 +1050,8 @@
+         self.dof_vel[env_ids] = 0.
+         if hasattr(self, 'arm_command_filter'):
+             self.arm_command_filter.reset(env_ids, self.dof_pos[env_ids, 12:18])
++        if getattr(self, 'arm_ik', None) is not None:
++            self.arm_ik.reset(env_ids)
+ 
+         self.gym.set_dof_state_tensor(self.sim, gymtorch.unwrap_tensor(self.dof_state))
+         self.gym.refresh_rigid_body_state_tensor(self.sim)
+@@ -1305,6 +1320,25 @@
+         u = torch.bmm(j_eef_T, torch.linalg.solve(A, dpose))#.view(self.num_envs, 6)
+         return u.squeeze(-1)
+ 
++    def _corrected_ik(self, dpos, drot):
++        jacobian = shift_jacobian(self.ee_j_eef, -quat_apply(self.ee_orn, self.ee_com_offset))
++        twist = None
++        if self.arm_feedforward:
++            yaw = quat_conjugate(self.base_yaw_quat)
++            position, orientation = self.curr_ee_goal_cart.clone(), quat_mul(yaw, self.ee_goal_orn_quat)
++            if self.last_arm_goal is None:
++                self.last_arm_goal = position, orientation
++            goal_rate = torch.cat([position - self.last_arm_goal[0], rotation_vector(orientation_error(orientation, self.last_arm_goal[1]))], dim=1) / self.dt
++            self.last_arm_goal = position, orientation
++            # No feedforward across a jump: a reset, a newly drawn orientation offset, or an outside command that skips.
++            jump = (self.goal_timer <= 1) | (self.episode_length_buf <= 1) | (goal_rate[:, :3].norm(dim=1) > 2.) | (goal_rate[:, 3:].norm(dim=1) > 4.)
++            goal_rate[jump] = 0.
++            # The goal follows body XY and yaw, so only the gyro's roll and pitch rates have to be cancelled.
++            rate = self.root_states[:, 10:13].clone(); rate[:, 2] = 0.
++            body = torch.cat([torch.cross(rate, self.ee_pos - self.base_pos, dim=1), rate], dim=1)
++            twist = torch.cat([quat_apply(self.base_yaw_quat, goal_rate[:, :3]), quat_apply(self.base_yaw_quat, goal_rate[:, 3:])], dim=1) - body
++        return self.arm_ik.step(self.dof_pos[:, 12:18], jacobian, torch.cat([dpos, rotation_vector(drot)], dim=1), twist)
++
+     def _compute_torques(self, actions):
+         """ Compute torques from actions.
+             Actions can be interpreted as position or velocity targets given to a PD controller, or directly as scaled torques.
+diff -ruN a/legged_gym/utils/arm_control.py b/legged_gym/utils/arm_control.py
+--- a/legged_gym/utils/arm_control.py	2026-12-30 16:22:26.110706974 +0900
++++ b/legged_gym/utils/arm_control.py	2026-12-30 16:22:26.114707065 +0900
+@@ -32,6 +32,72 @@
+         return self.last.clone()
+ 
+ 
++def shift_jacobian(jacobian, offset):
++    """Move the reference point of a world-frame [linear; angular] Jacobian by offset (world frame).
++
++    Isaac Gym returns the Jacobian at the link's centre of mass, while the IK error is measured at
++    its origin (the fingertips). VBC's end link has its mass at the origin, so B1Z1 never saw this.
++    """
++    x, y, z = offset.unbind(-1)
++    zero = torch.zeros_like(x)
++    cross = torch.stack([zero, -z, y, z, zero, -x, -y, x, zero], dim=-1).view(-1, 3, 3)
++    linear = jacobian[:, :3] - torch.bmm(cross, jacobian[:, 3:])
++    return torch.cat([linear, jacobian[:, 3:]], dim=1)
++
++
++def rotation_vector(half_sine):
++    """Axis * sin(angle / 2), as returned by isaacgym.torch_utils.orientation_error, to axis * angle."""
++    norm = half_sine.norm(dim=-1, keepdim=True)
++    return half_sine * torch.where(norm > 1e-6, 2. * torch.asin(norm.clamp(max=1.)) / norm.clamp(min=1e-6), torch.full_like(norm, 2.))
++
++
++class ArmIK:
++    """Damped least-squares IK step for a position-controlled arm; returns the joint target before slew limiting.
++
++    target = measured joints + correction + integral + feedforward
++    * A joint pushed past its limit is held on the limit and the other joints are solved again for the whole error.
++    * The integral supplies the constant offset that a position drive needs to carry weight. It is bounded by
++      the offset that already gives the joint's maximum torque and it does not grow into a joint limit.
++    * twist is the end-effector velocity needed to cancel known body motion; damping / stiffness turns a joint
++      velocity into the target offset that makes the drive move at that velocity.
++    Uses only joint angles, forward kinematics, the body orientation estimate and the gyro.
++    """
++    def __init__(self, num_envs, lower, upper, effort, stiffness, damping, integral_gain=0.,
++                 ik_damping=.02, rotation_weight=.2):
++        self.lower, self.upper = lower, upper
++        self.integral_limit = effort / stiffness
++        self.lag = damping / stiffness
++        self.integral_gain = integral_gain
++        self.regular = ik_damping ** 2 * torch.eye(6, device=lower.device)
++        self.weight = lower.new_tensor([1.] * 3 + [rotation_weight] * 3)
++        self.integral = torch.zeros(num_envs, len(lower), device=lower.device)
++
++    def reset(self, env_ids):
++        self.integral[env_ids] = 0.
++
++    def _solve(self, jacobian, error):
++        transposed = jacobian.transpose(1, 2)
++        return torch.bmm(transposed, torch.linalg.solve(torch.bmm(jacobian, transposed) + self.regular, error.unsqueeze(-1))).squeeze(-1)
++
++    def step(self, position, jacobian, error, twist=None):
++        jacobian, error = jacobian * self.weight[:, None], error * self.weight
++        held, bound = torch.zeros_like(position, dtype=torch.bool), torch.zeros_like(position)
++        for _ in range(4):
++            # A held joint does not move, so the free joints take over all of the error and all of the feedforward.
++            free = jacobian * (~held).unsqueeze(1)
++            motion = self._solve(free, error)
++            target = position + self.integral + motion
++            if twist is not None:
++                target = target + self._solve(free, twist * self.weight) * self.lag
++            target = torch.where(held, bound, target)
++            high, low = (target > self.upper) & (motion > 0), (target < self.lower) & (motion < 0)
++            bound = torch.where(high, self.upper.expand_as(bound), torch.where(low, self.lower.expand_as(bound), bound))
++            held = held | high | low
++        integral = self.integral + self.integral_gain * motion * (~held)
++        self.integral = torch.maximum(torch.minimum(integral, self.integral_limit), -self.integral_limit)
++        return torch.maximum(torch.minimum(target, self.upper), self.lower)
++
++
+ def arm_drive_properties(properties, strength, stiffness, damping, velocity):
+     """Scale effective position-drive response, leaving leg/finger properties alone.
+ 
+diff -ruN a/tests/test_arm_ik.py b/tests/test_arm_ik.py
+--- a/tests/test_arm_ik.py	1970-01-01 09:00:00.000000000 +0900
++++ b/tests/test_arm_ik.py	2026-12-30 16:22:26.118707156 +0900
+@@ -0,0 +1,63 @@
++"""Corrected arm IK without a simulator: python3 -m tests.test_arm_ik   (planar 6-joint chain, first-order drive with gravity)"""
++import importlib.util
++from pathlib import Path
++import torch
++spec = importlib.util.spec_from_file_location('arm_control', Path(__file__).resolve().parents[1] / 'legged_gym/utils/arm_control.py')
++arm = importlib.util.module_from_spec(spec); spec.loader.exec_module(arm)
++torch.manual_seed(0); n = 32; big = torch.full((6,), 10.); effort = torch.tensor([27., 27., 27., 7., 7., 7.])
++
++# 1. Shifted Jacobian equals the Jacobian of the other point of the same rigid body.
++twist_jac = torch.randn(n, 6, 6); offset = torch.randn(n, 3); rate = torch.randn(n, 6)
++at_com = torch.einsum('nij,nj->ni', twist_jac, rate); shifted = torch.einsum('nij,nj->ni', arm.shift_jacobian(twist_jac, offset), rate)
++assert torch.allclose(shifted[:, :3], at_com[:, :3] + torch.cross(at_com[:, 3:], offset, dim=1), atol=1e-4) and torch.equal(shifted[:, 3:], at_com[:, 3:])
++
++# 2. sin(angle / 2) becomes the angle; zero stays finite.
++axis = torch.nn.functional.normalize(torch.randn(n, 3), dim=1); angle = torch.linspace(0., 3., n)[:, None]
++assert torch.allclose(arm.rotation_vector(axis * torch.sin(angle / 2)), axis * angle, atol=2e-3)
++
++# 3. Away from limits, without integral, one step removes the linearised error.
++jacobian = torch.eye(6).repeat(n, 1, 1) + .2 * torch.randn(n, 6, 6); error = .01 * torch.randn(n, 6)
++ik = arm.ArmIK(n, -big, big, effort, 400., 40.); target = ik.step(torch.zeros(n, 6), jacobian, error)
++assert (torch.einsum('nij,nj->ni', jacobian, target) - error).norm(dim=1).max() < .1 * error.norm(dim=1).max() + 2e-3
++
++# 4. Redundant joint: when joint 0 is on its limit, joint 1 does the work. Solve-then-clamp would lose half.
++jacobian = torch.eye(6).repeat(n, 1, 1); jacobian[:, 0, 1] = 1.; jacobian[:, 1, 1] = 0.
++upper = big.clone(); upper[0] = 0.; error = torch.zeros(n, 6); error[:, 0] = .1
++target = arm.ArmIK(n, -big, upper, effort, 400., 40.).step(torch.zeros(n, 6), jacobian, error)
++assert (target[:, 0] <= 0).all() and torch.allclose(target[:, 1], torch.full((n,), .1), atol=1e-3)
++
++# 4b. A joint already on its limit moves no further, whatever its stored integral or its share of the feedforward says.
++for stored in (.05, -.05):
++    ik = arm.ArmIK(n, -big, upper, effort, 400., 40., .05); ik.integral[:, 0] = stored
++    target = ik.step(torch.zeros(n, 6), jacobian, error, error)     # twist .1 needs an extra .1 * 40 / 400 on the free joint
++    assert (target[:, 0] <= 0).all() and torch.allclose(target[:, 1], torch.full((n,), .11), atol=1e-3), (stored, target[0])
++    assert torch.allclose(ik.integral[:, 0], torch.full((n,), stored)), 'the integral of a held joint must stay'
++
++# 5. First-order drive under a constant load: the plain step keeps load / stiffness, the integral removes it.
++def hold(gain, load, goal, steps, ik=None, q=None):
++    ik = ik or arm.ArmIK(n, -big / 5, big / 5, effort, 400., 40., gain); q = torch.zeros(n, 6) if q is None else q; peak = 0.
++    for _ in range(steps):
++        target = ik.step(q, torch.eye(6).repeat(n, 1, 1), goal - q)
++        for _ in range(4): q = torch.maximum(torch.minimum(q + .005 * (torch.clamp(400. * (target - q), -effort, effort) - load) / 40., big / 5), -big / 5)
++        peak = max(peak, float((q - goal).max()))
++    return ik, q, peak
++load = effort * .4; goal = torch.full((n, 6), .5)
++plain, solved = hold(0., load, goal, 400)[1], hold(.05, load, goal, 400)[1]
++assert torch.allclose((goal - plain)[0], load / 400., atol=2e-3) and (goal - solved).abs().max() < 1e-3
++
++# 6. No windup: 20 s against an unreachable goal leaves the integral inside the torque bound and recovery is as clean as a fresh start.
++ik, q, _ = hold(.05, load * 0, torch.full((n, 6), 3.), 1000)
++assert (ik.integral.abs() <= effort / 400. + 1e-6).all()
++for steps in (100, 600):                    # 7 Nm against damping 40 is slow, so the long check is 12 s
++    fresh = hold(.05, load * 0, goal, steps, None, q.clone())[1]
++    used = arm.ArmIK(n, -big / 5, big / 5, effort, 400., 40., .05); used.integral = ik.integral.clone()
++    recovered = hold(.05, load * 0, goal, steps, used, q.clone())[1]
++    assert ((recovered - goal).abs().max() - (fresh - goal).abs().max()) < 2e-3, steps
++print('recovery error after 12 s [rad]: after windup %.5f, fresh %.5f' % ((recovered - goal).abs().max(), (fresh - goal).abs().max())); assert (recovered - goal).abs().max() < 2e-3
++ik.reset(torch.arange(n // 2)); assert (ik.integral[:n // 2] == 0).all()
++
++# 7. Feedforward: a commanded twist turns into the target offset velocity * damping / stiffness.
++velocity = torch.zeros(n, 6); velocity[:, 2] = .3
++target = arm.ArmIK(n, -big, big, effort, 400., 40.).step(torch.zeros(n, 6), torch.eye(6).repeat(n, 1, 1), torch.zeros(n, 6), velocity)
++assert torch.allclose(target[:, 2], torch.full((n,), .03), atol=1e-3)
++print('OUT arm IK OK')

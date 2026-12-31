@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EE 목표 범위 비교</title>
+<meta name="claude:search" content="로봇 팔 손끝(EE) 목표를 뽑는 범위를 AS2 + reBot과 VBC 원본(B1 + Z1)의 3D 모델 위에 점으로 겹쳐 보여 주는 화면. 끌어서 돌리고, 높이별로 걸러 보고, 두 로봇을 나란히 또는 겹쳐 비교한다. 아래에는 VBC와 달라진 설정과 이유를 정리한 표가 있다. EE goal sampling workspace viewer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#10223a,#e8eef5);--soft:light-dark(#4d5d70,#a9b7c6);--line:light-dark(#d3dbe3,#2c3a49);--stage:light-dark(#eaf4fb,#152230);--air:light-dark(#1583c9,#4fb3e8);--floor:light-dark(#d9480f,#ff8a3d);--on:light-dark(#10223a,#e8eef5);--onink:light-dark(#ffffff,#0f1720)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+header,main{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{padding-block:24px 14px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;margin:44px 0 12px}
+p{margin:0 0 10px;max-width:70ch}
+b.f{color:var(--floor)}b.a{color:var(--air)}
+#stage{position:relative;background:var(--stage);height:clamp(420px,64vh,680px);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+canvas:active{cursor:grabbing}
+#stage span{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;white-space:nowrap;color:var(--soft)}
+#stage span.n{font-size:17px;font-weight:700;color:var(--ink)}
+#stage span.m{color:var(--ink);font-weight:600;background:var(--stage);border-radius:4px;padding:0 5px;line-height:1.45}
+#zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+#zoom button{width:44px;padding:0;font-size:20px;background:var(--bg)}
+#ctl{display:flex;flex-wrap:wrap;gap:12px 26px;padding-block:14px;border-bottom:1px solid var(--line)}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+legend{float:left;font-weight:600;font-size:14px;margin-right:4px;color:var(--soft)}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--air)}
+#share{margin:14px 0 0;font-size:16px;min-height:1.6em}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:0}
+dl div{border-top:2px solid var(--ink);padding:10px 0 6px}
+dt{font-size:14px;color:var(--soft)}
+dd{margin:0;font-size:clamp(20px,2.6vw,29px);font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+dd small{font-size:.62em;font-weight:400;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--soft);border-bottom:2px solid var(--ink)}
+tbody th{width:19%;font-weight:600}td:nth-child(2){width:19%}td:nth-child(3){width:21%;font-weight:600}
+ul{margin:0;padding-left:20px;max-width:78ch}li{margin-bottom:9px}
+.end{font-size:14px;color:var(--soft);padding-bottom:48px;margin-top:26px}
+@media(max-width:700px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack thead{display:none}.stack tr{display:block;border-bottom:1px solid var(--line);padding:12px 0}.stack tbody th{display:block;width:auto;border:0;padding:0 0 4px;font-size:16px}.stack td,.stack td:nth-child(2),.stack td:nth-child(3){display:grid;grid-template-columns:56px 1fr;width:auto;border:0;padding:2px 0}.stack td::before{content:attr(data-l);font-weight:400;color:var(--soft)}}
+</style>
+</head>
+<body>
+<header>
+<h1>reBot의 손끝 목표는 VBC보다 가깝고 낮은 곳에 모인다</h1>
+<p>점 하나가 학습 중에 뽑히는 손끝(EE) 목표 하나입니다. <b class="f">주황색은 지면에서 15 cm 이하인 바닥 목표</b>, <b class="a">파란색은 그보다 높은 목표</b>입니다. 끌어서 돌려 보세요.</p>
+</header>
+<div id="stage"><canvas id="c" tabindex="0" aria-label="두 로봇과 손끝 목표 범위의 3D 화면. 끌거나 방향키로 돌리고 + 와 - 로 확대합니다."></canvas><div id="zoom"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button></div></div>
+<main>
+<div id="ctl"></div>
+<p id="share" aria-live="polite"></p>
+
+<h2>얼마나 달라졌나</h2>
+<dl id="key"></dl>
+
+<h2>VBC에서 바꾼 것과 이유</h2>
+<table class="stack"><thead><tr><th>항목</th><th>VBC (B1 + Z1)</th><th>AS2 + reBot</th><th>바꾼 이유</th></tr></thead><tbody id="tb"></tbody></table>
+
+<h2>그대로 둔 것</h2>
+<ul>
+<li>목표 구에서 뽑는 각도: 아래로 72°부터 위로 60°, 좌우로 각각 69°.</li>
+<li>목표까지 1~3초 동안 움직이고 0.5~2초 머문다. 움직이는 길의 10곳이 제외 영역에 걸리면 다시 뽑는다.</li>
+<li>몸을 낮추거나 숙여도 목표 구는 따라 움직이지 않는다. 그래서 몸으로 팔을 도와야 낮은 목표에 닿는다.</li>
+</ul>
+
+<h2>알아 둘 점</h2>
+<ul>
+<li><b>reBot의 목표는 거의 모두 팔 길이 안에 있다.</b> 서 있는 자세에서 팔을 끝까지 뻗어도 거리가 모자란 목표는 VBC 11%(바닥 목표 중 25%), reBot 0.1%(바닥 목표 중 0.6%)다. 그래도 reBot은 어깨 관절이 끝까지 내려가는 바닥 목표가 있어 몸을 숙여야 한다.</li>
+<li><b>reBot의 목표 구 중심은 어깨보다 14 cm 아래다.</b> VBC는 4 cm 아래였다. 중심을 어깨가 아니라 팔을 고정한 면에 두었기 때문이다. 그만큼 낮은 목표는 어깨에서 더 멀다.</li>
+<li><b>그리퍼 방향은 아직 거의 한 가지만 배운다.</b> 물체에 맞춰 손목을 크게 돌리는 동작은 기본 동작을 확인한 뒤 범위를 넓혀 학습한다.</li>
+</ul>
+<p class="end">지금 학습 중인 V4의 설정과 VBC 원본 설정으로, 각 학습 코드의 목표 생성 함수를 직접 실행해 로봇마다 16만 개를 뽑았습니다. 화면에는 12,000개씩 표시하고 비율은 16만 개로 계산했습니다. 평지에 몸을 수평으로 세운 자세(몸통 높이 reBot 32 cm, VBC 55 cm)가 기준입니다. 표에 적은 '빗나간 시간'은 몸통을 고정한 모의시험의 값입니다.</p>
+</main>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.PI/180
+const SPEC={
+  rebot:{name:'AS2 + reBot',c:[.098,0,.4494],r:[.35,.70],z0:.02,sh:[.118,0,.590],box:[[[-.202,-.112,.2494],[.348,.112,.4994]],[[-.302,-.25,0],[.348,.25,.2494]]]},
+  vbc:{name:'VBC (B1 + Z1)',c:[.3,0,.7],r:[.40,.95],z0:0,sh:[.3,0,.744],box:[[[-.5,-.2,0],[.4,.2,.65]]]}}
+const BAND=[['전체',-1,9],['바닥 0~15 cm',-1,.15],['15~40 cm',.15,.4],['40~70 cm',.4,.7],['70 cm 이상',.7,9]]
+const VIEW=[['비스듬히',-52,16],['옆',-90,3],['앞',0,6],['위',-90,89.9]]
+const MODE=[['나란히','both'],['겹치기','over'],['reBot만','rebot'],['VBC만','vbc']]
+const SHOW=[['뽑는 범위','range',1],['제외 영역','box',0],['그리퍼 방향','dir',0],['구 중심과 어깨','mark',1]]
+const st={mode:'both',view:0,az:-52,el:16,zoom:1,band:0,range:1,box:0,dir:0,mark:1}
+
+$('key').innerHTML=[['앞쪽 끝 (몸 중심에서)','125','80','cm'],['가장 높은 목표','152','105','cm'],['바닥 목표 비율','8.3','10.8','%'],['제외 영역에 걸려 다시 뽑는 비율','4.8','19.7','%']].map(([t,a,b,u])=>`<div><dt>${t}</dt><dd>${a} → ${b} <small>${u}</small></dd></div>`).join('')
+$('tb').innerHTML=[
+['목표 구의 중심','앞 30 cm, 높이 70 cm','앞 9.8 cm, 높이 44.9 cm','로봇 키가 낮고, 팔을 앞쪽이 아니라 등에 달았다.'],
+['중심에서 목표까지 거리','40~95 cm','35~70 cm','팔이 짧다(어깨에서 최대 88 → 78 cm). 80 cm까지 넓힌 시험에서는 5 cm 넘게 빗나간 시간이 3.3%에서 6.6%로 늘었다.'],
+['목표 높이','0~152 cm','2~105 cm','위의 두 가지가 바뀐 결과다. 지면 바로 위 2 cm는 뽑지 않는다.'],
+['목표를 두지 않는 영역','몸통 상자 1개','상자 2개: 머리·목·Thor, 몸 아래와 앞다리 주변','팔이 뒤로 가면서 머리와 앞다리가 팔 앞에 놓였다. 뒤에는 Thor가 있다.'],
+['그리퍼 기본 각도 (수평 목표에서)','아래로 22°','아래로 34°','바닥을 더 수직으로 집는다. 5 cm 넘게 빗나간 시간도 3.3~4.5%에서 0.1~0.5%로 줄었다.'],
+['그리퍼 방향의 무작위 폭','±29°','±4.6°','1 kg을 든 시험에서 5 cm 넘게 빗나간 시간이 6~12%에서 5~6%로 줄었다. 대신 다양한 방향으로 집는 것은 배우지 않는다.'],
+['손목 회전의 기준','90°','0°','두 팔의 그리퍼 좌표축이 다르다.'],
+['학습을 시작할 때의 목표','중심에서 50 cm(위로 22°) → 70 cm(수평)','중심에서 52 cm, 위로 29°에 고정','reBot 팔의 시작 자세에서 손끝이 있는 곳과 맞췄다.'],
+['높이를 재는 기준','고정된 수평면','로봇 아래의 지면','거친 지형에서도 바닥 목표가 실제 지면 가까이에 놓이게 했다.']
+].map(r=>`<tr><th scope="row">${r[0]}</th><td data-l="VBC">${r[1]}</td><td data-l="reBot">${r[2]}</td><td data-l="이유">${r[3]}</td></tr>`).join('')
+
+const cv=$('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false})
+if(!gl){$('stage').innerHTML='<p style="padding:24px">이 브라우저에서는 3D 화면(WebGL2)을 쓸 수 없습니다. 다른 브라우저에서 열어 주세요.</p>'}
+else{
+const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer
+const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
+  gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'c');gl.linkProgram(p);const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}}
+const mesh=prog('in vec3 p;in vec4 c;uniform mat4 m;out vec3 w;out vec3 k;void main(){w=p*1e-4;k=c.rgb;gl_Position=m*vec4(w,1.);}',
+ 'in vec3 w;in vec3 k;uniform vec3 eye;out vec4 o;void main(){vec3 n=normalize(cross(dFdx(w),dFdy(w)));if(dot(n,eye-w)<0.)n=-n;float d=.42+.4*max(0.,dot(n,normalize(vec3(.35,-.5,.8))))+.24*max(0.,dot(n,normalize(eye-w)));o=vec4((k*.86+.1)*d,1.);}')
+const dots=prog('in vec3 p;uniform mat4 m;uniform vec2 band;uniform float s;out float z;void main(){vec3 w=p*1e-4;z=w.z;gl_Position=m*vec4(w,1.);gl_PointSize=s/gl_Position.w;if(z<band.x||z>=band.y)gl_Position=vec4(2.,2.,2.,1.);}',
+ 'in float z;uniform vec4 lo;uniform vec4 hi;out vec4 o;void main(){if(length(gl_PointCoord-.5)>.5)discard;o=z<.15?lo:hi;}')
+const flat=prog('in vec3 p;uniform mat4 m;uniform float s;void main(){gl_Position=m*vec4(p,1.);gl_PointSize=s;}','uniform vec4 k;out vec4 o;void main(){o=k;}')
+const vao=(list,idx)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);list.forEach(([d,n,t,norm],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,t,!!norm,0,0)});if(idx){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW)}gl.bindVertexArray(null);return a}
+const lines=a=>{const d=new Float32Array(a.flat());return{v:vao([[d,3,gl.FLOAT]]),n:d.length/3}}
+const O={}
+for(const k in SPEC){const s=SPEC[k],d=DATA[k],o=O[k]={},f=new Uint32Array(raw(d.f)),g=new Int16Array(raw(d.g))
+  o.nf=f.length;o.mesh=vao([[new Int16Array(raw(d.v)),3,gl.SHORT],[new Uint8Array(raw(d.c)),4,gl.UNSIGNED_BYTE,1]],f);o.g=g;o.ng=g.length/3;o.a=new Int16Array(raw(d.a));o.dots=vao([[g,3,gl.SHORT]])
+  const P=(r,p,y)=>[s.c[0]+r*Math.cos(p*R)*Math.cos(y),s.c[1]+r*Math.cos(p*R)*Math.sin(y),s.c[2]+r*Math.sin(p*R)],L=[],seg=(a,b)=>{if(a[2]>=s.z0&&b[2]>=s.z0)L.push(a,b)}
+  for(const r of s.r){for(const y of r>s.r[0]?[-1.2,-.6,0,.6,1.2]:[-1.2,0,1.2])for(let p=-72;p<60;p+=2)seg(P(r,p,y),P(r,p+2,y))
+    for(const p of r>s.r[0]?[-72,-54,-36,-18,0,20,40,60]:[-72,0,60])for(let i=0;i<48;i++)seg(P(r,p,-1.2+i*.05),P(r,p,-1.15+i*.05))}
+  for(const y of[-1.2,1.2])for(const p of[-72,0,60])for(let i=0;i<20;i++){const q=j=>s.r[0]+(s.r[1]-s.r[0])*j/20;seg(P(q(i),p,y),P(q(i+1),p,y))}
+  o.range=lines(L)
+  const B=[],T=[];for(const[lo,hi]of s.box){const q=[...Array(8).keys()].map(i=>[0,1,2].map(a=>(i>>a&1?hi:lo)[a]));for(let i=0;i<8;i++)for(let a=0;a<3;a++)if(!(i>>a&1))B.push(q[i],q[i|1<<a])
+    for(const[a,b,c,e]of[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]])T.push(q[a],q[b],q[c],q[a],q[c],q[e])}
+  o.box=lines(B);o.boxf=lines(T);o.c=lines([s.c]);o.sh=lines([s.sh])}
+const G1=[],G2=[];for(let i=-10;i<=16;i++)(i%5?G1:G2).push([i/10,-1.2,0],[i/10,1.2,0]);for(let i=-12;i<=12;i++)(i%5?G1:G2).push([-1,i/10,0],[1.6,i/10,0])
+const RX=-.78,RY=.5,ru=[[RX,RY,0],[RX,RY,1.5]];for(let i=0;i<=15;i++)ru.push([RX,RY,i/10],[RX+(i%5?.03:.07),RY,i/10])
+const grid1=lines(G1),grid2=lines(G2),ruler=lines(ru)
+const makeDirs=()=>{for(const k in O){const o=O[k],b=BAND[st.band],L=[];let n=0;for(let i=0;i<o.ng&&n<260;i++){const x=[0,1,2].map(j=>o.g[i*3+j]*1e-4);if(x[2]<b[1]||x[2]>=b[2])continue;n++;const p=o.a[i*2]*1e-4,y=o.a[i*2+1]*1e-4,d=[Math.cos(p)*Math.cos(y),Math.cos(p)*Math.sin(y),-Math.sin(p)],t=x.map((v,j)=>v-.11*d[j]);L.push(t,x)
+  const u=[-Math.sin(y),Math.cos(y),0];for(const e of[-1,1])L.push(x,x.map((v,j)=>v-.028*d[j]+e*.014*u[j]))}o.dir=lines(L)}}
+makeDirs()
+
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o}
+const camera=(asp,box)=>{const F=1/Math.tan(13*R),d=Math.max(box.h/2*F,box.w/2*F/asp)/st.zoom+.55,ce=Math.cos(st.el*R),se=Math.sin(st.el*R),ca=Math.cos(st.az*R),sa=Math.sin(st.az*R)
+  const at=st.el>60?[box.at[0],0,.4]:box.at,f=[-ce*ca,-ce*sa,-se],eye=at.map((v,i)=>v-d*f[i]),s=[-sa,ca,0],u=[s[1]*f[2]*1,-s[0]*f[2],s[0]*f[1]-s[1]*f[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],n=.05,r=40
+  return{eye,m:mul(new Float32Array([F/asp,0,0,0,0,F,0,0,0,0,(r+n)/(n-r),-1,0,0,2*r*n/(n-r),0]),new Float32Array([s[0],u[0],-f[0],0,s[1],u[1],-f[1],0,s[2],u[2],-f[2],0,-dot(s,eye),-dot(u,eye),dot(f,eye),1]))}}
+let C={};const col=()=>{const e=document.createElement('i');document.body.append(e);const cx=Object.assign(document.createElement('canvas'),{width:1,height:1}).getContext('2d',{willReadFrequently:true});for(const n of['stage','air','floor','ink','line','soft']){e.style.color=`var(--${n})`;cx.fillStyle=getComputedStyle(e).color;cx.fillRect(0,0,1,1);C[n]=[...cx.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255)}e.remove()}
+let lab=[];const label=(t,x,y,c)=>{const e=document.createElement('span');e.textContent=t;e.className=c||'';e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;$('stage').append(e);lab.push(e)}
+const pane=(x,y,w,h,k,ghost,box)=>{ // css px, y from the top
+  const q=devicePixelRatio>2?2:devicePixelRatio||1,H=cv.clientHeight,s=SPEC[k],o=O[k];gl.viewport(x*q,(H-y-h)*q,w*q,h*q);gl.scissor(x*q,(H-y-h)*q,w*q,h*q)
+  const{m,eye}=camera(w/h,box),use=p=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.m,false,m);return p.u}
+  const draw=(l,c,a,t=gl.LINES,ps=1)=>{const u=use(flat);gl.uniform4f(u.k,...c,a);gl.uniform1f(u.s,ps);gl.bindVertexArray(l.v);gl.drawArrays(t,0,l.n)}
+  const cloud=(o,lo,hi,sz)=>{const u=use(dots),b=BAND[st.band];gl.uniform2f(u.band,b[1],b[2]);gl.uniform1f(u.s,sz*q*h/680*box.k*4.2);gl.uniform4f(u.lo,...lo);gl.uniform4f(u.hi,...hi);gl.bindVertexArray(o.dots);gl.drawArrays(gl.POINTS,0,o.ng)}
+  draw(grid1,C.line,.7);draw(grid2,C.soft,.55);if(st.el<60)draw(ruler,C.soft,1)
+  const u=use(mesh);gl.uniform3f(u.eye,...eye);gl.bindVertexArray(o.mesh);gl.drawElements(gl.TRIANGLES,o.nf,gl.UNSIGNED_INT,0)
+  if(ghost){cloud(O.vbc,[...C.soft,1],[...C.soft,1],2.6);if(st.range)draw(O.vbc.range,C.soft,.5)}
+  cloud(o,[...C.floor,1],[...C.air,1],st.dir?2.2:3.4)
+  if(st.range)draw(o.range,C.ink,.5)
+  if(st.dir)draw(o.dir,C.ink,.95)
+  if(st.box){draw(o.box,[.86,.08,.24],1);gl.depthMask(false);draw(o.boxf,[.86,.08,.24],.16,gl.TRIANGLES);gl.depthMask(true)}
+  const P=v=>{const r=[0,1,3].map(i=>m[i]*v[0]+m[4+i]*v[1]+m[8+i]*v[2]+m[12+i]);return[x+(r[0]/r[2]+1)/2*w,y+(1-r[1]/r[2])/2*h]}
+  if(st.mark){gl.disable(gl.DEPTH_TEST);for(const[l,c]of[[o.c,[.86,.08,.24]],[o.sh,C.ink]]){draw(l,C.stage,1,gl.POINTS,14*q);draw(l,c,1,gl.POINTS,9*q)}gl.enable(gl.DEPTH_TEST)
+    const a=P(s.c),b=P(s.sh);if(Math.abs(a[1]-b[1])>15){label('구 중심',a[0]-66,a[1]-9,'m');label('어깨',b[0]-48,b[1]-10,'m')}else{label('구 중심',a[0]-66,a[1]+2,'m');label('어깨',b[0]-48,b[1]-20,'m')}}
+  if(st.el<60)for(const z of[0,.5,1,1.5]){const a=P([RX,RY,z]);if(a[1]>y+44)label(z?z.toFixed(1)+' m':'지면',a[0]-36,a[1]-10)}
+  label(ghost?'AS2 + reBot  (회색 점: VBC)':s.name,x+16,y+12,'n')}
+const paint=()=>{const w=cv.clientWidth,h=cv.clientHeight,q=devicePixelRatio>2?2:devicePixelRatio||1;if(!w)return;if(cv.width!==w*q|0||cv.height!==h*q|0){cv.width=w*q;cv.height=h*q}
+  lab.forEach(e=>e.remove());lab=[];gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,cv.width,cv.height);gl.clearColor(...C.stage,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+  const big={at:[.3,0,.74],h:1.72,w:2.3,k:.8},one={at:[.22,0,.54],h:1.24,w:1.5,k:1.1}
+  if(st.mode==='both'){if(w>h*1.05){pane(0,0,w/2,h,'rebot',0,big);pane(w/2,0,w/2,h,'vbc',0,big)}else{pane(0,0,w,h/2,'rebot',0,big);pane(0,h/2,w,h/2,'vbc',0,big)}}
+  else if(st.mode==='over')pane(0,0,w,h,'rebot',1,big);else if(st.mode==='vbc')pane(0,0,w,h,'vbc',0,big);else pane(0,0,w,h,'rebot',0,one)}
+let q0=0;const redraw=()=>{if(!q0)q0=requestAnimationFrame(()=>{q0=0;paint()})}
+
+const press=(b,on)=>b.setAttribute('aria-pressed',!!on)
+const group=(name,items,now,pick)=>{const f=document.createElement('fieldset');f.innerHTML=`<legend>${name}</legend>`;const bs=items.map((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{pick(i,b);redraw()};f.append(b);return b});$('ctl').append(f);bs.forEach((b,i)=>press(b,now(i)));return bs}
+const share=()=>{const b=BAND[st.band];$('share').textContent=st.band?`${b[0]} 목표가 전체에서 차지하는 비율: reBot ${DATA.rebot.share[st.band]}%, VBC ${DATA.vbc.share[st.band]}%`:'높이를 고르면 그 높이의 목표만 남고, 두 로봇의 비율이 여기에 표시됩니다.'}
+const mb=group('보기',MODE.map(m=>m[0]),i=>MODE[i][1]===st.mode,i=>{st.mode=MODE[i][1];mb.forEach((b,j)=>press(b,i===j))})
+const vb=group('시점',VIEW.map(v=>v[0]),i=>i===0,i=>{[,st.az,st.el]=VIEW[i];st.zoom=1;vb.forEach((b,j)=>press(b,i===j))})
+const bb=group('높이',BAND.map(b=>b[0]),i=>i===0,i=>{st.band=i;makeDirs();share();bb.forEach((b,j)=>press(b,i===j))})
+group('표시',SHOW.map(s=>s[0]),i=>SHOW[i][2],(i,b)=>{const k=SHOW[i][1];st[k]=st[k]?0:1;press(b,st[k])})
+share()
+const turn=(x,y)=>{st.az-=x;st.el=Math.max(-8,Math.min(89.9,st.el+y));vb.forEach(b=>press(b,0));redraw()},zoom=f=>{st.zoom=Math.max(.5,Math.min(5,st.zoom*f));redraw()}
+const pt=new Map();let gap=0
+cv.onpointerdown=e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);gap=0}
+cv.onpointermove=e=>{const a=pt.get(e.pointerId);if(!a)return;pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1)turn((e.clientX-a[0])*.4,(e.clientY-a[1])*.3);else{const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(gap)zoom(d/gap);gap=d}}
+cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);gap=0}
+cv.addEventListener('wheel',e=>{if(e.ctrlKey||document.activeElement===cv){e.preventDefault();zoom(Math.exp(-e.deltaY*.0015))}},{passive:false})
+cv.onkeydown=e=>{const t={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(t){e.preventDefault();turn(...t)}else if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(1/1.2)}
+$('zin').onclick=()=>zoom(1.25);$('zout').onclick=()=>zoom(.8)
+const theme=()=>{col();redraw()};col();const ro=new ResizeObserver(redraw);ro.observe(cv);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);const mo=new MutationObserver(theme);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>location.reload())
+paint()
+}
+}
+</script>
+</body>
+</html>

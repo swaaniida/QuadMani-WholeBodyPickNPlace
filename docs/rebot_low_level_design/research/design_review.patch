@@ -1,0 +1,122 @@
+diff -ruN a/as2rebot/configs.py b/as2rebot/configs.py
+--- a/as2rebot/configs.py	2026-12-30 19:35:03.185478057 +0900
++++ b/as2rebot/configs.py	2026-12-30 19:36:10.875050570 +0900
+@@ -16,10 +16,14 @@
+     'P': dict(velocity='sym', crouch=1, pitch=-2.),  # C + cost for leaning more than 15 deg
+     'E': dict(velocity='sym', crouch=2, lift=-.3, pitch=-2.),  # D + P
+     'G': dict(velocity='sym', crouch=2, lift=-.3, pitch=-2., floor=.3),  # E + 30% extra floor goals
++    # Design review: VBC terms, a reason to lean (arm_limit) and a cost for every radian of lean, standing contact back at VBC's
++    # value, and the two force terms that were zero in VBC switched off. No floor allowances and no extra floor goals.
++    'V': dict(velocity='sym', arm_limit=-2., pitch=-1., pitch_free=0., stand_contact=-1., impact=0., jerk=0., arm_ik='geometry', iterations=20000),
+     'R': dict(velocity='sym', crouch=1, floor=.3, terrain='mixed', iterations=20000),
+ }
+ DEFAULTS.update(phase=0, mirror=0., slip=0.)     # random first step of the trot; left-right symmetry loss in PPO; cost per m/s of sideways speed when not told to turn
+ DEFAULTS['arm_limit'] = 0.   # cost per rad when the arm IK asks for a joint angle past its limit, so the body has to help
++DEFAULTS.update(stand_contact=0., pitch_free=.26, impact=-.001, jerk=-.0002)   # share of feet off the ground while standing; lean without cost [rad]; scales of feet_contact_forces and feet_jerk
+ 
+ def options(preset, overrides=None):
+     result = {**DEFAULTS, **PRESETS[preset]}
+@@ -44,12 +48,14 @@
+     env.env.num_envs = int(opt['num_envs']); train.runner.max_iterations = int(opt['iterations'])
+     env.rewards.scales.arm_limit = float(opt['arm_limit'])
+     env.rewards.max_contact_force = float(opt['force'])
++    env.rewards.scales.stand_no_contact = float(opt['stand_contact'])
++    env.rewards.scales.feet_contact_forces = float(opt['impact']); env.rewards.scales.feet_jerk = float(opt['jerk'])
+     if opt['velocity'] == 'sym':
+         env.rewards.scales.tracking_lin_vel_sym = env.rewards.scales.tracking_lin_vel_max
+         env.rewards.scales.tracking_lin_vel_max = 0.
+     elif opt['velocity'] != 'max': raise ValueError(opt['velocity'])
+     env.rewards.scales.stand_feet_height = float(opt['stand_feet'])
+-    env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch'])
++    env.rewards.scales.stand_feet_lift = float(opt['lift']); env.rewards.scales.pitch_excess = float(opt['pitch']); env.rewards.pitch_free = float(opt['pitch_free'])
+     if opt['crouch']: env.rewards.floor_posture_slack, env.rewards.floor_height_slack = {1: (3., .04), 2: (5., .08)}[int(opt['crouch'])]
+     env.control.arm_ik = str(opt['arm_ik'])
+     env.env.random_start_phase = bool(opt['phase']); train.runner.mirror_loss_coef = float(opt['mirror'])
+diff -ruN a/as2rebot/run.py b/as2rebot/run.py
+--- a/as2rebot/run.py	2026-12-30 19:35:03.273480103 +0900
++++ b/as2rebot/run.py	2026-12-30 19:36:10.875050570 +0900
+@@ -84,6 +84,8 @@
+     assert {d[0] for d in preset_differences('L')} == base | lift and {d[0] for d in preset_differences('D')} == base | lift
+     assert {d[0] for d in preset_differences('G')} - {d[0] for d in preset_differences('E')} == {'/goal_ee/floor_fraction'}
+     assert {d[0] for d in preset_differences('P')} == base | {'/rewards/scales/pitch_excess'}
++    assert {d[0].split('/')[-1] for d in preset_differences('V')} == {'tracking_lin_vel_max', 'tracking_lin_vel_sym', 'arm_limit', 'pitch_excess', 'pitch_free', 'stand_no_contact',
++                                                                    'feet_contact_forces', 'feet_jerk', 'arm_ik', 'max_iterations'}
+     opt = options(args.preset, vars(args)); opt['num_envs'] = args.num_envs or (400 if opt['terrain'] != 'flat' else 16)
+     cfg, train_cfg = configs(opt, args.seed)
+     env = make_env(cfg, args.seed, args.device); env.meter.verify = True
+@@ -117,7 +119,7 @@
+     p.add_argument('--wandb', choices=['online', 'offline', 'disabled'], default='offline')
+     p.add_argument('--resume', help='run folder to continue'); p.add_argument('--allow-source-change', action='store_true')
+     p.add_argument('--init-checkpoint', help='start a new run from this checkpoint')
+-    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('iterations', int), ('num-envs', int)):
++    for name, kind in (('force', float), ('velocity', str), ('stand-feet', float), ('lift', float), ('pitch', float), ('crouch', int), ('floor', float), ('terrain', str), ('payload', float), ('orientation', float), ('arm-ik', str), ('phase', int), ('mirror', float), ('slip', float), ('stand-contact', float), ('pitch-free', float), ('impact', float), ('jerk', float), ('iterations', int), ('num-envs', int)):
+         p.add_argument('--' + name, type=kind)
+     p.add_argument('--checkpoint', nargs='+', help='evaluate: model files or run folders'); p.add_argument('--eval-terrain', choices=['flat', 'mixed'], default='flat')
+     p.add_argument('--eval-payload', type=float, default=0.); p.add_argument('--seconds', type=float, default=12.); p.add_argument('--push', action='store_true')
+diff -ruN a/legged_gym/envs/manip_loco/as2_rebot_config.py b/legged_gym/envs/manip_loco/as2_rebot_config.py
+--- a/legged_gym/envs/manip_loco/as2_rebot_config.py	2026-12-30 19:35:03.181477964 +0900
++++ b/legged_gym/envs/manip_loco/as2_rebot_config.py	2026-12-30 19:36:10.879050663 +0900
+@@ -122,6 +122,7 @@
+             arm_limit = 0.                      # option arm-limit [per rad past the margin]
+             pitch_excess = 0.                   # option P [per rad beyond pitch_free]
+             stand_feet_lift = 0.                # option L [per lifted foot]
++            stand_no_contact = 0.               # option V [share of feet off the ground while standing]
+ 
+ 
+ class AS2RebotCfgPPO(B1Z1RoughCfgPPO):
+diff -ruN a/legged_gym/envs/rewards/maniploco_rewards.py b/legged_gym/envs/rewards/maniploco_rewards.py
+--- a/legged_gym/envs/rewards/maniploco_rewards.py	2026-12-30 19:35:03.173477778 +0900
++++ b/legged_gym/envs/rewards/maniploco_rewards.py	2026-12-30 19:36:10.879050663 +0900
+@@ -358,6 +358,12 @@
+         rew = torch.clamp((clearance - .005) / .02, 0., 1.).sum(dim=1) * (~self.env._get_walking_cmd_mask())
+         return rew, rew
+ 
++    def _reward_stand_no_contact(self):
++        # Share of feet without ground contact while standing. At scale -1 a lifted foot costs .25, the amount VBC's
++        # contact-force term paid for each loaded foot while standing (the gait clock then asks for .5 contact on all feet).
++        rew = (~self.env.contact_filt).float().mean(dim=1) * (~self.env._get_walking_cmd_mask())
++        return rew, rew
++
+     def _reward_penalty_lin_vel_y(self):
+         rew = torch.abs(self.env.base_lin_vel[:, 1])
+         rot_indices = torch.abs(self.env.commands[:, 2]) > self.env.cfg.commands.ang_vel_yaw_clip
+diff -ruN a/tests/test_design_review.py b/tests/test_design_review.py
+--- a/tests/test_design_review.py	1970-01-01 09:00:00.000000000 +0900
++++ b/tests/test_design_review.py	2026-12-30 19:36:10.875050570 +0900
+@@ -0,0 +1,36 @@
++"""Preset V: new options are off elsewhere, the standing contact term matches the VBC amount, the floor terms are the VBC ones."""
++from as2rebot.run import make_env
++from as2rebot.configs import PRESETS, configs, options
++import torch
++from legged_gym.utils.helpers import class_to_dict
++for name in PRESETS:
++    scales = class_to_dict(configs(options(name))[0])['rewards']['scales']
++    if name != 'V': assert configs(options(name))[0].rewards.pitch_free == .26
++    if name != 'V': assert (scales['stand_no_contact'], scales['feet_contact_forces'], scales['feet_jerk']) == (0., -.001, -.0002), name
++cfg, _ = configs(options('V', dict(num_envs=16)), 1); env = make_env(cfg, 1, 'cpu'); env.reset(); r = env.reward_container
++assert not {'feet_contact_forces', 'feet_jerk', 'stand_feet_lift', 'stand_feet_height'} & set(env.reward_scales)
++assert cfg.rewards.floor_posture_slack == cfg.rewards.floor_height_slack == cfg.goal_ee.floor_fraction == 0.
++# Lean costs 1 per rad from the first degree, the arm-limit term pays 2 per rad of missing arm travel.
++from isaacgym.torch_utils import quat_from_euler_xyz
++lean = torch.linspace(-.7, .7, 16); keep = env.base_quat.clone(); env.base_quat[:] = quat_from_euler_xyz(torch.zeros(16), lean, torch.zeros(16))
++assert torch.allclose(env.reward_scales['pitch_excess'] * r._reward_pitch_excess()[0], -lean.abs(), atol=1e-4); env.base_quat[:] = keep
++assert env.reward_scales['arm_limit'] == -2.
++# Standing: 0 to 4 feet off the ground cost 0, .25, .5, .75, 1; walking costs nothing.
++env.commands[:] = 0.; lifted = torch.arange(16) % 5
++env.contact_filt = torch.arange(4)[None] >= lifted[:, None]
++cost = env.reward_scales['stand_no_contact'] * r._reward_stand_no_contact()[0]
++assert torch.allclose(cost, -lifted.float() / 4)
++# The difference equals the original VBC term (scale -2, minus sign inside) for the real standing gait clock.
++env.contact_forces[:, env.feet_indices] = 0.; env.contact_forces[:, env.feet_indices, 2] = 60. * env.contact_filt
++env._step_contact_targets(); assert torch.allclose(env.desired_contact_states, torch.full((16, 4), .5), atol=1e-4)
++force = env.contact_forces[:, env.feet_indices].norm(dim=-1)
++vbc = -2. * -((1 - env.desired_contact_states) * (1 - torch.exp(-force ** 2 / .5))).sum(1) / 4
++assert torch.allclose(vbc - 1., cost, atol=1e-3)
++assert (r._reward_tracking_contacts_shaped_force()[0] == 0).all()        # the current code pays nothing while standing
++env.commands[:, 0] = .5; assert (r._reward_stand_no_contact()[0] == 0).all()
++# The symmetric speed term is the unused VBC term tracking_lin_vel_x_l1 for every moving command.
++env.commands[:, 0] = torch.linspace(.2, .8, 16); env.commands[1::2, 0] *= -1; env.base_lin_vel[:, 0] = torch.linspace(-1., 1.5, 16)
++c = env.commands[:, 0].abs(); assert torch.allclose(r._reward_tracking_lin_vel_sym()[0] * c / (c + .01), r._reward_tracking_lin_vel_x_l1()[0], atol=1e-3)
++for _ in range(5): out = env.step(torch.zeros(16, 18))
++assert torch.isfinite(out[2]).all()
++print('OUT design review preset OK')
