@@ -48,7 +48,8 @@ git clone --single-branch --branch backup/as2rebot https://github.com/swaaniida/
 | `diag_HW2k_delay` (HW2의 2,600회에서 갈라 `--delay-from 2600`만 바꾼 시험, 3,630회까지. 54~55절) | `v874xo18` | `e3f47021` |
 | `diag_HW2c_delay` (**4,630회에 종료, 채택하지 않음, 75절**) (HW2c의 3,600회에서 갈라 `--delay-from 3600`만 바꾼 시험, 4,630회까지. 62절) | `pisf8w9t` | `e3f47021` |
 | `final_seed1` (**최종 본학습**, 구조 확인 학습의 설정으로 0회부터 최대 45,000회, 지연 6,000회부터. 명령은 research/final_design.md. 1/1 06:59:56 시작, 84절. 6,800회와 8,000회 판정 통과, VBC 항목 15/16: 101, 108절) | `xsfwg18q` | `e3f47021` |
-| `diag_HW2c_yawW2` (원인 시험: HW2c의 12,600회에서 갈라 `--yaw-weight 2`만 바꿈, 600회. 1/1 19:55 시작, 104, 107절) | `t7n0z4w7` | `c2fe167e` |
+| `diag_HW2c_yawW2` (원인 시험: HW2c의 12,600회에서 갈라 `--yaw-weight 2`만 바꿈, 600회. 13,200회에 종료, **채택**: 104, 109절) | `t7n0z4w7` | `c2fe167e` |
+| `final2_seed1` (본학습 2: 본학습과 같고 `--yaw-weight 2`만 다름. 0회부터. 1/1 21:04 시작, 109절) | `invqox2y` | `c2fe167e` |
 | `diag_V4_far14` (V4 seed 1의 2,600회에서 거리별 숙임 시험) | `bo5bjlba` | `558e2d70` |
 
 **멈춘 학습을 이어 가려면** (`policy_files`의 저장본과 manifest를 쓴다. seed 2의 이름은 `V4s2_...`이다)
