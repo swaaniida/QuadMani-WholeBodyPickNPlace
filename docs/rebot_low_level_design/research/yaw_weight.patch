@@ -1,0 +1,52 @@
+diff -ruN old/as2rebot/configs.py new/as2rebot/configs.py
+--- old/as2rebot/configs.py	2027-01-01 05:45:08.000000000 +0900
++++ new/as2rebot/configs.py	2027-01-01 19:09:37.656465932 +0900
+@@ -43,6 +43,7 @@
+ DEFAULTS['pitch_ref'] = 0.     # wanted forward lean for goals on the ground [deg], falling to 0 for goals 0.6 m high; the pitch cost counts from it
+ 
+ DEFAULTS['yaw_avg'] = 0.       # scale on the size of the mean yaw rate error over the last .5 s, e.g. -.5; 0: off
++DEFAULTS['yaw_weight'] = .5    # scale of the yaw rate tracking reward; .5: VBC
+ 
+ def options(preset, overrides=None):
+     result = {**DEFAULTS, **PRESETS[preset]}
+@@ -96,6 +97,7 @@
+     train.algorithm.learning_rate = float(opt.get('lr', 2e-4)); train.algorithm.mixing_schedule = [float(opt.get('mixing', 1.)), 0, 3000]
+     train.algorithm.lam, train.algorithm.gamma = float(opt.get('lam', .95)), float(opt.get('gamma', .99)); train.runner.adv_norm = str(opt.get('adv_norm', 'joint'))
+     env.rewards.scales.penalty_lin_vel_y = float(opt['slip'])
++    env.rewards.scales.tracking_ang_vel = float(opt.get('yaw_weight', .5)); assert env.rewards.scales.tracking_ang_vel >= 0, 'yaw_weight is a reward'
+     env.rewards.scales.yaw_average = float(opt.get('yaw_avg', 0.)); assert env.rewards.scales.yaw_average <= 0, 'yaw_avg is a cost, so 0 or negative'
+     env.goal_ee.floor_fraction = float(opt['floor'])
+     env.goal_ee.leg_box_frame = {'body': 'body', 'yaw': 'yaw'}[opt.get('leg_box', 'body')]     # runs started earlier have no such option
+diff -ruN old/as2rebot/run.py new/as2rebot/run.py
+--- old/as2rebot/run.py	2027-01-01 05:45:08.000000000 +0900
++++ new/as2rebot/run.py	2027-01-01 19:09:37.656465932 +0900
+@@ -138,6 +138,7 @@
+     p.add_argument('--pitch-ref-far', type=float, help='the same for floor goals at least .55 m ahead [deg], e.g. 14; 0: same at every distance')
+     p.add_argument('--delay-from', type=int, help='iteration from which actions arrive one policy step late; default 10000 (VBC)')
+     p.add_argument('--arm-drive', choices=['vbc', 'mit'], help='arm motor gains: vbc 400/40, or gains that the DM motors accept'); p.add_argument('--wrist-camera', type=int, choices=[0, 1]); p.add_argument('--leg-friction', type=float, help='largest Coulomb friction of a leg joint [Nm], e.g. 1')
++    p.add_argument('--yaw-weight', type=float, help='scale of the yaw rate tracking reward, e.g. 2; default 0.5 (VBC)')
+     p.add_argument('--yaw-avg', type=float, help='reward scale for the size of the mean yaw rate error over the last .5 s, e.g. -0.5; 0: off')
+     p.add_argument('--lr', type=float, help='PPO learning rate, e.g. 1e-4')
+     args = p.parse_args()
+diff -ruN old/tests/test_yaw_weight.py new/tests/test_yaw_weight.py
+--- old/tests/test_yaw_weight.py	1970-01-01 09:00:00.000000000 +0900
++++ new/tests/test_yaw_weight.py	2027-01-01 19:10:00.676987773 +0900
+@@ -0,0 +1,18 @@
++"""Option yaw_weight: the default is VBC's .5 and the option changes only that one scale. Usage: python3 -m tests.test_yaw_weight"""
++import isaacgym, json
++from as2rebot.configs import canonical, class_to_dict, configs, difference, options
++
++
++def main():
++    plain = lambda opt: [json.loads(canonical(class_to_dict(c))) for c in configs(opt)]
++    changed = lambda a, b: sum((difference(x, y) for x, y in zip(plain(a), plain(b))), [])
++    base = options('V'); assert plain(base)[0]['rewards']['scales']['tracking_ang_vel'] == .5
++    assert changed(base, {k: v for k, v in base.items() if k != 'yaw_weight'}) == []        # checkpoints from earlier runs
++    assert changed(base, options('V', dict(yaw_weight=2.))) == [('/rewards/scales/tracking_ang_vel', .5, 2.)]
++    try: configs(options('V', dict(yaw_weight=-1.)))
++    except AssertionError: pass
++    else: raise SystemExit('a negative weight would punish tracking')
++    print('yaw weight: PASS')
++
++
++if __name__ == '__main__': main()
