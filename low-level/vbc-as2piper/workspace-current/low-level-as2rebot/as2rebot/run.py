@@ -138,6 +138,7 @@ def main():
     p.add_argument('--pitch-ref-far', type=float, help='the same for floor goals at least .55 m ahead [deg], e.g. 14; 0: same at every distance')
     p.add_argument('--delay-from', type=int, help='iteration from which actions arrive one policy step late; default 10000 (VBC)')
     p.add_argument('--arm-drive', choices=['vbc', 'mit'], help='arm motor gains: vbc 400/40, or gains that the DM motors accept'); p.add_argument('--wrist-camera', type=int, choices=[0, 1]); p.add_argument('--leg-friction', type=float, help='largest Coulomb friction of a leg joint [Nm], e.g. 1')
+    p.add_argument('--yaw-weight', type=float, help='scale of the yaw rate tracking reward, e.g. 2; default 0.5 (VBC)')
     p.add_argument('--yaw-avg', type=float, help='reward scale for the size of the mean yaw rate error over the last .5 s, e.g. -0.5; 0: off')
     p.add_argument('--lr', type=float, help='PPO learning rate, e.g. 1e-4')
     args = p.parse_args()
