@@ -6,5 +6,5 @@ def g(a):
     n,c=a; r=list(api.runs(P,filters={'display_name':n}))[0]; H=list(r.scan_history(min_step=c-25,max_step=c+26))
     m={k:np.mean([h[v] for h in H if h.get(v) is not None] or [np.nan]) for k,v in K.items()}
     return '%-18s %d last %s n=%d '%(n,c,r.lastHistoryStep,len(H))+' '.join('%s %.3f'%x for x in m.items())+' | leg-pcost %.3f'%(m['leg']-m['pcost'])
-J=[("final2_seed1",8500),("final_seed1",8500),("final_seed1",16800)]
+J=[("final2_seed1",9200),("final_seed1",9200),("final_seed1",17500)]
 with ThreadPoolExecutor(5) as e: print('\n'.join(e.map(g,J)))
